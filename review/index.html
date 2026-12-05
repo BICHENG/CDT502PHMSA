@@ -479,6 +479,66 @@ body:not([data-enhanced]) :is(.check, .self-check, .normal-switches, .power-tool
   .sheet-block { margin-top: 10px; }
   .sheet p, .sheet dd { line-height: 1.36; }
 }
+
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 3px 16px; }
+.mock-intro { margin-top: 8px; max-width: 74ch; }
+.mock-part + .mock-part { margin-top: 36px; }
+.mock-part-heading, .mock-item-heading {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px;
+}
+.mock-part-heading { border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+.mock-part-heading h3 { font-size: 1.2rem; }
+.mock-part-heading > strong { font-size: .91rem; color: var(--blue-dark); }
+.mock-instruction { margin: 11px 0 15px; color: var(--muted); }
+.mock-item { padding: 13px 0 17px; border-bottom: 1px solid var(--line); }
+.mock-item-heading { margin-bottom: 5px; }
+.mock-item-heading h4 { color: var(--blue-dark); font-size: .93rem; }
+.mock-item-heading > span { color: var(--muted); font-size: .79rem; }
+.mock-prompt { max-width: 76ch; overflow-wrap: anywhere; }
+.mock-choices { grid-template-columns: minmax(0, 1fr); max-width: 76ch; margin-top: 10px; }
+.mock-choices .choice { max-width: 100%; }
+.mock-figure { margin: 12px 0; max-width: 480px; }
+.mock-figure table { width: 100%; }
+.mock-figure caption { text-align: left; padding: 8px 10px; font-weight: 680; }
+.mock-calculations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 15px; margin-top: 10px; max-width: 620px; }
+.mock-input { margin-top: 7px; }
+.mock-calculations .mock-input { margin-top: 0; }
+.mock-exam [data-mock-mark="correct"] { border-color: #327856; }
+.mock-exam [data-mock-mark="wrong"] { border-color: #b56942; }
+.mock-footer { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.mock-footer p { color: var(--muted); }
+.mock-result {
+  margin-bottom: 24px; padding: clamp(12px, 3vw, 22px);
+  border: 1px solid var(--line); border-radius: 8px; background: var(--blue-soft);
+}
+.mock-result h3 { font-size: 1.2rem; }
+.mock-total { margin-block: 4px 8px; color: var(--blue-dark); font-weight: 720; font-size: 1.35rem; }
+.mock-section-scores, .mock-summary-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 15px; margin-top: 10px;
+}
+.mock-section-scores span { white-space: nowrap; }
+.mock-summary-actions input, .mock-rubric input { margin-inline-end: 4px; }
+.mock-summary-actions button {
+  border: 1px solid var(--line); background: var(--paper); color: var(--blue-dark);
+  border-radius: 5px; padding: 5px 9px;
+}
+.mock-answer {
+  margin-top: 12px; padding: 12px 15px;
+  border-left: 2px solid #728fca; border-radius: 3px; background: var(--blue-soft);
+  overflow-wrap: anywhere;
+}
+.mock-answer h5 { margin: 6px 0 3px; font-size: .9rem; color: var(--blue-dark); }
+.mock-question-score { color: var(--blue-dark); font-weight: 670; }
+.mock-rubric { margin: 12px 0 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; }
+.mock-rubric legend { padding-inline: 4px; font-size: .9rem; }
+.mock-rubric label { display: flex; align-items: start; gap: 4px; padding-block: 3px; }
+.mock-return { margin-top: 12px; }
+@media (max-width: 620px) {
+  .mock-exam .section-nav a { min-width: 33px; text-align: center; }
+  .mock-nav-label { display: none; }
+  .mock-calculations { grid-template-columns: minmax(0, 1fr); }
+  .mock-answer { padding: 10px; }
+}
 </style></head>
 <body><a class="skip" href="#main">跳到学习内容</a>
 <header class="bar"><div class="bar-inner">
@@ -490,13 +550,15 @@ body:not([data-enhanced]) :is(.check, .self-check, .normal-switches, .power-tool
 <aside class="rail"><details class="toc" open><summary>学习目录 <span aria-hidden="true"></span></summary><nav aria-label="考点顺序">
 <a class="start-link" href="#start" data-nav="start"><span class="nav-index">↳</span><span>开始复习</span></a><a href="#data" data-nav="data"><span class="nav-index">01</span><span>数据与大数据</span><small data-count="data"></small></a><a href="#stats" data-nav="stats"><span class="nav-index">02</span><span>统计与读图</span><small data-count="stats"></small></a><a href="#probability" data-nav="probability"><span class="nav-index">03</span><span>概率类型与随机试验</span><small data-count="probability"></small></a><a href="#events" data-nav="events"><span class="nav-index">04</span><span>条件概率与独立</span><small data-count="events"></small></a><a href="#models" data-nav="models"><span class="nav-index">05</span><span>随机变量与分布</span><small data-count="models"></small></a><a href="#normal" data-nav="normal"><span class="nav-index">06</span><span>正态分布与经验法则</span><small data-count="normal"></small></a><a href="#zscore" data-nav="zscore"><span class="nav-index">07</span><span>Z 值与标准化</span><small data-count="zscore"></small></a><a href="#exponential" data-nav="exponential"><span class="nav-index">08</span><span>指数分布与累积概率</span><small data-count="exponential"></small></a><a href="#sampling" data-nav="sampling"><span class="nav-index">09</span><span>抽样与抽样分布</span><small data-count="sampling"></small></a><a href="#visualization" data-nav="visualization"><span class="nav-index">10</span><span>可视化</span><small data-count="visualization"></small></a><a href="#clustering" data-nav="clustering"><span class="nav-index">11</span><span>聚类</span><small data-count="clustering"></small></a><a href="#itemsets" data-nav="itemsets"><span class="nav-index">12</span><span>频繁项集挖掘</span><small data-count="itemsets"></small></a><a href="#machine-learning" data-nav="machine-learning"><span class="nav-index">13</span><span>机器学习导论</span><small data-count="machine-learning"></small></a><a href="#linear-model" data-nav="linear-model"><span class="nav-index">14</span><span>线性回归</span><small data-count="linear-model"></small></a><a href="#logistic-model" data-nav="logistic-model"><span class="nav-index">15</span><span>逻辑回归</span><small data-count="logistic-model"></small></a><a href="#neighbor-tree" data-nav="neighbor-tree"><span class="nav-index">16</span><span>K 近邻与决策树</span><small data-count="neighbor-tree"></small></a>
 <a class="mixed-link" href="#mixed" data-nav="mixed"><span class="nav-index">↳</span><span>混合自测</span><small data-count="mixed"></small></a>
+<a href="#english-mock" data-nav="english-mock"><span class="nav-index">↳</span><span>英文模拟卷</span></a>
 </nav></details><footer class="rail-foot">两次透题课</footer></aside>
 <main id="main" tabindex="-1">
 <noscript><p class="notice">可以直接阅读讲解和答案。启用浏览器脚本后可以判题和保存错题。</p></noscript>
 <section class="view" id="study" data-view aria-labelledby="start-title"><section id="start" aria-labelledby="start-title">
 <div class="welcome">
 <h1 id="start-title">CDT502 期末复习</h1><p>读一段，做下面一题，再往下读。这里用中文学习，正式考试只接受英文答案。</p>
-<a class="exam-link" href="#exam-info">考试安排与英文作答要求</a></div></section><section class="chapter reading-chapter" id="data" aria-labelledby="data-title">
+<div class="welcome-actions"><a class="exam-link" href="#exam-info">考试安排与英文作答要求</a>
+<a class="exam-link" href="#english-mock">英文模拟卷</a></div></div></section><section class="chapter reading-chapter" id="data" aria-labelledby="data-title">
 <header class="chapter-head"><p class="kicker">第 1 节</p><h2 id="data-title">数据类型与大数据</h2></header>
 <div class="chapter-body"><section class="topic" id="data-kind" aria-labelledby="data-kind-title">
 <h3 id="data-kind-title">定性数据和定量数据</h3><div class="learning-step" data-check="data-code">
@@ -3175,7 +3237,485 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看范答与得分点</summary><div class="solution-card"><p class="answer-line">甲、乙、丙、丁的距离平方依次为 1、9、5、17。k＝1 预测正常，k＝3 预测预警。</p><p class="reason">得分点。① 与 (2,2) 比较，两维差的平方和分别为 0²＋1²、0²＋3²、2²＋1²、4²＋1²。② 从近到远排甲、丙、乙、丁。取 1 时只计甲的正常票。③ 取 3 时预警两票、正常一票。<br><span lang="en">With three neighbors, the warning label wins by two votes to one.</span></p><div class="self-check"><button type="button" data-mark-written="correct">符合得分点</button><button type="button" data-mark-written="wrong">需要重练</button></div></div></details>
 </form></section>
-<div class="chapter-end"><a href="#mistakes">重做错题</a></div></div></section>
+<div class="chapter-end"><a href="#mistakes">重做错题</a> · <a href="#english-mock">做英文模拟卷</a></div></div></section>
+<section class="view chapter mock-exam" data-view id="english-mock" lang="en" aria-labelledby="mock-title" hidden>
+<header class="chapter-head">
+<h2 id="mock-title">CDT502 English mock exam</h2>
+<p class="lead">100 marks · 180 minutes</p>
+<p class="mock-intro">Answer in English. You may use both sides of one A4 sheet. Work without a calculator. Answers and explanations appear after you submit.</p>
+<nav class="section-nav" aria-label="Sections of the mock exam"><a href="#mock-section-a" aria-label="Section A, Single choice">A<span class="mock-nav-label"> · Single choice</span></a><a href="#mock-section-b" aria-label="Section B, Multiple choice">B<span class="mock-nav-label"> · Multiple choice</span></a><a href="#mock-section-c" aria-label="Section C, Fill in the blanks">C<span class="mock-nav-label"> · Fill in the blanks</span></a><a href="#mock-section-d" aria-label="Section D, Calculations">D<span class="mock-nav-label"> · Calculations</span></a><a href="#mock-section-e" aria-label="Section E, Short discussion">E<span class="mock-nav-label"> · Short discussion</span></a></nav>
+</header>
+<div class="chapter-body">
+<section class="mock-result" id="mock-result" lang="zh-CN" tabindex="-1" aria-labelledby="mock-result-title" hidden>
+<h3 id="mock-result-title">模拟卷成绩</h3>
+<p class="mock-total" role="status"></p>
+<p>第 E 区按答卷已有的内容勾选得分点，自评随即计入总分。</p>
+<div class="mock-section-scores" aria-label="分区得分"></div>
+<div class="mock-summary-actions">
+<label><input id="mock-show-missed" type="checkbox"> 只看扣分题</label>
+<button type="button" id="mock-retake">重新做这套卷</button>
+</div>
+</section>
+<form id="mock-paper" novalidate>
+<section class="mock-part" id="mock-section-a" aria-labelledby="mock-section-a-title"><div class="mock-part-heading"><h3 id="mock-section-a-title"><span class="section-letter">A</span> Single choice</h3><strong>40 marks</strong></div><p class="mock-instruction">Choose one answer for each question. Each correct answer earns 1 mark.</p><article id="mock-a1" class="mock-item" data-mock-item aria-labelledby="mock-a1-title">
+<div class="mock-item-heading"><h4 id="mock-a1-title">A1</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a1-prompt">A laboratory labels its testing rooms 101, 202 and 303. How should you classify the room codes?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a1-prompt"><label class="choice"><input type="radio" id="mock-a1-choice-0" name="mock-a1" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Quantitative data, because the codes are whole numbers.</span></label><label class="choice"><input type="radio" id="mock-a1-choice-1" name="mock-a1" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Qualitative data, because each code identifies a room.</span></label><label class="choice"><input type="radio" id="mock-a1-choice-2" name="mock-a1" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Quantitative data, because a larger code means a larger room.</span></label><label class="choice"><input type="radio" id="mock-a1-choice-3" name="mock-a1" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Quantitative data, because the average code identifies a typical room.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a2" class="mock-item" data-mock-item aria-labelledby="mock-a2-title">
+<div class="mock-item-heading"><h4 id="mock-a2-title">A2</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a2-prompt">Two systems recorded the same shipment twice. Which big-data characteristic concerns whether the total can be trusted?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a2-prompt"><label class="choice"><input type="radio" id="mock-a2-choice-0" name="mock-a2" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Volume</span></label><label class="choice"><input type="radio" id="mock-a2-choice-1" name="mock-a2" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Variety</span></label><label class="choice"><input type="radio" id="mock-a2-choice-2" name="mock-a2" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Value</span></label><label class="choice"><input type="radio" id="mock-a2-choice-3" name="mock-a2" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Veracity</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a3" class="mock-item" data-mock-item aria-labelledby="mock-a3-title">
+<div class="mock-item-heading"><h4 id="mock-a3-title">A3</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a3-prompt">A linear regression model adds a penalty proportional to the sum of the absolute values of its feature weights. Which method is this?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a3-prompt"><label class="choice"><input type="radio" id="mock-a3-choice-0" name="mock-a3" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Ridge regression</span></label><label class="choice"><input type="radio" id="mock-a3-choice-1" name="mock-a3" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Ordinary least squares</span></label><label class="choice"><input type="radio" id="mock-a3-choice-2" name="mock-a3" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Lasso regression</span></label><label class="choice"><input type="radio" id="mock-a3-choice-3" name="mock-a3" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Unweighted KNN</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a4" class="mock-item" data-mock-item aria-labelledby="mock-a4-title">
+<div class="mock-item-heading"><h4 id="mock-a4-title">A4</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a4-prompt">An auditor measures 35 shop counters and reports that their mean wait was 9 minutes. Which method does this report use?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a4-prompt"><label class="choice"><input type="radio" id="mock-a4-choice-0" name="mock-a4" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Descriptive statistics</span></label><label class="choice"><input type="radio" id="mock-a4-choice-1" name="mock-a4" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Inferential statistics</span></label><label class="choice"><input type="radio" id="mock-a4-choice-2" name="mock-a4" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Systematic sampling</span></label><label class="choice"><input type="radio" id="mock-a4-choice-3" name="mock-a4" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Binary classification</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a5" class="mock-item" data-mock-item aria-labelledby="mock-a5-title">
+<div class="mock-item-heading"><h4 id="mock-a5-title">A5</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a5-prompt">Five repair times are 3, 4, 5, 6 and 7 minutes. The final time is corrected to 52 minutes. Which statement is true?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a5-prompt"><label class="choice"><input type="radio" id="mock-a5-choice-0" name="mock-a5" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The mean and median both stay the same.</span></label><label class="choice"><input type="radio" id="mock-a5-choice-1" name="mock-a5" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The mean increases and the median stays at 5.</span></label><label class="choice"><input type="radio" id="mock-a5-choice-2" name="mock-a5" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The median increases and the mean stays the same.</span></label><label class="choice"><input type="radio" id="mock-a5-choice-3" name="mock-a5" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The mean decreases and the median increases.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a6" class="mock-item" data-mock-item aria-labelledby="mock-a6-title">
+<div class="mock-item-heading"><h4 id="mock-a6-title">A6</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a6-prompt">A box plot of charging times has Q1 = 14 minutes, median = 19 minutes and Q3 = 31 minutes. Which interval covers the middle half of the data?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a6-prompt"><label class="choice"><input type="radio" id="mock-a6-choice-0" name="mock-a6" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">14 to 19 minutes</span></label><label class="choice"><input type="radio" id="mock-a6-choice-1" name="mock-a6" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">19 to 31 minutes</span></label><label class="choice"><input type="radio" id="mock-a6-choice-2" name="mock-a6" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">0 to 31 minutes</span></label><label class="choice"><input type="radio" id="mock-a6-choice-3" name="mock-a6" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">14 to 31 minutes</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a7" class="mock-item" data-mock-item aria-labelledby="mock-a7-title">
+<div class="mock-item-heading"><h4 id="mock-a7-title">A7</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a7-prompt">A technician groups battery temperatures into equal 5°C intervals. Which chart shows the number of batteries in each consecutive interval?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a7-prompt"><label class="choice"><input type="radio" id="mock-a7-choice-0" name="mock-a7" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Scatter plot</span></label><label class="choice"><input type="radio" id="mock-a7-choice-1" name="mock-a7" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Box plot</span></label><label class="choice"><input type="radio" id="mock-a7-choice-2" name="mock-a7" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Histogram</span></label><label class="choice"><input type="radio" id="mock-a7-choice-3" name="mock-a7" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Heat map</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a8" class="mock-item" data-mock-item aria-labelledby="mock-a8-title">
+<div class="mock-item-heading"><h4 id="mock-a8-title">A8</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a8-prompt">A report gives Pearson correlations of −0.72 for one pair of measurements and +0.31 for another. Which statement follows?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a8-prompt"><label class="choice"><input type="radio" id="mock-a8-choice-0" name="mock-a8" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The first pair has the stronger linear association and its direction is negative.</span></label><label class="choice"><input type="radio" id="mock-a8-choice-1" name="mock-a8" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The second pair has the stronger linear association because its coefficient is positive.</span></label><label class="choice"><input type="radio" id="mock-a8-choice-2" name="mock-a8" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The first pair has a positive linear association.</span></label><label class="choice"><input type="radio" id="mock-a8-choice-3" name="mock-a8" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Both pairs have the same strength of linear association.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a9" class="mock-item" data-mock-item aria-labelledby="mock-a9-title">
+<div class="mock-item-heading"><h4 id="mock-a9-title">A9</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a9-prompt">Each point on a curve is the mean response time at one hour of the day. A shaded band is labelled '95% confidence interval for the mean'. What does the band show?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a9-prompt"><label class="choice"><input type="radio" id="mock-a9-choice-0" name="mock-a9" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The middle 95% of individual response times.</span></label><label class="choice"><input type="radio" id="mock-a9-choice-1" name="mock-a9" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The exact population mean at every hour.</span></label><label class="choice"><input type="radio" id="mock-a9-choice-2" name="mock-a9" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">A range of hours containing 95% of the calls.</span></label><label class="choice"><input type="radio" id="mock-a9-choice-3" name="mock-a9" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Uncertainty in the estimated mean response time at each hour.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a10" class="mock-item" data-mock-item aria-labelledby="mock-a10-title">
+<div class="mock-item-heading"><h4 id="mock-a10-title">A10</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a10-prompt">A heat map has ticket category on the rows and day on the columns. The legend maps darker cells to higher counts. What does a darker Tuesday cell for billing tickets mean?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a10-prompt"><label class="choice"><input type="radio" id="mock-a10-choice-0" name="mock-a10" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Billing tickets took longer to close on Tuesday.</span></label><label class="choice"><input type="radio" id="mock-a10-choice-1" name="mock-a10" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">More billing tickets were recorded on Tuesday.</span></label><label class="choice"><input type="radio" id="mock-a10-choice-2" name="mock-a10" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Tuesday was further from the mean day.</span></label><label class="choice"><input type="radio" id="mock-a10-choice-3" name="mock-a10" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">There were more ticket categories on Tuesday.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a11" class="mock-item" data-mock-item aria-labelledby="mock-a11-title">
+<div class="mock-item-heading"><h4 id="mock-a11-title">A11</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a11-prompt">Thirty-six of the last 90 deliveries arrived before noon. Under similar operating conditions, which method uses 36/90 as an estimate for the next delivery?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a11-prompt"><label class="choice"><input type="radio" id="mock-a11-choice-0" name="mock-a11" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Classical probability</span></label><label class="choice"><input type="radio" id="mock-a11-choice-1" name="mock-a11" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Empirical probability</span></label><label class="choice"><input type="radio" id="mock-a11-choice-2" name="mock-a11" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Subjective probability</span></label><label class="choice"><input type="radio" id="mock-a11-choice-3" name="mock-a11" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Conditional probability</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a12" class="mock-item" data-mock-item aria-labelledby="mock-a12-title">
+<div class="mock-item-heading"><h4 id="mock-a12-title">A12</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a12-prompt">One tile is drawn from a box containing only the colours red, white and grey. What is the sample space if the recorded outcome is its colour?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a12-prompt"><label class="choice"><input type="radio" id="mock-a12-choice-0" name="mock-a12" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">{red}</span></label><label class="choice"><input type="radio" id="mock-a12-choice-1" name="mock-a12" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">{white, grey}</span></label><label class="choice"><input type="radio" id="mock-a12-choice-2" name="mock-a12" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">{red, white}</span></label><label class="choice"><input type="radio" id="mock-a12-choice-3" name="mock-a12" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">{red, white, grey}</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a13" class="mock-item" data-mock-item aria-labelledby="mock-a13-title">
+<div class="mock-item-heading"><h4 id="mock-a13-title">A13</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a13-prompt">A sensor reports with probability 0.7. A separate, independent relay opens with probability 0.5. What is the probability that both occur?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a13-prompt"><label class="choice"><input type="radio" id="mock-a13-choice-0" name="mock-a13" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">0.2</span></label><label class="choice"><input type="radio" id="mock-a13-choice-1" name="mock-a13" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">0.5</span></label><label class="choice"><input type="radio" id="mock-a13-choice-2" name="mock-a13" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">0.35</span></label><label class="choice"><input type="radio" id="mock-a13-choice-3" name="mock-a13" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">0.7</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a14" class="mock-item" data-mock-item aria-labelledby="mock-a14-title">
+<div class="mock-item-heading"><h4 id="mock-a14-title">A14</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a14-prompt">A workshop received 75 requests. Of the 30 urgent requests, 6 required a technician visit. A request is known to be urgent. What is the probability it required a visit?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a14-prompt"><label class="choice"><input type="radio" id="mock-a14-choice-0" name="mock-a14" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">6/30</span></label><label class="choice"><input type="radio" id="mock-a14-choice-1" name="mock-a14" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">6/75</span></label><label class="choice"><input type="radio" id="mock-a14-choice-2" name="mock-a14" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">30/75</span></label><label class="choice"><input type="radio" id="mock-a14-choice-3" name="mock-a14" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">30/6</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a15" class="mock-item" data-mock-item aria-labelledby="mock-a15-title">
+<div class="mock-item-heading"><h4 id="mock-a15-title">A15</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a15-prompt">Which recorded quantity is a discrete random variable?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a15-prompt"><label class="choice"><input type="radio" id="mock-a15-choice-0" name="mock-a15" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The exact width of a cutting blade.</span></label><label class="choice"><input type="radio" id="mock-a15-choice-1" name="mock-a15" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The exact duration of a welding run.</span></label><label class="choice"><input type="radio" id="mock-a15-choice-2" name="mock-a15" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The number of damaged books in a shipment.</span></label><label class="choice"><input type="radio" id="mock-a15-choice-3" name="mock-a15" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The exact weight of a parcel.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a16" class="mock-item" data-mock-item aria-labelledby="mock-a16-title">
+<div class="mock-item-heading"><h4 id="mock-a16-title">A16</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a16-prompt">A random variable takes the values 0, 1, 2 and 3 with probabilities 0.22, 0.17, 0.36 and p. Find p.</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a16-prompt"><label class="choice"><input type="radio" id="mock-a16-choice-0" name="mock-a16" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">0.15</span></label><label class="choice"><input type="radio" id="mock-a16-choice-1" name="mock-a16" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">0.25</span></label><label class="choice"><input type="radio" id="mock-a16-choice-2" name="mock-a16" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">0.53</span></label><label class="choice"><input type="radio" id="mock-a16-choice-3" name="mock-a16" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">0.75</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a17" class="mock-item" data-mock-item aria-labelledby="mock-a17-title">
+<div class="mock-item-heading"><h4 id="mock-a17-title">A17</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a17-prompt">A parcel passes an inspection with probability 0.65. Let X = 1 for a pass and X = 0 otherwise. What is E(X)?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a17-prompt"><label class="choice"><input type="radio" id="mock-a17-choice-0" name="mock-a17" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">0.65</span></label><label class="choice"><input type="radio" id="mock-a17-choice-1" name="mock-a17" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">0.35</span></label><label class="choice"><input type="radio" id="mock-a17-choice-2" name="mock-a17" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">0.2275</span></label><label class="choice"><input type="radio" id="mock-a17-choice-3" name="mock-a17" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">1</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a18" class="mock-item" data-mock-item aria-labelledby="mock-a18-title">
+<div class="mock-item-heading"><h4 id="mock-a18-title">A18</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a18-prompt">Which count is a suitable binomial random variable?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a18-prompt"><label class="choice"><input type="radio" id="mock-a18-choice-0" name="mock-a18" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The number of alarms before the first repair.</span></label><label class="choice"><input type="radio" id="mock-a18-choice-1" name="mock-a18" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The number of visitors in one hour, without a fixed number of trials.</span></label><label class="choice"><input type="radio" id="mock-a18-choice-2" name="mock-a18" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The number of successful tests in 15 trials where the success probability changes each time.</span></label><label class="choice"><input type="radio" id="mock-a18-choice-3" name="mock-a18" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The number of successful tests in 15 independent trials with the same success probability.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a19" class="mock-item" data-mock-item aria-labelledby="mock-a19-title">
+<div class="mock-item-heading"><h4 id="mock-a19-title">A19</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a19-prompt">Orders arrive one at a time at a constant mean rate of 8 per hour. Counts in disjoint intervals are independent. What is the Poisson mean for an 18-minute interval?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a19-prompt"><label class="choice"><input type="radio" id="mock-a19-choice-0" name="mock-a19" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">8</span></label><label class="choice"><input type="radio" id="mock-a19-choice-1" name="mock-a19" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">18</span></label><label class="choice"><input type="radio" id="mock-a19-choice-2" name="mock-a19" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">2.4</span></label><label class="choice"><input type="radio" id="mock-a19-choice-3" name="mock-a19" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">0.3</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a20" class="mock-item" data-mock-item aria-labelledby="mock-a20-title">
+<div class="mock-item-heading"><h4 id="mock-a20-title">A20</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a20-prompt">A curing time is uniformly distributed from 18 to 28 minutes. What is the probability that it lies from 21 to 24 minutes?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a20-prompt"><label class="choice"><input type="radio" id="mock-a20-choice-0" name="mock-a20" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">0.10</span></label><label class="choice"><input type="radio" id="mock-a20-choice-1" name="mock-a20" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">0.30</span></label><label class="choice"><input type="radio" id="mock-a20-choice-2" name="mock-a20" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">0.70</span></label><label class="choice"><input type="radio" id="mock-a20-choice-3" name="mock-a20" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">1.00</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a21" class="mock-item" data-mock-item aria-labelledby="mock-a21-title">
+<div class="mock-item-heading"><h4 id="mock-a21-title">A21</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a21-prompt">A gauge reading has distribution N(34, 36), using the course convention N(mean, variance). What are its mean and standard deviation?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a21-prompt"><label class="choice"><input type="radio" id="mock-a21-choice-0" name="mock-a21" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">34 and 36</span></label><label class="choice"><input type="radio" id="mock-a21-choice-1" name="mock-a21" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">6 and 34</span></label><label class="choice"><input type="radio" id="mock-a21-choice-2" name="mock-a21" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">34 and 6</span></label><label class="choice"><input type="radio" id="mock-a21-choice-3" name="mock-a21" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">36 and 6</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a22" class="mock-item" data-mock-item aria-labelledby="mock-a22-title">
+<div class="mock-item-heading"><h4 id="mock-a22-title">A22</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a22-prompt">The time until the next radio call is exponential, with a rate of 5 calls per hour. What is the mean wait?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a22-prompt"><label class="choice"><input type="radio" id="mock-a22-choice-0" name="mock-a22" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">5 minutes</span></label><label class="choice"><input type="radio" id="mock-a22-choice-1" name="mock-a22" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">5 hours</span></label><label class="choice"><input type="radio" id="mock-a22-choice-2" name="mock-a22" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">20 minutes</span></label><label class="choice"><input type="radio" id="mock-a22-choice-3" name="mock-a22" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">12 minutes</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a23" class="mock-item" data-mock-item aria-labelledby="mock-a23-title">
+<div class="mock-item-heading"><h4 id="mock-a23-title">A23</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a23-prompt">A library system randomly chooses three branches and surveys every visitor at those branches during a fixed period. Which sampling method does it use?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a23-prompt"><label class="choice"><input type="radio" id="mock-a23-choice-0" name="mock-a23" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Simple random sampling</span></label><label class="choice"><input type="radio" id="mock-a23-choice-1" name="mock-a23" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Stratified random sampling</span></label><label class="choice"><input type="radio" id="mock-a23-choice-2" name="mock-a23" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Cluster sampling</span></label><label class="choice"><input type="radio" id="mock-a23-choice-3" name="mock-a23" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Voluntary response sampling</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a24" class="mock-item" data-mock-item aria-labelledby="mock-a24-title">
+<div class="mock-item-heading"><h4 id="mock-a24-title">A24</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a24-prompt">A technician randomly chooses a starting position among the first 12 serial numbers, then takes every 12th item. Which method is used?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a24-prompt"><label class="choice"><input type="radio" id="mock-a24-choice-0" name="mock-a24" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Systematic random sampling</span></label><label class="choice"><input type="radio" id="mock-a24-choice-1" name="mock-a24" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Quota sampling</span></label><label class="choice"><input type="radio" id="mock-a24-choice-2" name="mock-a24" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Cluster sampling</span></label><label class="choice"><input type="radio" id="mock-a24-choice-3" name="mock-a24" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Snowball sampling</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a25" class="mock-item" data-mock-item aria-labelledby="mock-a25-title">
+<div class="mock-item-heading"><h4 id="mock-a25-title">A25</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a25-prompt">An airline posts a survey on its website and lets passengers decide whether to respond. Which issue is most likely?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a25-prompt"><label class="choice"><input type="radio" id="mock-a25-choice-0" name="mock-a25" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Every passenger has the same known chance of responding.</span></label><label class="choice"><input type="radio" id="mock-a25-choice-1" name="mock-a25" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">People with particularly strong views may be more likely to respond.</span></label><label class="choice"><input type="radio" id="mock-a25-choice-2" name="mock-a25" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The responses automatically represent each passenger group in proportion to its size.</span></label><label class="choice"><input type="radio" id="mock-a25-choice-3" name="mock-a25" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The respondents are selected through a random list of ticket numbers.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a26" class="mock-item" data-mock-item aria-labelledby="mock-a26-title">
+<div class="mock-item-heading"><h4 id="mock-a26-title">A26</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a26-prompt">Package weights come from a skewed population with finite non-zero variance. Each sample contains many independent observations from that population. What becomes approximately normal under the central limit theorem as the sample size grows?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a26-prompt"><label class="choice"><input type="radio" id="mock-a26-choice-0" name="mock-a26" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The distribution of individual weights in the population.</span></label><label class="choice"><input type="radio" id="mock-a26-choice-1" name="mock-a26" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The distribution of the largest weight in each sample.</span></label><label class="choice"><input type="radio" id="mock-a26-choice-2" name="mock-a26" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The distribution of the sample sizes.</span></label><label class="choice"><input type="radio" id="mock-a26-choice-3" name="mock-a26" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The sampling distribution of the sample mean.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a27" class="mock-item" data-mock-item aria-labelledby="mock-a27-title">
+<div class="mock-item-heading"><h4 id="mock-a27-title">A27</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a27-prompt">At an input of 30 kg, the fitted output for Machine A is 180 units and for Machine B is 170 units. B's fitted line has a larger positive slope. Which statement is true?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a27-prompt"><label class="choice"><input type="radio" id="mock-a27-choice-0" name="mock-a27" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">B has the higher fitted output at 30 kg.</span></label><label class="choice"><input type="radio" id="mock-a27-choice-1" name="mock-a27" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">A&#x27;s fitted output rises more per additional kilogram.</span></label><label class="choice"><input type="radio" id="mock-a27-choice-2" name="mock-a27" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">A has the higher fitted output at 30 kg, and B rises more per additional kilogram.</span></label><label class="choice"><input type="radio" id="mock-a27-choice-3" name="mock-a27" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The two fitted lines must have the same slope.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a28" class="mock-item" data-mock-item aria-labelledby="mock-a28-title">
+<div class="mock-item-heading"><h4 id="mock-a28-title">A28</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a28-prompt">Which observation supports stopping a k-means run under the assignment-stability rule?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a28-prompt"><label class="choice"><input type="radio" id="mock-a28-choice-0" name="mock-a28" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">No point changes its cluster during the latest reassignment.</span></label><label class="choice"><input type="radio" id="mock-a28-choice-1" name="mock-a28" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">One point changes from cluster 1 to cluster 2.</span></label><label class="choice"><input type="radio" id="mock-a28-choice-2" name="mock-a28" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The number of clusters is increased by one.</span></label><label class="choice"><input type="radio" id="mock-a28-choice-3" name="mock-a28" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">A fresh set of random centres has just been chosen.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a29" class="mock-item" data-mock-item aria-labelledby="mock-a29-title">
+<div class="mock-item-heading"><h4 id="mock-a29-title">A29</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a29-prompt">The dashed line cuts the dendrogram at a dissimilarity of 2.5. Which groups does it give?</p>
+<figure class="diagram mock-figure">
+<svg viewBox="0 0 390 188" role="img" aria-label="Dendrogram of five sites. F joins G at 1 and H joins J at 2. K joins the H and J group at 4. The remaining groups join at 6. The dashed line is at 2.5.">
+<path d="M48 20V146H361 M44 125h4 M44 104h4 M44 83h4 M44 62h4 M44 41h4 M44 20h4"
+  fill="none" stroke="#67788c"/>
+<path d="M75 146V125H135V146 M105 125V20H270V62 M195 146V104H255V146 M225 104V62H315V146"
+  fill="none" stroke="#214887" stroke-width="2.5"/>
+<path d="M48 93.5H345" fill="none" stroke="#9a531f" stroke-width="1.6" stroke-dasharray="5 4"/>
+<g fill="currentColor" font-size="15">
+<text x="49" y="16">Dissimilarity</text>
+<text x="25" y="151">0</text><text x="25" y="109">2</text><text x="25" y="67">4</text><text x="25" y="25">6</text>
+<text x="280" y="88" fill="#884716">Cut 2.5</text>
+<text x="75" y="164" text-anchor="middle">F</text><text x="135" y="164" text-anchor="middle">G</text>
+<text x="195" y="164" text-anchor="middle">H</text><text x="255" y="164" text-anchor="middle">J</text>
+<text x="315" y="164" text-anchor="middle">K</text><text x="210" y="184" text-anchor="middle">Site</text>
+</g>
+</svg>
+</figure>
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a29-prompt"><label class="choice"><input type="radio" id="mock-a29-choice-0" name="mock-a29" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">{F, G, H, J, K}</span></label><label class="choice"><input type="radio" id="mock-a29-choice-1" name="mock-a29" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">{F, G}, {H, J}, {K}</span></label><label class="choice"><input type="radio" id="mock-a29-choice-2" name="mock-a29" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">{F}, {G}, {H}, {J}, {K}</span></label><label class="choice"><input type="radio" id="mock-a29-choice-3" name="mock-a29" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">{F, G}, {H, J, K}</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a30" class="mock-item" data-mock-item aria-labelledby="mock-a30-title">
+<div class="mock-item-heading"><h4 id="mock-a30-title">A30</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a30-prompt">Three of eight repair orders contain both a new cable and an adapter. The minimum support is 0.375. Which statement is true?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a30-prompt"><label class="choice"><input type="radio" id="mock-a30-choice-0" name="mock-a30" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The support is 0.30 and the itemset is infrequent.</span></label><label class="choice"><input type="radio" id="mock-a30-choice-1" name="mock-a30" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The support is 0.375 and the itemset is infrequent.</span></label><label class="choice"><input type="radio" id="mock-a30-choice-2" name="mock-a30" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The support is 3 and the itemset is frequent.</span></label><label class="choice"><input type="radio" id="mock-a30-choice-3" name="mock-a30" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The support is 0.375 and the itemset is frequent.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a31" class="mock-item" data-mock-item aria-labelledby="mock-a31-title">
+<div class="mock-item-heading"><h4 id="mock-a31-title">A31</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a31-prompt">Which task is an example of unsupervised learning?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a31-prompt"><label class="choice"><input type="radio" id="mock-a31-choice-0" name="mock-a31" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Group lighthouse sites by measurements without any predefined labels.</span></label><label class="choice"><input type="radio" id="mock-a31-choice-1" name="mock-a31" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Predict a marked defect type using labelled training images.</span></label><label class="choice"><input type="radio" id="mock-a31-choice-2" name="mock-a31" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Predict the repair cost recorded for past machines.</span></label><label class="choice"><input type="radio" id="mock-a31-choice-3" name="mock-a31" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Predict whether a past application was approved using its recorded decision.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a32" class="mock-item" data-mock-item aria-labelledby="mock-a32-title">
+<div class="mock-item-heading"><h4 id="mock-a32-title">A32</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a32-prompt">A model predicts whether a component will pass inspection. Which column should be used as the training label?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a32-prompt"><label class="choice"><input type="radio" id="mock-a32-choice-0" name="mock-a32" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The component&#x27;s recorded width.</span></label><label class="choice"><input type="radio" id="mock-a32-choice-1" name="mock-a32" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The result &#x27;pass&#x27; or &#x27;fail&#x27; assigned by the inspector.</span></label><label class="choice"><input type="radio" id="mock-a32-choice-2" name="mock-a32" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The supplier code available before inspection.</span></label><label class="choice"><input type="radio" id="mock-a32-choice-3" name="mock-a32" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The machine&#x27;s running temperature.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a33" class="mock-item" data-mock-item aria-labelledby="mock-a33-title">
+<div class="mock-item-heading"><h4 id="mock-a33-title">A33</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a33-prompt">A model and its settings are now fixed. Which data should be used to estimate its performance on new records?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a33-prompt"><label class="choice"><input type="radio" id="mock-a33-choice-0" name="mock-a33" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The training records.</span></label><label class="choice"><input type="radio" id="mock-a33-choice-1" name="mock-a33" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The records repeatedly used to choose settings.</span></label><label class="choice"><input type="radio" id="mock-a33-choice-2" name="mock-a33" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">A held-out test set that played no part in training or choosing settings.</span></label><label class="choice"><input type="radio" id="mock-a33-choice-3" name="mock-a33" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Only the training records the model gets right.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a34" class="mock-item" data-mock-item aria-labelledby="mock-a34-title">
+<div class="mock-item-heading"><h4 id="mock-a34-title">A34</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a34-prompt">The positive class is 'leak'. A detector sends a leak alert for a valve that has no leak. What type of error is this?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a34-prompt"><label class="choice"><input type="radio" id="mock-a34-choice-0" name="mock-a34" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">True positive</span></label><label class="choice"><input type="radio" id="mock-a34-choice-1" name="mock-a34" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">False negative</span></label><label class="choice"><input type="radio" id="mock-a34-choice-2" name="mock-a34" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">True negative</span></label><label class="choice"><input type="radio" id="mock-a34-choice-3" name="mock-a34" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">False positive</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a35" class="mock-item" data-mock-item aria-labelledby="mock-a35-title">
+<div class="mock-item-heading"><h4 id="mock-a35-title">A35</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a35-prompt">A model has very low training error and much higher error on comparable held-out data. Which problem does this most strongly suggest?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a35-prompt"><label class="choice"><input type="radio" id="mock-a35-choice-0" name="mock-a35" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Overfitting</span></label><label class="choice"><input type="radio" id="mock-a35-choice-1" name="mock-a35" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Underfitting</span></label><label class="choice"><input type="radio" id="mock-a35-choice-2" name="mock-a35" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">A perfect fit to the population</span></label><label class="choice"><input type="radio" id="mock-a35-choice-3" name="mock-a35" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Correctly chosen class labels</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a36" class="mock-item" data-mock-item aria-labelledby="mock-a36-title">
+<div class="mock-item-heading"><h4 id="mock-a36-title">A36</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a36-prompt">A weight is 7, its current loss gradient is +3 and the learning rate is 0.2. What is the updated weight after one gradient descent step?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a36-prompt"><label class="choice"><input type="radio" id="mock-a36-choice-0" name="mock-a36" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">7.6</span></label><label class="choice"><input type="radio" id="mock-a36-choice-1" name="mock-a36" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">6.4</span></label><label class="choice"><input type="radio" id="mock-a36-choice-2" name="mock-a36" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">4.0</span></label><label class="choice"><input type="radio" id="mock-a36-choice-3" name="mock-a36" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">7.0</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a37" class="mock-item" data-mock-item aria-labelledby="mock-a37-title">
+<div class="mock-item-heading"><h4 id="mock-a37-title">A37</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a37-prompt">A model trains for 3 epochs on 156 records. It processes all records in every epoch, using batches of 26 records. It updates once per batch. How many updates does it make?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a37-prompt"><label class="choice"><input type="radio" id="mock-a37-choice-0" name="mock-a37" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">6</span></label><label class="choice"><input type="radio" id="mock-a37-choice-1" name="mock-a37" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">26</span></label><label class="choice"><input type="radio" id="mock-a37-choice-2" name="mock-a37" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">78</span></label><label class="choice"><input type="radio" id="mock-a37-choice-3" name="mock-a37" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">18</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a38" class="mock-item" data-mock-item aria-labelledby="mock-a38-title">
+<div class="mock-item-heading"><h4 id="mock-a38-title">A38</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a38-prompt">For a classification task, the five nearest records in order have labels D, F, F, D and D. What does an unweighted KNN with k = 3 predict?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a38-prompt"><label class="choice"><input type="radio" id="mock-a38-choice-0" name="mock-a38" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">D</span></label><label class="choice"><input type="radio" id="mock-a38-choice-1" name="mock-a38" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">Both D and F</span></label><label class="choice"><input type="radio" id="mock-a38-choice-2" name="mock-a38" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">F</span></label><label class="choice"><input type="radio" id="mock-a38-choice-3" name="mock-a38" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The label of the fifth record</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a39" class="mock-item" data-mock-item aria-labelledby="mock-a39-title">
+<div class="mock-item-heading"><h4 id="mock-a39-title">A39</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a39-prompt">Node X in a classification tree contains only class A. Node Y contains equal numbers of class A and class B. Which statement is true?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a39-prompt"><label class="choice"><input type="radio" id="mock-a39-choice-0" name="mock-a39" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Both nodes are equally pure.</span></label><label class="choice"><input type="radio" id="mock-a39-choice-1" name="mock-a39" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">X has Gini impurity 0 and is purer than Y.</span></label><label class="choice"><input type="radio" id="mock-a39-choice-2" name="mock-a39" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">Y has Gini impurity 0 and is purer than X.</span></label><label class="choice"><input type="radio" id="mock-a39-choice-3" name="mock-a39" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">X has Gini impurity 1.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-a40" class="mock-item" data-mock-item aria-labelledby="mock-a40-title">
+<div class="mock-item-heading"><h4 id="mock-a40-title">A40</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-a40-prompt">Three strongly related measurements are replaced by one principal-component score. What does the new score represent?</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-a40-prompt"><label class="choice"><input type="radio" id="mock-a40-choice-0" name="mock-a40" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">A new coordinate obtained from the original measurements.</span></label><label class="choice"><input type="radio" id="mock-a40-choice-1" name="mock-a40" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">A predicted category assigned from training labels.</span></label><label class="choice"><input type="radio" id="mock-a40-choice-2" name="mock-a40" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The number of clusters found.</span></label><label class="choice"><input type="radio" id="mock-a40-choice-3" name="mock-a40" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">A raw reading chosen at random from the three columns.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article></section><section class="mock-part" id="mock-section-b" aria-labelledby="mock-section-b-title"><div class="mock-part-heading"><h3 id="mock-section-b-title"><span class="section-letter">B</span> Multiple choice</h3><strong>10 marks</strong></div><p class="mock-instruction">Select all correct answers. Each exact set earns 2 marks.</p><article id="mock-b1" class="mock-item" data-mock-item aria-labelledby="mock-b1-title">
+<div class="mock-item-heading"><h4 id="mock-b1-title">B1</h4><span>2 marks</span></div>
+<p class="mock-prompt" id="mock-b1-prompt">Team R randomly draws four employees from every shift. Team S randomly picks two shifts and includes every employee in them. Team T asks its initial interviewees to recommend further participants. Select all correct descriptions.</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-b1-prompt"><label class="choice"><input type="checkbox" id="mock-b1-choice-0" name="mock-b1" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">R uses stratified random sampling.</span></label><label class="choice"><input type="checkbox" id="mock-b1-choice-1" name="mock-b1" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">S uses cluster sampling.</span></label><label class="choice"><input type="checkbox" id="mock-b1-choice-2" name="mock-b1" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">R uses quota sampling because it draws the same number from each shift.</span></label><label class="choice"><input type="checkbox" id="mock-b1-choice-3" name="mock-b1" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">T uses snowball sampling.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-b2" class="mock-item" data-mock-item aria-labelledby="mock-b2-title">
+<div class="mock-item-heading"><h4 id="mock-b2-title">B2</h4><span>2 marks</span></div>
+<p class="mock-prompt" id="mock-b2-prompt">A repair manager uses the table to decide which stage to investigate first. Select all statements that correctly apply the McCandless framework to the display.</p>
+<figure class="mock-figure">
+<div class="table-frame">
+<table>
+  <caption>Typical time at each repair stage</caption>
+  <thead><tr><th scope="col">Stage</th><th scope="col">Time (minutes)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Intake</th><td>4</td></tr>
+    <tr><th scope="row">Testing</th><td>16</td></tr>
+    <tr><th scope="row">Hand-off</th><td>5</td></tr>
+  </tbody>
+</table>
+</div></figure>
+<div class="choices mock-choices" role="group" aria-labelledby="mock-b2-prompt"><label class="choice"><input type="checkbox" id="mock-b2-choice-0" name="mock-b2" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The information in this table is the staff&#x27;s preferences.</span></label><label class="choice"><input type="checkbox" id="mock-b2-choice-1" name="mock-b2" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The main story is that testing takes the longest.</span></label><label class="choice"><input type="checkbox" id="mock-b2-choice-2" name="mock-b2" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The goal is to put the same font on each row.</span></label><label class="choice"><input type="checkbox" id="mock-b2-choice-3" name="mock-b2" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">A suitable goal is to identify the stage whose delays should be investigated first.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-b3" class="mock-item" data-mock-item aria-labelledby="mock-b3-title">
+<div class="mock-item-heading"><h4 id="mock-b3-title">B3</h4><span>2 marks</span></div>
+<p class="mock-prompt" id="mock-b3-prompt">An itemset containing tape, labels and clips is frequent. The minimum support remains fixed. Select all statements that must hold.</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-b3-prompt"><label class="choice"><input type="checkbox" id="mock-b3-choice-0" name="mock-b3" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">Every superset of the itemset is frequent.</span></label><label class="choice"><input type="checkbox" id="mock-b3-choice-1" name="mock-b3" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The subset containing tape and clips is frequent.</span></label><label class="choice"><input type="checkbox" id="mock-b3-choice-2" name="mock-b3" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">A transaction containing just one of the three items counts toward their joint support.</span></label><label class="choice"><input type="checkbox" id="mock-b3-choice-3" name="mock-b3" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">Adding an item cannot increase support.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-b4" class="mock-item" data-mock-item aria-labelledby="mock-b4-title">
+<div class="mock-item-heading"><h4 id="mock-b4-title">B4</h4><span>2 marks</span></div>
+<p class="mock-prompt" id="mock-b4-prompt">A model predicts time in minutes. Its MAE is 2 and its MSE is 9 on the same validation set. Select all correct statements.</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-b4-prompt"><label class="choice"><input type="checkbox" id="mock-b4-choice-0" name="mock-b4" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The RMSE is 3 minutes.</span></label><label class="choice"><input type="checkbox" id="mock-b4-choice-1" name="mock-b4" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The MSE has units of minutes squared.</span></label><label class="choice"><input type="checkbox" id="mock-b4-choice-2" name="mock-b4" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">The RMSE has units of minutes squared.</span></label><label class="choice"><input type="checkbox" id="mock-b4-choice-3" name="mock-b4" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">The MAE averages signed errors.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-b5" class="mock-item" data-mock-item aria-labelledby="mock-b5-title">
+<div class="mock-item-heading"><h4 id="mock-b5-title">B5</h4><span>2 marks</span></div>
+<p class="mock-prompt" id="mock-b5-prompt">A classifier learns weights from training data, using a learning rate of 0.05. Validation loss is lowest at epoch 5, then rises while training loss keeps falling. Select all correct statements.</p>
+
+<div class="choices mock-choices" role="group" aria-labelledby="mock-b5-prompt"><label class="choice"><input type="checkbox" id="mock-b5-choice-0" name="mock-b5" value="0" data-mock-response><span class="letter">A</span><span class="choice-label">The learning rate is a hyperparameter.</span></label><label class="choice"><input type="checkbox" id="mock-b5-choice-1" name="mock-b5" value="1" data-mock-response><span class="letter">B</span><span class="choice-label">The learned weights are hyperparameters.</span></label><label class="choice"><input type="checkbox" id="mock-b5-choice-2" name="mock-b5" value="2" data-mock-response><span class="letter">C</span><span class="choice-label">An early-stopping procedure can retain the model from epoch 5.</span></label><label class="choice"><input type="checkbox" id="mock-b5-choice-3" name="mock-b5" value="3" data-mock-response><span class="letter">D</span><span class="choice-label">A separate test set can be reserved for final evaluation.</span></label></div>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article></section><section class="mock-part" id="mock-section-c" aria-labelledby="mock-section-c-title"><div class="mock-part-heading"><h3 id="mock-section-c-title"><span class="section-letter">C</span> Fill in the blanks</h3><strong>10 marks</strong></div><p class="mock-instruction">Write one English term or short phrase in each box. Each correct answer earns 1 mark.</p><article id="mock-c1" class="mock-item" data-mock-item aria-labelledby="mock-c1-title">
+<div class="mock-item-heading"><h4 id="mock-c1-title">C1</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c1-prompt">The statistic defined as the most frequently observed value is the __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c1-term"><span>Answer</span><input id="mock-c1-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c2" class="mock-item" data-mock-item aria-labelledby="mock-c2-title">
+<div class="mock-item-heading"><h4 id="mock-c2-title">C2</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c2-prompt">On a box plot, the boundary at the 25th percentile is called the __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c2-term"><span>Answer</span><input id="mock-c2-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c3" class="mock-item" data-mock-item aria-labelledby="mock-c3-title">
+<div class="mock-item-heading"><h4 id="mock-c3-title">C3</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c3-prompt">A planner estimates rain based on personal judgement, without counting equally likely outcomes or using a frequency record. This is __________ probability.</p>
+
+<label class="numeric-field mock-input" for="mock-c3-term"><span>Answer</span><input id="mock-c3-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c4" class="mock-item" data-mock-item aria-labelledby="mock-c4-title">
+<div class="mock-item-heading"><h4 id="mock-c4-title">C4</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c4-prompt">A normal variable is converted to z scores. The resulting distribution has mean 0 and standard deviation 1. It is the __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c4-term"><span>Answer</span><input id="mock-c4-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c5" class="mock-item" data-mock-item aria-labelledby="mock-c5-title">
+<div class="mock-item-heading"><h4 id="mock-c5-title">C5</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c5-prompt">A researcher takes large random samples of the same size. Observations are independent and identically distributed with finite non-zero variance. The central limit theorem concerns the sampling distribution of the __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c5-term"><span>Answer</span><input id="mock-c5-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c6" class="mock-item" data-mock-item aria-labelledby="mock-c6-title">
+<div class="mock-item-heading"><h4 id="mock-c6-title">C6</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c6-prompt">A survey specifies how many responses it needs from each age group. Interviewers then approach convenient respondents to fill those numbers. The method is __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c6-term"><span>Answer</span><input id="mock-c6-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c7" class="mock-item" data-mock-item aria-labelledby="mock-c7-title">
+<div class="mock-item-heading"><h4 id="mock-c7-title">C7</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c7-prompt">The clustering method taught in class that forms clusters from dense regions and can label isolated points as noise has the acronym __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c7-term"><span>Answer</span><input id="mock-c7-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c8" class="mock-item" data-mock-item aria-labelledby="mock-c8-title">
+<div class="mock-item-heading"><h4 id="mock-c8-title">C8</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c8-prompt">The fraction of all transactions that contain every item in a given itemset is its __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c8-term"><span>Answer</span><input id="mock-c8-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c9" class="mock-item" data-mock-item aria-labelledby="mock-c9-title">
+<div class="mock-item-heading"><h4 id="mock-c9-title">C9</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c9-prompt">The optimization method that updates weights in the direction opposite to the loss gradient is called __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c9-term"><span>Answer</span><input id="mock-c9-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-c10" class="mock-item" data-mock-item aria-labelledby="mock-c10-title">
+<div class="mock-item-heading"><h4 id="mock-c10-title">C10</h4><span>1 mark</span></div>
+<p class="mock-prompt" id="mock-c10-prompt">A linear model is written as ŷ = b + w × x. One name for b is __________.</p>
+
+<label class="numeric-field mock-input" for="mock-c10-term"><span>Answer</span><input id="mock-c10-term" type="text" autocomplete="off" spellcheck="false" maxlength="100" data-mock-response></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article></section><section class="mock-part" id="mock-section-d" aria-labelledby="mock-section-d-title"><div class="mock-part-heading"><h3 id="mock-section-d-title"><span class="section-letter">D</span> Calculations</h3><strong>28 marks</strong></div><p class="mock-instruction">Fill the numbered boxes. Each correct box earns 1 mark. Use the space below each question to practise showing your working.</p><article id="mock-d1" class="mock-item" data-mock-item aria-labelledby="mock-d1-title">
+<div class="mock-item-heading"><h4 id="mock-d1-title">D1</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-d1-prompt">A manufacturer lists 100 tiles. Forty are glazed (event A), 50 contain recycled clay (event B), and 16 satisfy both conditions. One tile is selected at random. Find the two conditional probabilities, the joint probability and the joint probability that would be implied by independence.</p>
+
+<div class="mock-calculations"><label class="numeric-field mock-input" for="mock-d1-blank-1"><span>1. P(B given A)</span><input id="mock-d1-blank-1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d1-blank-2"><span>2. P(A given B)</span><input id="mock-d1-blank-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d1-blank-3"><span>3. P(A and B)</span><input id="mock-d1-blank-3" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d1-blank-4"><span>4. P(A) × P(B)</span><input id="mock-d1-blank-4" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label></div><label class="written-field" for="mock-d1-working"><span>Working (optional)</span><textarea id="mock-d1-working" rows="2" maxlength="2400" data-mock-working></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-d2" class="mock-item" data-mock-item aria-labelledby="mock-d2-title">
+<div class="mock-item-heading"><h4 id="mock-d2-title">D2</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-d2-prompt">A monitoring station receives signals one at a time at a constant mean rate of five per hour. Counts in non-overlapping intervals are independent. Use 0.1353 for e<sup>−2</sup>. For the next 24 minutes, find the interval in hours, the Poisson mean, the probability of exactly one signal, and the probability that the wait to the next signal is at most 24 minutes.</p>
+
+<div class="mock-calculations"><label class="numeric-field mock-input" for="mock-d2-blank-1"><span>1. Interval (hours)</span><input id="mock-d2-blank-1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d2-blank-2"><span>2. Mean count in this interval</span><input id="mock-d2-blank-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d2-blank-3"><span>3. Probability of exactly one signal</span><input id="mock-d2-blank-3" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d2-blank-4"><span>4. Probability of waiting at most 24 minutes</span><input id="mock-d2-blank-4" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label></div><label class="written-field" for="mock-d2-working"><span>Working (optional)</span><textarea id="mock-d2-working" rows="2" maxlength="2400" data-mock-working></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-d3" class="mock-item" data-mock-item aria-labelledby="mock-d3-title">
+<div class="mock-item-heading"><h4 id="mock-d3-title">D3</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-d3-prompt">The thickness X of a coating is normally distributed with mean 46 μm and variance 9 μm². Use the 68–95–99.7 rule for the probabilities. Find the standard deviation, the z score of 40 μm, the probability that X is below 49 μm, and the probability that X lies from 40 to 49 μm.</p>
+
+<div class="mock-calculations"><label class="numeric-field mock-input" for="mock-d3-blank-1"><span>1. Standard deviation (μm)</span><input id="mock-d3-blank-1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d3-blank-2"><span>2. z score of 40 μm</span><input id="mock-d3-blank-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d3-blank-3"><span>3. P(X &lt; 49)</span><input id="mock-d3-blank-3" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d3-blank-4"><span>4. P(40 ≤ X ≤ 49)</span><input id="mock-d3-blank-4" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label></div><label class="written-field" for="mock-d3-working"><span>Working (optional)</span><textarea id="mock-d3-working" rows="2" maxlength="2400" data-mock-working></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-d4" class="mock-item" data-mock-item aria-labelledby="mock-d4-title">
+<div class="mock-item-heading"><h4 id="mock-d4-title">D4</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-d4-prompt">An archivist has 864 records numbered 1 to 864 and plans to sample 48. For a systematic random sample, the random start is record 13. As a separate plan, a proportional quota sample of 48 uses the same register. It contains 198 permits, 270 invoices and 396 other records. Find the systematic interval, the fourth selected record, and the quotas for permits and invoices.</p>
+
+<div class="mock-calculations"><label class="numeric-field mock-input" for="mock-d4-blank-1"><span>1. Systematic interval</span><input id="mock-d4-blank-1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d4-blank-2"><span>2. Fourth selected record number</span><input id="mock-d4-blank-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d4-blank-3"><span>3. Permit quota</span><input id="mock-d4-blank-3" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d4-blank-4"><span>4. Invoice quota</span><input id="mock-d4-blank-4" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label></div><label class="written-field" for="mock-d4-working"><span>Working (optional)</span><textarea id="mock-d4-working" rows="2" maxlength="2400" data-mock-working></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-d5" class="mock-item" data-mock-item aria-labelledby="mock-d5-title">
+<div class="mock-item-heading"><h4 id="mock-d5-title">D5</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-d5-prompt">A survey robot groups floor markers using k-means and Euclidean distance. Both coordinates are in metres. Cluster A contains (0, 0) and (4, 0), so its centre is (2, 0). Cluster B contains (4, 8) and (6, 6), so its centre is (5, 7). Assign the new marker P = (5, 4) to its nearer centre. Keep the other memberships fixed for this update. Give both distances and the new coordinates of the centre that receives P.</p>
+
+<div class="mock-calculations"><label class="numeric-field mock-input" for="mock-d5-blank-1"><span>1. Distance from P to the current centre of A (m)</span><input id="mock-d5-blank-1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d5-blank-2"><span>2. Distance from P to the current centre of B (m)</span><input id="mock-d5-blank-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d5-blank-3"><span>3. New centre, x coordinate (m)</span><input id="mock-d5-blank-3" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d5-blank-4"><span>4. New centre, y coordinate (m)</span><input id="mock-d5-blank-4" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label></div><label class="written-field" for="mock-d5-working"><span>Working (optional)</span><textarea id="mock-d5-working" rows="2" maxlength="2400" data-mock-working></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-d6" class="mock-item" data-mock-item aria-labelledby="mock-d6-title">
+<div class="mock-item-heading"><h4 id="mock-d6-title">D6</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-d6-prompt">A linear model predicts cooling time in minutes as 11 + 3x, where x is thickness in millimetres. First find the prediction for x = 4. Then use the four validation records in the table to calculate MAE, MSE and RMSE.</p>
+<figure class="mock-figure"><div class="table-frame">
+<table>
+  <caption>Validation records for the cooling-time model</caption>
+  <thead><tr><th scope="col">Batch</th><th scope="col">Observed (min)</th><th scope="col">Predicted (min)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>27</td><td>23</td></tr>
+    <tr><th scope="row">2</th><td>20</td><td>20</td></tr>
+    <tr><th scope="row">3</th><td>26</td><td>26</td></tr>
+    <tr><th scope="row">4</th><td>41</td><td>41</td></tr>
+  </tbody>
+</table>
+</div></figure>
+<div class="mock-calculations"><label class="numeric-field mock-input" for="mock-d6-blank-1"><span>1. Prediction when x = 4 (min)</span><input id="mock-d6-blank-1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d6-blank-2"><span>2. MAE (min)</span><input id="mock-d6-blank-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d6-blank-3"><span>3. MSE (min²)</span><input id="mock-d6-blank-3" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d6-blank-4"><span>4. RMSE (min)</span><input id="mock-d6-blank-4" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label></div><label class="written-field" for="mock-d6-working"><span>Working (optional)</span><textarea id="mock-d6-working" rows="2" maxlength="2400" data-mock-working></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-d7" class="mock-item" data-mock-item aria-labelledby="mock-d7-title">
+<div class="mock-item-heading"><h4 id="mock-d7-title">D7</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-d7-prompt">A binary logistic model estimates whether a package needs inspection. Its score is z = −4 + 0.5x₁ + 3x₂. A package has x₁ = 6 crease marks and x₂ = 1 for an uneven seal. Use the table to find the probability of class 1. A package is assigned to class 1 if its probability is at least the threshold. Give the score, probability, and predicted class for each of the two thresholds.</p>
+<figure class="mock-figure"><div class="table-frame">
+<table>
+  <caption>Sigmoid values to use</caption>
+  <thead><tr><th scope="col">Score</th><th scope="col">−2</th><th scope="col">0</th><th scope="col">2</th></tr></thead>
+  <tbody><tr><th scope="row">Probability</th><td>0.119</td><td>0.500</td><td>0.881</td></tr></tbody>
+</table>
+</div></figure>
+<div class="mock-calculations"><label class="numeric-field mock-input" for="mock-d7-blank-1"><span>1. Linear score z</span><input id="mock-d7-blank-1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d7-blank-2"><span>2. Probability of class 1</span><input id="mock-d7-blank-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d7-blank-3"><span>3. Class at threshold 0.85, enter 0 or 1</span><input id="mock-d7-blank-3" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label><label class="numeric-field mock-input" for="mock-d7-blank-4"><span>4. Class at threshold 0.90, enter 0 or 1</span><input id="mock-d7-blank-4" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="60" data-mock-response></label></div><label class="written-field" for="mock-d7-working"><span>Working (optional)</span><textarea id="mock-d7-working" rows="2" maxlength="2400" data-mock-working></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article></section><section class="mock-part" id="mock-section-e" aria-labelledby="mock-section-e-title"><div class="mock-part-heading"><h3 id="mock-section-e-title"><span class="section-letter">E</span> Short discussion</h3><strong>12 marks</strong></div><p class="mock-instruction">Write brief answers in English. After submitting, mark each response against four points.</p><article id="mock-e1" class="mock-item" data-mock-item aria-labelledby="mock-e1-title">
+<div class="mock-item-heading"><h4 id="mock-e1-title">E1</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-e1-prompt">A nursery records the number of seedling trays it waters and the litres of water it uses on four days. Name the chart type. Write an informative title and describe the overall association in one sentence.</p>
+<figure class="diagram mock-figure">
+<svg viewBox="0 0 360 180" role="img" aria-label="Scatter plot of water use in litres against seedling trays, with points at (6,18), (10,27), (14,35) and (18,45).">
+<path d="M43 22V137H339 M39 115h4 M39 93h4 M39 71h4 M39 49h4 M39 27h4 M127 137v4 M183 137v4 M239 137v4 M295 137v4"
+  fill="none" stroke="#70829a"/>
+<path d="M43 115H339 M43 93H339 M43 71H339 M43 49H339 M43 27H339" fill="none" stroke="#e0e7f1"/>
+<g fill="#235a81"><circle cx="127" cy="97.4" r="4.4"/><circle cx="183" cy="77.6" r="4.4"/>
+<circle cx="239" cy="60" r="4.4"/><circle cx="295" cy="38" r="4.4"/></g>
+<g fill="currentColor" font-size="14">
+<text x="30" y="17">Water used (L)</text>
+<text x="25" y="142">0</text><text x="19" y="120">10</text><text x="19" y="98">20</text><text x="19" y="76">30</text><text x="19" y="54">40</text><text x="19" y="32">50</text>
+<text x="122" y="156">6</text><text x="174" y="156">10</text><text x="230" y="156">14</text><text x="286" y="156">18</text>
+<text x="132" y="112">(6, 18)</text><text x="188" y="92">(10, 27)</text><text x="244" y="74">(14, 35)</text><text x="299" y="30">(18, 45)</text>
+<text x="200" y="175" text-anchor="middle">Seedling trays watered (count)</text>
+</g>
+</svg>
+</figure>
+<label class="written-field" for="mock-e1-written"><span>Your answer</span><textarea id="mock-e1-written" rows="4" maxlength="3000" data-mock-response></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-e2" class="mock-item" data-mock-item aria-labelledby="mock-e2-title">
+<div class="mock-item-heading"><h4 id="mock-e2-title">E2</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-e2-prompt">A bakery has records of oven temperature, tray load, and observed baking time. Plan A uses these records to predict baking time for a new batch. Plan B uses temperature and tray load to find groups of similar batches. Explain whether each plan is supervised or unsupervised. Identify any label it uses and say what each plan outputs.</p>
+
+<label class="written-field" for="mock-e2-written"><span>Your answer</span><textarea id="mock-e2-written" rows="4" maxlength="3000" data-mock-response></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article><article id="mock-e3" class="mock-item" data-mock-item aria-labelledby="mock-e3-title">
+<div class="mock-item-heading"><h4 id="mock-e3-title">E3</h4><span>4 marks</span></div>
+<p class="mock-prompt" id="mock-e3-prompt">A greenhouse log allows relative humidity readings from 0% to 100%. Each inspection has its own ID. An export contains readings of −3% and 108%, and two rows have the same inspection ID. Identify the two data-quality issues and explain how you would check and handle each before reporting the distribution.</p>
+
+<label class="written-field" for="mock-e3-written"><span>Your answer</span><textarea id="mock-e3-written" rows="4" maxlength="3000" data-mock-response></textarea></label>
+<div class="mock-answer" lang="zh-CN" hidden></div>
+</article></section>
+<div class="mock-footer">
+<p id="mock-progress" role="status"></p>
+<button class="primary" type="submit">Submit paper</button>
+</div>
+</form>
+<a class="exam-link mock-return" href="#mock-result" lang="zh-CN" hidden>返回分区成绩</a>
+</div>
+<script type="application/json" id="mock-answer-key">{"sections": {"A": 40, "B": 10, "C": 10, "D": 28, "E": 12}, "questions": [{"id": "mock-a1", "part": "A", "points": 1, "english": "B. Qualitative data, because each code identifies a room.", "chinese": "房间代码只用来认房间。代码差或平均数都不表示房间的实际大小，因此是定性数据。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a2", "part": "A", "points": 1, "english": "D. Veracity", "chinese": "重复入库会让发货量偏高。Veracity 指记录的可信度。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a3", "part": "A", "points": 1, "english": "C. Lasso regression", "chinese": "Lasso 对权重取绝对值再加总。Ridge 的惩罚项则用权重的平方和。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a4", "part": "A", "points": 1, "english": "A. Descriptive statistics", "chinese": "结论只描述已量过的 35 个柜台。用这批数据估计所有柜台的等待时间才是推断统计。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a5", "part": "A", "points": 1, "english": "B. The mean increases and the median stays at 5.", "chinese": "改的是排序最右端，第三项仍是 5。总和增加，条数仍为 5，均值上升。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a6", "part": "A", "points": 1, "english": "D. 14 to 31 minutes", "chinese": "箱体两端是第 25 与第 75 百分位数，14 到 31 分钟覆盖中间的一半。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a7", "part": "A", "points": 1, "english": "C. Histogram", "chinese": "直方图把一个连续数值按相邻区间分组，题中每根等宽柱的高度是该档电池数。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a8", "part": "A", "points": 1, "english": "A. The first pair has the stronger linear association and its direction is negative.", "chinese": "负号给方向。比较强弱看绝对值，0.72 大于 0.31。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a9", "part": "A", "points": 1, "english": "D. Uncertainty in the estimated mean response time at each hour.", "chinese": "图带对应各时点的均值估计。它描述均值的估计不确定性，不能读成个体等待时间的覆盖范围。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a10", "part": "A", "points": 1, "english": "B. More billing tickets were recorded on Tuesday.", "chinese": "交叉格只记录周二的账单类工单数。图例规定深色表示笔数更高。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a11", "part": "A", "points": 1, "english": "B. Empirical probability", "chinese": "用观察到的 36 次除以 90 次观测得到经验概率。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a12", "part": "A", "points": 1, "english": "D. {red, white, grey}", "chinese": "样本空间包括一次抽取所有可能的颜色。只列其中一部分是某个事件。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a13", "part": "A", "points": 1, "english": "C. 0.35", "chinese": "题设两事件独立，两个事件同时发生的概率为 0.7 × 0.5＝0.35。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a14", "part": "A", "points": 1, "english": "A. 6/30", "chinese": "已知紧急，就只在 30 笔紧急请求里数需要上门的 6 笔。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a15", "part": "A", "points": 1, "english": "C. The number of damaged books in a shipment.", "chinese": "损坏书本的数量只能取 0、1、2 等整数，其余三项是可在区间连续取值的测量。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a16", "part": "A", "points": 1, "english": "B. 0.25", "chinese": "所有可能值的概率之和为 1。前三项合计 0.75，最后一项为 0.25。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a17", "part": "A", "points": 1, "english": "A. 0.65", "chinese": "伯努利变量的均值就是取 1 的概率。按加权平均，1×0.65＋0×0.35＝0.65。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a18", "part": "A", "points": 1, "english": "D. The number of successful tests in 15 independent trials with the same success probability.", "chinese": "二项计数固定试验次数，各次独立且成功率相同。最后一项条件完整。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a19", "part": "A", "points": 1, "english": "C. 2.4", "chinese": "泊松 λ 对应所问整段。18 分钟等于 0.3 小时，平均订单数为 8×0.3＝2.4。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a20", "part": "A", "points": 1, "english": "B. 0.30", "chinese": "全区间宽 10 分钟，所求区间宽 3 分钟且完全落在全区间内。概率等于 3÷10。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a21", "part": "A", "points": 1, "english": "C. 34 and 6", "chinese": "记号第二项是方差 36，标准差为其平方根 6。均值直接读第一项 34。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a22", "part": "A", "points": 1, "english": "D. 12 minutes", "chinese": "用 1 除以每小时速率，得 1/5 小时。转为分钟为 60÷5＝12。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a23", "part": "A", "points": 1, "english": "C. Cluster sampling", "chinese": "抽签直接抽中的是分馆，调查涵盖被抽中分馆内的全部来访者。这是整群抽样。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a24", "part": "A", "points": 1, "english": "A. Systematic random sampling", "chinese": "有随机起点，也有固定编号间隔，两个线索共同指向系统随机抽样。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a25", "part": "A", "points": 1, "english": "B. People with particularly strong views may be more likely to respond.", "chinese": "自愿回应由乘客自行决定是否参加。体验特别好或差的人可能更愿意填写，样本意见容易偏向这些人。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a26", "part": "A", "points": 1, "english": "D. The sampling distribution of the sample mean.", "chinese": "每批样本算一个均值。中心极限定理描述的是这些均值形成的抽样分布。个体重量的总体分布仍可偏斜。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a27", "part": "A", "points": 1, "english": "C. A has the higher fitted output at 30 kg, and B rises more per additional kilogram.", "chinese": "同一横坐标处比较高度，180 大于 170。比较每多 1 千克的变化要看斜率，B 的斜率较大。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a28", "part": "A", "points": 1, "english": "A. No point changes its cluster during the latest reassignment.", "chinese": "一轮重新分配后没有点换簇，当前分组已经稳定，可以停止。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a29", "part": "A", "points": 1, "english": "B. {F, G}, {H, J}, {K}", "chinese": "在虚线处有三条竖支与切线相交。分别沿支向下读到底部，得到 F/G、H/J 和独立的 K。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a30", "part": "A", "points": 1, "english": "D. The support is 0.375 and the itemset is frequent.", "chinese": "分子是两项俱全的 3 单，分母是全部 8 单。3÷8＝0.375，等于阈值也算频繁。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a31", "part": "A", "points": 1, "english": "A. Group lighthouse sites by measurements without any predefined labels.", "chinese": "第一项只依据测量特征发现分组，训练数据没有指定输出。其余各项有已知的训练目标。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a32", "part": "A", "points": 1, "english": "B. The result &#x27;pass&#x27; or &#x27;fail&#x27; assigned by the inspector.", "chinese": "训练标签是模型要预测的已知结果。宽度、供应商和温度可以是预测时可用的输入。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a33", "part": "A", "points": 1, "english": "C. A held-out test set that played no part in training or choosing settings.", "chinese": "训练集用于拟合，验证集用于选设置。模型固定后，用整个独立测试集估计在新记录上的表现。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a34", "part": "A", "points": 1, "english": "D. False positive", "chinese": "实际无泄漏是负类，模型报泄漏是预测正类，因此是假阳性，也就是误报。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a35", "part": "A", "points": 1, "english": "A. Overfitting", "chinese": "训练数据上表现好，到了类似的新数据却明显变差，这是过拟合常见的表现。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a36", "part": "A", "points": 1, "english": "B. 6.4", "chinese": "沿梯度反方向调参数。新权重＝7−0.2×3＝6.4。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a37", "part": "A", "points": 1, "english": "D. 18", "chinese": "每轮遍历全部 156 条记录，分成 156÷26＝6 个整批。三轮共做 6×3＝18 次更新。", "correct": [3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a38", "part": "A", "points": 1, "english": "C. F", "chinese": "只取前三个近邻，标签是 D、F、F。F 两票，多于 D 的一票。", "correct": [2], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a39", "part": "A", "points": 1, "english": "B. X has Gini impurity 0 and is purer than Y.", "chinese": "X 的占比为 1 和 0，Gini＝1−1²−0²＝0。Y 的两类各占一半，Gini 为 0.5。越小越纯。", "correct": [1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-a40", "part": "A", "points": 1, "english": "A. A new coordinate obtained from the original measurements.", "chinese": "降维保留较少的新坐标。第一主成分的坐标由原来的多项测量共同决定。", "correct": [0], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-b1", "part": "B", "points": 2, "english": "A. R uses stratified random sampling.\u003cbr>B. S uses cluster sampling.\u003cbr>D. T uses snowball sampling.", "chinese": "R 在每一层内随机抽个人。S 随机抽整个班次，抽中后查全体。T 靠受访者转介，属于雪球抽样。", "correct": [0, 1, 3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-b2", "part": "B", "points": 2, "english": "B. The main story is that testing takes the longest.\u003cbr>D. A suitable goal is to identify the stage whose delays should be investigated first.", "chinese": "三段时间是信息。测试时间最长是图表显示的发现。根据发现决定先查哪一段，是管理者使用图表的目标。", "correct": [1, 3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-b3", "part": "B", "points": 2, "english": "B. The subset containing tape and clips is frequent.\u003cbr>D. Adding an item cannot increase support.", "chinese": "去掉一项后，原来命中的交易仍命中，所以子集仍达标。多加一项只会保持或减少共同出现的交易数。", "correct": [1, 3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-b4", "part": "B", "points": 2, "english": "A. The RMSE is 3 minutes.\u003cbr>B. The MSE has units of minutes squared.", "chinese": "RMSE＝√9＝3 分钟。MSE 在求平均前先平方，单位是平方分钟。MAE 每笔先取绝对误差再平均。", "correct": [0, 1], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-b5", "part": "B", "points": 2, "english": "A. The learning rate is a hyperparameter.\u003cbr>C. An early-stopping procedure can retain the model from epoch 5.\u003cbr>D. A separate test set can be reserved for final evaluation.", "chinese": "学习率由人设定，权重由训练学得。早停按验证表现保留第 5 轮。最终评估使用未参与调参的测试集。", "correct": [0, 2, 3], "terms": [], "blanks": [], "rubric": []}, {"id": "mock-c1", "part": "C", "points": 1, "english": "mode", "chinese": "出现次数最多的值叫众数。", "correct": [], "terms": ["mode", "the mode"], "blanks": [], "rubric": []}, {"id": "mock-c2", "part": "C", "points": 1, "english": "lower quartile", "chinese": "第 25 百分位数是下四分位数 Q1。", "correct": [], "terms": ["lower quartile", "first quartile", "first quartile (q1)", "q1", "the lower quartile"], "blanks": [], "rubric": []}, {"id": "mock-c3", "part": "C", "points": 1, "english": "subjective", "chinese": "估计依据是个人判断，对应主观概率。", "correct": [], "terms": ["subjective", "subjective probability"], "blanks": [], "rubric": []}, {"id": "mock-c4", "part": "C", "points": 1, "english": "standard normal distribution", "chinese": "正态变量标准化后得到均值 0、标准差 1 的标准正态分布。", "correct": [], "terms": ["standard normal distribution", "standard normal", "standard gaussian distribution", "the standard normal distribution"], "blanks": [], "rubric": []}, {"id": "mock-c5", "part": "C", "points": 1, "english": "sample mean", "chinese": "每一批样本只产生一个均值。把各批均值放在一起才得到这里的抽样分布。", "correct": [], "terms": ["sample mean", "mean", "the sample mean", "sample average", "arithmetic mean"], "blanks": [], "rubric": []}, {"id": "mock-c6", "part": "C", "points": 1, "english": "quota sampling", "chinese": "先按年龄组定配额，再由访员就近招人，没有在组内随机抽取。", "correct": [], "terms": ["quota sampling", "quota", "non-probability quota sampling", "nonprobability quota sampling"], "blanks": [], "rubric": []}, {"id": "mock-c7", "part": "C", "points": 1, "english": "DBSCAN", "chinese": "DBSCAN 按点的密集程度形成簇。连接不到密集区域的孤立点可以被标作噪声。", "correct": [], "terms": ["DBSCAN"], "blanks": [], "rubric": []}, {"id": "mock-c8", "part": "C", "points": 1, "english": "support", "chinese": "共同出现的交易数除以全部交易数，所得是项集支持度。", "correct": [], "terms": ["support", "itemset support", "relative support", "support of the itemset"], "blanks": [], "rubric": []}, {"id": "mock-c9", "part": "C", "points": 1, "english": "gradient descent", "chinese": "梯度下降沿损失梯度的反方向更新参数。", "correct": [], "terms": ["gradient descent", "the gradient descent method"], "blanks": [], "rubric": []}, {"id": "mock-c10", "part": "C", "points": 1, "english": "intercept", "chinese": "截距或偏置是相加的常数项。所有输入为 0 时，预测值就是这个常数。", "correct": [], "terms": ["intercept", "bias", "bias term", "constant", "constant term", "the intercept", "the bias"], "blanks": [], "rubric": []}, {"id": "mock-d1", "part": "D", "points": 4, "english": "P(B | A) = 16/40 = 0.40. P(A | B) = 16/50 = 0.32. The joint probability is 16/100 = 0.16. Independence would give (40/100)(50/100) = 0.20. The events are therefore dependent.", "chinese": "两个条件概率的分子都是 16，已知 A 时从 40 块里数，已知 B 时从 50 块里数。算联合概率用全部 100 块作分母。独立时交集应为 0.20，实测为 0.16。", "correct": [], "terms": [], "blanks": [{"value": 0.4, "probability": true}, {"value": 0.32, "probability": true}, {"value": 0.16, "probability": true}, {"value": 0.2, "probability": true}], "rubric": []}, {"id": "mock-d2", "part": "D", "points": 4, "english": "The interval is 24/60 = 0.4 hours. Its mean count is 5 × 0.4 = 2. For the Poisson count, P(N = 1) = 2e\u003csup>−2\u003c/sup> ≈ 0.2706. At most 24 minutes of waiting means at least one signal arrives in the interval, so the probability is 1 − e\u003csup>−2\u003c/sup> ≈ 0.8647.", "chinese": "速率按小时给，先把 24 分钟换成 0.4 小时。整段平均 2 次。恰好一次用泊松概率式，2×0.1353。限时内等到等价于这段出现至少一次，用 1 减去零次概率。", "correct": [], "terms": [], "blanks": [{"value": 0.4, "probability": false}, {"value": 2, "probability": false}, {"value": 0.2706, "probability": true}, {"value": 0.8647, "probability": true}], "rubric": []}, {"id": "mock-d3", "part": "D", "points": 4, "english": "The standard deviation is √9 = 3 μm. For 40 μm, z = (40 − 46)/3 = −2. The value 49 μm is one standard deviation above the mean, so P(X &lt; 49) ≈ 0.50 + 0.34 = 0.84. From 40 to 49 μm the two parts have probabilities 0.475 and 0.34, giving approximately 0.815.", "chinese": "先由方差开平方得到标准差 3。40 比均值低两个标准差，49 比均值高一个。低于 49 的区域包含左半 50% 和右侧一格 34%。40 至 49 横跨均值，左边取 95% 的一半，右边取 68% 的一半。", "correct": [], "terms": [], "blanks": [{"value": 3, "probability": false}, {"value": -2, "probability": false}, {"value": 0.84, "probability": true}, {"value": 0.815, "probability": true}], "rubric": []}, {"id": "mock-d4", "part": "D", "points": 4, "english": "The sampling interval is 864/48 = 18. The first four indices are 13, 31, 49 and 67. The permits receive (198/864) × 48 = 11 places and the invoices receive (270/864) × 48 = 15 places.", "chinese": "系统抽样用总记录数除以要抽的数，间隔为 18。13 已是第一个，第四个要加三次间隔。配额先算各类别占全部 864 条的比例，再乘目标样本量 48。", "correct": [], "terms": [], "blanks": [{"value": 18, "probability": false}, {"value": 67, "probability": false}, {"value": 11, "probability": false}, {"value": 15, "probability": false}], "rubric": []}, {"id": "mock-d5", "part": "D", "points": 4, "english": "The distance to A is √[(5 − 2)² + (4 − 0)²] = 5 m. The distance to B is √[(5 − 5)² + (4 − 7)²] = 3 m. Assign P to B. Its centre becomes ((4 + 6 + 5)/3, (8 + 6 + 4)/3) = (5, 6).", "chinese": "先用两列坐标的差算两段距离，P 到 B 的 3 米较短。B 现在有三个点。横坐标独立求平均得 5，纵坐标独立求平均得 6。", "correct": [], "terms": [], "blanks": [{"value": 5, "probability": false}, {"value": 3, "probability": false}, {"value": 5, "probability": false}, {"value": 6, "probability": false}], "rubric": []}, {"id": "mock-d6", "part": "D", "points": 4, "english": "At x = 4 the predicted time is 11 + 3 × 4 = 23 minutes. The absolute errors in the validation records are 4, 0, 0 and 0 minutes. MAE = 4/4 = 1 minute. MSE = (16 + 0 + 0 + 0)/4 = 4 min², so RMSE = √4 = 2 minutes.", "chinese": "把厚度 4 代入模型一次。误差指标另用表里全部四批，分母均为 4。第一批相差 4，其余相差 0。绝对值求平均得 MAE。平方求平均得 MSE，再开平方得 RMSE。", "correct": [], "terms": [], "blanks": [{"value": 23, "probability": false}, {"value": 1, "probability": false}, {"value": 4, "probability": false}, {"value": 2, "probability": false}], "rubric": []}, {"id": "mock-d7", "part": "D", "points": 4, "english": "The score is z = −4 + 0.5 × 6 + 3 × 1 = 2. The table gives p = 0.881. At a threshold of 0.85, predict class 1 because 0.881 ≥ 0.85. At a threshold of 0.90, predict class 0 because 0.881 &lt; 0.90.", "chinese": "先算加权得分 2，再在得分为 2 的一列读 0.881。这个概率超过 0.85，尚未达到 0.90。用同一个概率比较两次阈值。", "correct": [], "terms": [], "blanks": [{"value": 2, "probability": false}, {"value": 0.881, "probability": true}, {"value": 1, "probability": false}, {"value": 0, "probability": false}], "rubric": []}, {"id": "mock-e1", "part": "E", "points": 4, "english": "This is a scatter plot.\u003cbr>\u003cstrong>Water use rose with the number of seedling trays watered\u003c/strong>\u003cbr>The plot shows a positive association. The points tend to rise from left to right.", "chinese": "每对（托盘数，用水量）在图上对应一个点，因此是散点图。先沿横轴看托盘数从少到多，点总体向上，描述为正关联。标题把两个变量和这一发现写出来。", "correct": [], "terms": [], "blanks": [], "rubric": ["正确认出散点图。", "标题同时点出浇水托盘数和用水量。", "标题表达用水量随托盘数增加而上升。", "正文明确说明两者总体呈正关联或点群总体向右上方。"]}, {"id": "mock-e2", "part": "E", "points": 4, "english": "Plan A is supervised regression. It uses the observed baking time as its training label and predicts a baking time for a new batch. Plan B is unsupervised clustering. It uses temperature and tray load without labels and groups batches with similar measurements.", "chinese": "A 训练时有实际烘焙时间作答案，输出新批次的时间数值。B 只看两项输入找相似组，训练前没有指定每条记录所属类别。", "correct": [], "terms": [], "blanks": [], "rubric": ["将 A 识别为监督回归。", "说明 A 的标签是实际烘焙时间，输出新一批的烘焙时间。", "将 B 识别为无监督聚类。", "说明 B 无标签，输出按测量相似性得到的分组。"]}, {"id": "mock-e3", "part": "E", "points": 4, "english": "The readings of −3% and 108% are out of range. Check the original instrument logs and correct any confirmed data-entry errors. Mark readings as missing if their true values cannot be verified. Compare the rows with the same ID against the original inspection records. Keep just one row if they are duplicate records of the same inspection.", "chinese": "量表不允许负数或超过 100%。先追查原仪器记录，能核对原值则改正，无法确认就标缺失。对重复编号，先确认是否同一次检查。如果是两次检查误用同号，核对后更正编号。", "correct": [], "terms": [], "blanks": [], "rubric": ["指出 −3% 和 108% 属于越界读数。", "说明核对原仪器记录，并按能否确认原值处理。", "指出检查编号重复。", "说明核对原记录，确认同一次检查的重复记录后再去重。"]}]}</script>
+</section>
 <section class="view" id="exam-info" data-view aria-labelledby="exam-info-title"><div class="exam-panel"><div>
 <p class="kicker">期末说明照片 · 第 24 页</p><h2 id="exam-info-title">考试安排</h2>
 <p><time datetime="2026-12-09T10:00:00+08:00">2026 年 12 月 9 日（周三）10:00–13:00</time> · <strong>LCHLG01</strong></p>
@@ -3233,7 +3773,238 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
 <p>逻辑回归经 sigmoid 得概率，再比阈值。得分 0 对应概率 0.5。KNN 看 k 个最近邻。决策树按特征分支，最大深度限制分支层数。基尼不纯度＝1−各类别占比平方之和。随机森林合并多棵树的预测。</p></div>
 </article></div></section>
 
-</main></div><script>(() => {
+</main></div><script>function setupEnglishMock(numeric, normalizedTerm) {
+  const view = document.getElementById('english-mock');
+  const paper = view.querySelector('#mock-paper');
+  const summary = view.querySelector('#mock-result');
+  const missedOnly = view.querySelector('#mock-show-missed');
+  const status = view.querySelector('#mock-progress');
+  const footer = view.querySelector('.mock-footer');
+  const key = JSON.parse(view.querySelector('#mock-answer-key').textContent);
+  const entries = key.questions.map(question => {
+    const card = document.getElementById(question.id);
+    return {
+      ...question,
+      card,
+      controls: Array.from(card.querySelectorAll('[data-mock-response]')),
+      review: card.querySelector('.mock-answer'),
+    };
+  });
+  const storedInputs = Array.from(paper.querySelectorAll('[data-mock-response], [data-mock-working]'));
+  const storageKey = 'cdt502-english-mock-v1';
+  let submitted = false;
+
+  function isChoice(input) {
+    return input.type === 'radio' || input.type === 'checkbox';
+  }
+
+  function responses(entry) {
+    return entry.controls.flatMap(input => isChoice(input)
+      ? (input.checked ? [Number(input.value)] : [])
+      : [input.value.trim()]);
+  }
+
+  function unanswered(entry) {
+    const values = responses(entry);
+    return values.length === 0 || values.includes('');
+  }
+
+  function updateProgress() {
+    const completed = entries.filter(entry => !unanswered(entry)).length;
+    status.textContent = completed + ' of ' + entries.length + ' questions answered';
+  }
+
+  function save() {
+    try {
+      const values = Object.fromEntries(storedInputs.map(input => [
+        input.id, isChoice(input) ? input.checked : input.value,
+      ]));
+      const checks = [...view.querySelectorAll('[data-mock-rubric]:checked')].map(input => input.id);
+      localStorage.setItem(storageKey, JSON.stringify({values, submitted, checks}));
+    } catch {}
+  }
+
+  function load() {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function checkObjective(entry) {
+    const values = responses(entry);
+    if (entry.part === 'A' || entry.part === 'B') {
+      for (const input of entry.controls) {
+        const option = input.closest('.choice');
+        option.dataset.mark = entry.correct.includes(Number(input.value)) ? 'expected' : input.checked ? 'extra' : '';
+      }
+      const missing = entry.correct.filter(index => !values.includes(index));
+      const extra = values.filter(index => !entry.correct.includes(index));
+      return {points: missing.length || extra.length ? 0 : entry.points, missing, extra};
+    }
+    if (entry.part === 'C') {
+      const answer = normalizedTerm(values[0]);
+      return {points: entry.terms.some(term => normalizedTerm(term) === answer) ? 1 : 0};
+    }
+    let points = 0;
+    entry.blanks.forEach(({value, probability}, index) => {
+      const actual = numeric(values[index], probability);
+      const matches = Number.isFinite(actual) && Math.abs(actual - value) <= 1e-8;
+      entry.controls[index].dataset.mockMark = matches ? 'correct' : 'wrong';
+      if (matches) points += 1;
+    });
+    return {points};
+  }
+
+  function block(tag, label, html, lang) {
+    const group = document.createElement('div');
+    if (lang) group.lang = lang;
+    const heading = document.createElement(tag);
+    heading.textContent = label;
+    const body = document.createElement('p');
+    body.innerHTML = html;
+    group.append(heading, body);
+    return group;
+  }
+
+  function addRubric(entry, savedChecks) {
+    const scoring = document.createElement('fieldset');
+    scoring.className = 'mock-rubric';
+    const caption = document.createElement('legend');
+    caption.textContent = '按你的原答勾选得分点，每项 1 分';
+    scoring.append(caption);
+    const blank = unanswered(entry);
+    entry.rubric.forEach((point, index) => {
+      const mark = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.id = entry.id + '-rubric-' + index;
+      box.setAttribute('data-mock-rubric', '');
+      box.checked = !blank && savedChecks.includes(box.id);
+      box.disabled = blank;
+      mark.append(box, document.createTextNode(' ' + point));
+      scoring.append(mark);
+    });
+    entry.review.append(scoring);
+  }
+
+  function renderReview(entry, savedChecks) {
+    entry.review.replaceChildren();
+    if (entry.part === 'E') {
+      entry.pointsEarned = 0;
+    } else {
+      const outcome = checkObjective(entry);
+      entry.pointsEarned = outcome.points;
+      const mark = document.createElement('p');
+      mark.className = 'mock-question-score';
+      mark.textContent = entry.pointsEarned + ' / ' + entry.points + ' 分';
+      entry.review.append(mark);
+      if (entry.part === 'B' && (outcome.missing.length || outcome.extra.length)) {
+        const letters = indices => indices.map(index => String.fromCharCode(65 + index)).join('、');
+        const diagnosis = document.createElement('p');
+        const parts = [];
+        if (outcome.missing.length) parts.push('漏选 ' + letters(outcome.missing));
+        if (outcome.extra.length) parts.push('多选 ' + letters(outcome.extra));
+        diagnosis.textContent = parts.join('。') + '。';
+        entry.review.append(diagnosis);
+      }
+    }
+    entry.review.append(
+      block('h5', 'Exam answer', entry.english, 'en'),
+      block('h5', '中文解析', entry.chinese),
+    );
+    if (entry.part === 'E') addRubric(entry, savedChecks);
+    entry.review.hidden = false;
+  }
+
+  function updateScores() {
+    const values = Object.fromEntries(Object.keys(key.sections).map(part => [part, 0]));
+    for (const entry of entries) {
+      const points = entry.part === 'E' ? entry.review.querySelectorAll('[data-mock-rubric]:checked').length : entry.pointsEarned;
+      values[entry.part] += points;
+      entry.card.hidden = missedOnly.checked && points === entry.points;
+    }
+    const total = Object.values(values).reduce((sum, points) => sum + points, 0);
+    summary.querySelector('.mock-total').textContent = '总分 ' + total + ' / 100';
+    summary.querySelector('.mock-section-scores').replaceChildren(
+      ...Object.entries(values).map(([part, points]) => {
+        const score = document.createElement('span');
+        score.textContent = part + ' 区 ' + points + ' / ' + key.sections[part];
+        return score;
+      }),
+    );
+  }
+
+  function showResults(savedChecks = []) {
+    submitted = true;
+    storedInputs.forEach(input => { input.disabled = true; });
+    entries.forEach(entry => renderReview(entry, savedChecks));
+    footer.hidden = true;
+    summary.hidden = false;
+    view.querySelector('.mock-return').hidden = false;
+    updateScores();
+  }
+
+  function retake() {
+    if (!confirm('Start again and clear the answers for this mock paper?')) return;
+    submitted = false;
+    paper.reset();
+    storedInputs.forEach(input => {
+      input.disabled = false;
+      input.removeAttribute('data-mock-mark');
+      if (isChoice(input)) input.closest('.choice').removeAttribute('data-mark');
+    });
+    for (const entry of entries) {
+      entry.review.replaceChildren();
+      entry.review.hidden = true;
+      entry.card.hidden = false;
+    }
+    summary.hidden = true;
+    missedOnly.checked = false;
+    footer.hidden = false;
+    view.querySelector('.mock-return').hidden = true;
+    updateProgress();
+    save();
+    location.hash = 'english-mock';
+    view.scrollIntoView();
+  }
+
+  const saved = load();
+  for (const input of storedInputs) {
+    const value = saved.values?.[input.id];
+    if (isChoice(input)) input.checked = value === true;
+    else if (typeof value === 'string') input.value = value;
+  }
+  updateProgress();
+  if (saved.submitted === true) showResults(Array.isArray(saved.checks) ? saved.checks : []);
+
+  paper.addEventListener('input', event => {
+    if (submitted) {
+      if (event.target.matches('[data-mock-rubric]')) updateScores();
+    } else {
+      updateProgress();
+    }
+    save();
+  });
+  paper.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches('input[type="text"]')) event.preventDefault();
+  });
+  paper.addEventListener('submit', event => {
+    event.preventDefault();
+    if (submitted) return;
+    const unfinished = entries.filter(unanswered).length;
+    if (unfinished && !confirm(unfinished + ' questions are unfinished. Submit this paper now?')) return;
+    showResults();
+    save();
+    summary.focus({preventScroll: true});
+    summary.scrollIntoView();
+  });
+  missedOnly.addEventListener('change', updateScores);
+  view.querySelector('#mock-retake').addEventListener('click', retake);
+}
+
+(() => {
   const main = document.getElementById('main');
   const views = Array.from(main.querySelectorAll('[data-view]'));
   const questionList = Array.from(main.querySelectorAll('.question'));
@@ -3700,6 +4471,7 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
   }
   document.body.dataset.enhanced = 'true';
   initSlideViewer();
+  setupEnglishMock(numeric, normalizedTerm);
   syncMenu();
   mobile.addEventListener('change', syncMenu);
   renderOverview();
