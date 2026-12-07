@@ -890,6 +890,30 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
   font-size: .86rem;
 }
 
+.chapter-mode-bar {
+  margin-top: .65rem;
+}
+.chapter-mode-btn {
+  border-radius: 0;
+  border: 1px solid #c9c3b6;
+  border-left: 3px solid var(--accent);
+  background: #faf8f2;
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 650;
+  padding: .36rem .72rem;
+  text-align: left;
+  max-width: 100%;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.chapter-mode-btn:hover { background: #f2efe5; }
+.chapter-mode-btn[aria-pressed="true"] {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #fff;
+}
+
 .welcome-actions { display: flex; flex-wrap: wrap; gap: 3px 16px; }
 .mock-intro { margin-top: 8px; max-width: 74ch; }
 .mock-part + .mock-part { margin-top: 36px; }
@@ -1067,7 +1091,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <div class="welcome-actions"><a class="exam-link" href="#exam-info">考试安排与英文作答要求</a>
 <a class="exam-link" href="#english-mock">英文模拟卷</a>
 <a class="exam-link" href="#a4">双面 A4 速查</a>
-<a class="exam-link" href="../">12 小时完整精学版</a>
+<a class="exam-link" href="../">含恶补详讲的主复习站</a>
 <a class="exam-link" data-mini-resume hidden></a></div><div class="study-cockpit" id="study-cockpit" aria-label="备考向导与进度总览">
 <div class="guide-next-card" id="guide-next-card"></div>
 <div class="guide-stages" id="guide-stages">
@@ -4095,8 +4119,8 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
       const title = document.createElement('strong');
       const remainMin = Math.round((studyForms.length - studyDone) * 2.5 + (mixedForms.length - mixedDone) * 1.45 + (mockInfo.submitted ? 0 : 115));
       title.textContent = is12h
-        ? '12 小时完整模式 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）'
-        : '6 小时极速模式 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）';
+        ? '恶补详讲模式 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）'
+        : '6 小时冲刺主线 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）';
       const sub = document.createElement('p');
       if (gState.lastHash && gState.lastLabel) {
         sub.textContent = '上次学到：' + gState.lastLabel;
@@ -4668,6 +4692,12 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
       applyStudyMode(button.dataset.setMode);
       return;
     }
+    if ('chapterModeToggle' in button.dataset) {
+      const chapter = button.closest('.chapter');
+      applyStudyMode(document.body.dataset.studyMode === '12h' ? '6h' : '12h');
+      if (chapter) chapter.scrollIntoView({ block: 'start' });
+      return;
+    }
     if (button.id === 'toggle-all-mixed') {
       showAllMixed = !showAllMixed;
       for (const el of document.querySelectorAll('#mixed [data-express="extra"]')) {
@@ -4712,6 +4742,13 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
     }
     for (const btn of document.querySelectorAll('[data-set-mode]')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.setMode === nextMode));
+    }
+    for (const btn of document.querySelectorAll('[data-chapter-mode-toggle]')) {
+      const on = nextMode === '12h';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on
+        ? '已开恶补详讲（含全部拆步与多轮小练） · 切回 6 小时冲刺主线'
+        : '本章卡住了 · 切到恶补详讲（展开慢步拆解与多轮小练）';
     }
     for (const guide of document.querySelectorAll('[data-pace-guide]')) {
       guide.hidden = guide.dataset.paceGuide !== nextMode;
@@ -4897,6 +4934,20 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
   setupEnglishMock(numeric, normalizedTerm);
   syncMenu();
   mobile.addEventListener('change', syncMenu);
+  if (document.body.dataset.edition !== 'express') {
+    for (const head of document.querySelectorAll('#study .reading-chapter > .chapter-head')) {
+      if (head.querySelector('[data-chapter-mode-toggle]')) continue;
+      const bar = document.createElement('div');
+      bar.className = 'chapter-mode-bar no-print';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chapter-mode-btn';
+      btn.setAttribute('data-chapter-mode-toggle', '');
+      btn.setAttribute('aria-pressed', 'false');
+      bar.append(btn);
+      head.append(bar);
+    }
+  }
   applyStudyMode(initialMode());
   addEventListener('hashchange', () => goToHash());
   goToHash(Boolean(location.hash));
