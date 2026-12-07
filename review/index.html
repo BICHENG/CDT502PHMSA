@@ -363,13 +363,33 @@ html:has(.slide-viewer[open]) { overflow: hidden; }
 .audio-dock audio { display: block; width: min(380px,100%); margin-top: 8px; }
 .audio-notice { color: var(--bad); }
 #print-a4 { margin-top: 14px; }
-.sheet { padding: 18px; border: 1px solid var(--line); }
-.sheet + .sheet { margin-top: 17px; }
-.sheet header { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; }
-.sheet header span { font-size: .76rem; font-weight: 710; color: var(--blue-dark); }
-.sheet h3 { font-size: 1.35rem; line-height: 1.35; }
-.sheet h4 { font-size: 1rem; margin-bottom: 3px; }
-.sheet-block { margin: 15px 0 0; }
+.sheet { padding: 14px; border: 1px solid var(--line); border-radius: 0; background: var(--white); }
+.sheet + .sheet { margin-top: 16px; }
+.sheet header { border-bottom: 1.5px solid var(--blue-dark); padding-bottom: 6px; margin-bottom: 8px; }
+.sheet header span { font-size: .74rem; font-weight: 710; color: var(--blue-dark); }
+.sheet h3 { font-size: 1.24rem; line-height: 1.3; }
+.sheet h4 { font-size: .92rem; margin: 0 0 3px; color: var(--blue-dark); }
+.a4-table-wrap { overflow-x: auto; margin-bottom: 8px; }
+.a4-table, .a4-mini-table { width: 100%; border-collapse: collapse; font-size: .82rem; border-radius: 0; }
+.a4-table th, .a4-table td, .a4-mini-table th, .a4-mini-table td { border: 1px solid #cfc9bc; padding: 4px 6px; text-align: left; vertical-align: top; line-height: 1.3; }
+.a4-table thead th, .a4-mini-table thead th { background: #f2f4f8; color: var(--blue-dark); font-weight: 700; }
+.a4-table tbody th small { display: inline-block; margin-left: 3px; font-weight: 500; color: #5b5346; font-size: .74rem; }
+.a4-mini-table { margin-bottom: 5px; font-size: .8rem; }
+.a4-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; align-items: start; }
+.a4-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.a4-box { border: 1px solid #d5cfc2; border-left: 3px solid var(--blue-dark); border-radius: 0; padding: 7px 9px; background: #fdfcf9; min-width: 0; overflow-wrap: anywhere; }
+.a4-calc-box { border-left-color: var(--accent); background: #fbf9f3; }
+.a4-box p, .a4-box li { font-size: .84rem; line-height: 1.38; margin: 0 0 4px; }
+.a4-box p:last-child, .a4-box ul:last-child, .a4-box li:last-child { margin-bottom: 0; }
+.a4-box ul { margin: 2px 0 4px; padding-left: 1.15em; }
+.a4-box code { font-size: .8em; padding: 0 2px; background: #eef1f6; border-radius: 0; }
+.a4-fullmark { margin-top: 9px; border: 1px solid #b8c2d6; border-top: 2px solid var(--blue-dark); border-radius: 0; padding: 7px 9px; background: #f8faff; overflow-wrap: anywhere; }
+.a4-c-terms { font-size: .82rem; line-height: 1.42; padding-bottom: 5px; margin-bottom: 6px; border-bottom: 1px dashed #c7cfdf; }
+.a4-c-terms code { font-size: .8em; padding: 0 3px; background: #fff; border: 1px solid #d5dce9; border-radius: 0; }
+.a4-templates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: .81rem; line-height: 1.36; }
+.a4-templates > div { min-width: 0; }
+.a4-checklist { margin-top: 6px; padding-top: 5px; border-top: 1px dashed #c7cfdf; font-size: .8rem; line-height: 1.38; color: var(--ink); }
+.sheet-block { margin: 12px 0 0; }
 .cheat-list { display: grid; grid-template-columns: minmax(0, max-content) minmax(0,1fr); gap: 6px 12px; }
 .cheat-list dt { font-weight: 730; }
 .cheat-list dd { margin: 0; }
@@ -388,6 +408,7 @@ body:not([data-enhanced]) :is(.check, .self-check, .normal-switches, .power-tool
   .welcome, .chapter-head, .chapter-body, .exam-panel { padding-inline: 25px; }
 }
 @media (max-width: 770px) {
+  .a4-grid, .a4-templates { grid-template-columns: minmax(0, 1fr); }
   .chart-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
   :root { --bar: 53px; }
   html { scroll-padding-top: calc(var(--bar) + 12px); }
@@ -463,22 +484,37 @@ body:not([data-enhanced]) :is(.check, .self-check, .normal-switches, .power-tool
   .distribution td[data-col] { border-top: 1px solid var(--line); margin-top: 4px; }
   .distribution td[data-col]::before { content: attr(data-col); color: var(--muted); font-size: .77rem; padding-right: 8px; }
 }
-@page { size: A4; margin: 10mm; }
+@page { size: A4; margin: 5.5mm 6mm; }
 @media print {
-  :root { font-size: 9.8pt; }
-  body { background: #fff; color: #121212; }
+  :root { font-size: 8.8pt; }
+  body { background: #fff; color: #111; }
   .skip, .bar, .rail, .no-print, .slide-viewer { display: none !important; }
   .layout { display: block; width: 100%; padding: 0; }
   .view { border: 0; border-radius: 0; }
   .chapter-body { padding: 0; }
   body[data-active=a4] .view:not(#a4) { display: none; }
-  .sheet { border: 0; padding: 0; break-inside: avoid; }
+  .sheet { border: 0; padding: 0; break-inside: avoid; background: #fff; }
   .sheet + .sheet { margin-top: 0; break-before: page; }
-  .sheet header { padding-bottom: 2.5mm; margin-bottom: 4px; }
-  .sheet h3 { font-size: 1.2rem; }
-  .sheet th, .sheet td { padding: 2.5px 5px; }
-  .sheet-block { margin-top: 7px; }
-  .sheet p, .sheet dd { line-height: 1.28; }
+  .sheet header { padding-bottom: 1.5mm; margin-bottom: 4.5px; border-bottom-width: 1.2px; }
+  .sheet header span { font-size: 7.8pt; }
+  .sheet h3 { font-size: 11.2pt; line-height: 1.2; }
+  .sheet h4 { font-size: 8.9pt; margin: 0 0 2px; line-height: 1.2; }
+  .a4-table-wrap { overflow: visible; margin-bottom: 5px; }
+  .a4-table, .a4-mini-table { font-size: 7.95pt; }
+  .a4-table th, .a4-table td, .a4-mini-table th, .a4-mini-table td { padding: 2.2px 4.5px; line-height: 1.22; }
+  .a4-mini-table { margin-bottom: 3.5px; }
+  .a4-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 7px; }
+  .a4-col { gap: 5px; }
+  .a4-box { padding: 4.5px 6.5px; border-left-width: 2.4px; }
+  .a4-box p, .a4-box li { font-size: 8.2pt; line-height: 1.26; margin: 0 0 2.5px; }
+  .a4-box ul { margin: 1.5px 0 2.5px; padding-left: 1.08em; }
+  .a4-fullmark { margin-top: 5px; padding: 4.5px 6.5px; }
+  .a4-c-terms { font-size: 7.9pt; line-height: 1.26; padding-bottom: 3px; margin-bottom: 3.5px; }
+  .a4-templates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5px 8px; font-size: 7.8pt; line-height: 1.24; }
+  .a4-checklist { margin-top: 3.5px; padding-top: 3px; font-size: 7.75pt; line-height: 1.23; }
+  .sheet th, .sheet td { padding: 2.2px 4.5px; }
+  .sheet-block { margin-top: 5px; }
+  .sheet p, .sheet dd { line-height: 1.26; }
 }
 
 /* Short practice stays beside the newly learned method. */
@@ -797,6 +833,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 }
 .qj-empty { padding: 12px 4px; color: var(--muted); font-size: .86rem; }
 @media (max-width: 770px) {
+  .a4-grid, .a4-templates { grid-template-columns: minmax(0, 1fr); }
   .guide-stages, .guide-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapter-progress-foot { padding-inline: 18px; }
   .bar-right { gap: 8px; }
@@ -12057,44 +12094,109 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
 <h2 id="mistakes-title">错题本</h2><p class="lead">这里列出最近一次答错的题。答对后，题目会从列表中移除。</p></header>
 <div class="chapter-body"><div id="wrong-list"><p>还没有做错的题。<a href="#data">从第一节开始</a>，或<a href="#mixed">直接自测</a>。</p></div></div></section>
 <section class="view" id="a4" data-view aria-labelledby="a4-title">
-<header class="chapter-head no-print"><p class="kicker">一张 A4 · 正反面</p><h2 id="a4-title">A4 考场速查</h2>
-<p class="lead">可带一张 A4，正反直接打印或手写，严禁粘贴纸条或便签（监考老师会检查）。不能带计算器。</p>
-<button type="button" class="primary" id="print-a4">打印这两面</button></header>
+<header class="chapter-head no-print"><p class="kicker">一张 A4 · 正反两面高密度满分速查</p><h2 id="a4-title">A4 考场速查</h2>
+<p class="lead">可带一张 A4（双面打印或手写），严禁粘贴便签或加页；考场不准带计算器，全部正式答案须写英文。</p>
+<button type="button" class="primary" id="print-a4">打印正反两面</button></header>
 <div class="chapter-body sheets">
-<article class="sheet"><header><span>CDT502 · A4 正面</span><h3>概率分布、抽样与深度学习</h3></header>
-<div class="table-frame distribution"><table><thead><tr><th>分布</th><th>适用情形和参数</th><th>概率函数／密度</th><th>期望／方差</th></tr></thead><tbody><tr><th scope="row">伯努利<small>Bernoulli · 离散</small></th><td>一次试验的两类结果分别记为 1 和 0。<br><small>p 是 X 取 1 的概率</small></td><td data-col="概率函数"><span class="math">P(X=1)=p，P(X=0)=1−p</span></td><td data-col="期望、方差"><span class="math">E = p</span><br><span class="math">Var = p×(1−p)</span></td></tr><tr><th scope="row">二项<small>Binomial · 离散</small></th><td>固定 n 次独立试验的成功次数，每次成功率相同。<br><small>n 是试验次数，k 是成功次数，p 是一次成功的概率</small></td><td data-col="概率函数"><span class="math">P(X=k)=<wbr>C(n,k)<wbr>×p<sup>k</sup><wbr>×(1−p)<sup>n−k</sup></span></td><td data-col="期望、方差"><span class="math">E = n×p</span><br><span class="math">Var = n×p×(1−p)</span></td></tr><tr><th scope="row">泊松<small>Poisson · 离散</small></th><td>固定时段的发生次数。事件以恒定速率逐次发生，不重叠时段计数独立。<br><small>λ 是该时段内的平均次数，k 是题目所问的次数</small></td><td data-col="概率函数"><span class="math">P(X=k)=<wbr>e<sup>−λ</sup><wbr>×λ<sup>k</sup>/k!</span></td><td data-col="期望、方差"><span class="math">E = λ</span><br><span class="math">Var = λ</span></td></tr><tr><th scope="row">均匀<small>Uniform · 连续</small></th><td>取值范围 [a,b] 内等长区间的概率相同。<br><small>a 和 b 分别表示取值的下限和上限</small></td><td data-col="概率函数"><span class="math">区间内 f(x)=1/(b−a)，区间外 f(x)=0</span></td><td data-col="期望、方差"><span class="math">E = (a+b)/2</span><br><span class="math">Var = (b−a)<sup>2</sup>/12</span></td></tr><tr><th scope="row">正态<small>Normal · 连续</small></th><td>密度曲线呈钟形，关于均值对称。<br><small>μ 是均值，σ 是标准差</small></td><td data-col="概率函数"><span class="math">f(x)=<wbr><span class="math-fraction"><span>e<sup>−(x−μ)²/(2×σ²)</sup></span><span>σ×√(2×π)</span></span></span></td><td data-col="期望、方差"><span class="math">E = μ</span><br><span class="math">Var = σ<sup>2</sup></span></td></tr><tr><th scope="row">指数<small>Exponential · 连续</small></th><td>事件逐次发生，速率恒定，各段计数独立。变量是等到下一次事件的时长。<br><small>λ 是单位时间内的平均发生次数，t 是时间</small></td><td data-col="概率函数"><span class="math">t≥0 时 f(t)=λ×e<sup>−λ×t</sup>，t&lt;0 时 f(t)=0</span></td><td data-col="期望、方差"><span class="math">E = 1/λ</span><br><span class="math">Var = 1/λ<sup>2</sup></span></td></tr></tbody></table></div>
-<p>泊松 λ＝固定段平均次数；指数 λ＝单位时间速率（同等待时长单位）。<span class="math">C(n,k)=n!/[k!(n−k)!]</span>，0!＝1。连续区间概率取面积；均匀 U[a,b] 取重叠宽÷(b−a)（如 U[2,8] 算 1–5 得 3÷6）。指数累积 <span class="math">F(t)=1−e<sup>−λt</sup></span>（t≥0），t&lt;0 为 0。</p>
-<div class="sheet-block"><h4>抽样与中心极限定理（Central Limit Theorem）</h4>
-<p>五步：目标总体、抽样框、方法、样本量、收数据。简单随机逐人抽；分层随机每层随机抽；整群随机抽部分群查该群全体；系统抽样间隔＝总体÷样本量（起点计第 1 个）。非概率：便利（易接触）、自愿回应（本人决定）、雪球（转介）、目的（自选）；配额＝组人数÷总体×样本量。</p>
-<p>中心极限定理（CLT）：观测独立同分布、总体方差有限非零、样本量够大时，样本均值近似正态，中心为 μ，标准误 SE＝σ÷√n（不考代入）。</p></div>
-<div class="sheet-block"><h4>深度学习速查</h4>
-<p>推理权重固定；CNN 跨位置共享权重；分类全图给类，分割配像素遮罩；注意力按行「数值×权重」求和；扩散按文字逐步去噪，自回归将新词元接回上下文。</p></div>
-<div class="sheet-block"><h4>英文核心词汇与简答触发词</h4>
-<p><strong>C1–C10</strong>：众数 <em lang="en">mode</em> · Q1 <em lang="en">lower/first quartile</em> · 主观 <em lang="en">subjective</em> · 标准正态 <em lang="en">standard normal distribution</em> · 样本均值 <em lang="en">sample mean</em> · 定额 <em lang="en">quota sampling</em> · 密度 <em lang="en">DBSCAN</em> · 支持度 <em lang="en">support</em> · 逆梯度 <em lang="en">gradient descent</em> · 截距/偏置 <em lang="en">intercept / bias</em>。</p>
-<p><strong>E 题/题干</strong>：散点 <em lang="en">scatter plot</em> 写趋势标题＋<em lang="en">positive/negative association</em>；回归有标签预测数值比实测（<em lang="en">actual</em>）；聚类无标签比同组特征；越界标缺失、同号去重；<em lang="en">at least/at most</em>、<em lang="en">held-out test set</em>、<em lang="en">false positive</em>。</p></div>
+<article class="sheet"><header><span>CDT502 · A4 正面（Ch 1–9）</span><h3>六大分布、统计基础、正态 Z 值、抽样 CLT 与无计算器手算</h3></header>
+<div class="a4-table-wrap"><table class="a4-table"><thead><tr><th>分布与类型</th><th>识别条件与参数含义</th><th>概率函数 PMF / 密度 PDF 与关键公式</th><th>期望 E / 方差 Var</th></tr></thead><tbody>
+<tr><th scope="row">Bernoulli <small>离散</small></th><td>单次二元试验，1/0（成功概率 p）</td><td><span class="math">P(1)=p，P(0)=1−p</span></td><td><span class="math">E=p</span> · <span class="math">Var=p(1−p)</span></td></tr>
+<tr><th scope="row">Binomial <small>离散</small></th><td>固定 n 次独立同率试验，k 为成功次数</td><td><span class="math">P(X=k)=C(n,k)·p<sup>k</sup>·(1−p)<sup>n−k</sup></span></td><td><span class="math">E=np</span> · <span class="math">Var=np(1−p)</span></td></tr>
+<tr><th scope="row">Poisson <small>离散</small></th><td>固定时段恒速率计数，不重叠时段独立</td><td><span class="math">P(X=k)=e<sup>−λ</sup>·λ<sup>k</sup>/k!</span>（先按所问时长折算 λ）</td><td><span class="math">E=λ</span> · <span class="math">Var=λ</span></td></tr>
+<tr><th scope="row">Uniform <small>连续</small></th><td>[a, b] 上平顶矩形（等宽区间概率相等）</td><td><span class="math">f(x)=1/(b−a)</span>；<span class="math">P(c≤X≤d)=重叠宽/(b−a)</span></td><td><span class="math">E=(a+b)/2</span> · <span class="math">Var=(b−a)<sup>2</sup>/12</span></td></tr>
+<tr><th scope="row">Normal <small>连续</small></th><td>钟形对称；<span class="math">N(μ,σ<sup>2</sup>)</span> 第二项为方差</td><td><span class="math">f(x)=e<sup>−(x−μ)²/(2σ²)</sup>/(σ√(2π))</span>（曲线总面积＝1）</td><td><span class="math">E=μ</span> · <span class="math">Var=σ<sup>2</sup></span></td></tr>
+<tr><th scope="row">Exponential <small>连续</small></th><td>恒速率等下一次事件时长（λ 与 t 同单位）</td><td><span class="math">f(t)=λe<sup>−λt</sup></span>；<span class="math">F(t)=1−e<sup>−λt</sup></span>；<span class="math">P(T&gt;t)=e<sup>−λt</sup></span> (t≥0)</td><td><span class="math">E=1/λ</span> · <span class="math">Var=1/λ<sup>2</sup></span></td></tr>
+</tbody></table></div>
+<div class="a4-grid">
+<div class="a4-col">
+<section class="a4-box"><h4>1. 数据类型、5V、统计量与四类图（Ch 1–2）</h4>
+<p><strong>数据类型 Qualitative vs Quantitative</strong>：<em lang="en">Qualitative</em>（类别或代号，如房号 101/邮编/评分编号，算差无意义）；<em lang="en">Quantitative</em>（可加减比较大小的计数与测量）。</p>
+<p><strong>大数据 5V</strong>：<em lang="en">Volume</em>（规模）/ <em lang="en">Variety</em>（多格式来源）/ <em lang="en">Velocity</em>（生成与处理速度）/ <em lang="en">Veracity</em>（可信度，查重复/错漏）/ <em lang="en">Value</em>（业务价值收益）。</p>
+<p><strong>描述 vs 推断</strong>：<em lang="en">Descriptive</em>（只汇总已有样本指标或画图）；<em lang="en">Inferential</em>（用样本推论总体，含假设检验/置信区间/回归预测）。</p>
+<p><strong>三大度量与离群值陷阱</strong>：集中趋势 <em lang="en">mean / median / mode</em>；离散度 <em lang="en">variance / SD / IQR＝Q3−Q1</em>；位置分位 <em lang="en">Q1 (lower/first quartile, 25%)</em>、中位数 <em lang="en">median (50%，非均值!)</em>、<em lang="en">Q3 (upper/third quartile, 75%)</em>。<strong>离群值极值会把 mean 与 SD 明显拉偏，而 median 与 IQR 保持稳健</strong>。</p>
+<p><strong>四类图用途</strong>：<em lang="en">scatter plot</em>（两定量关联）/ <em lang="en">histogram</em>（连续区间频数分布，frequency＝落入次数）/ <em lang="en">heatmap</em>（行列矩阵色阶）/ <em lang="en">box plot</em>（五数分布）。</p></section>
+<section class="a4-box"><h4>2. 概率、离散连续、条件概率与独立性（Ch 3–4）</h4>
+<p><strong>三类概率</strong>：<em lang="en">Classical</em>（等可能结果计数）/ <em lang="en">Empirical</em>（历史实测频率）/ <em lang="en">Subjective</em>（个人经验判断）。<strong>陷阱</strong>：公平硬币前 50 次出 30 正，第 51 次概率仍为 0.5。</p>
+<p><strong>概念链与随机变量</strong>：<em lang="en">Sample space</em>（全部可能结果）⊃ <em lang="en">Event</em>（关注子集）∋ <em lang="en">Outcome</em>（单个结果）。离散计数 <span class="math">ΣP(x)=1</span>（分数算离散，身高/时长小数算连续，每点概率为 0）。</p>
+<p><strong>条件与独立</strong>：<span class="math">P(B|A)=P(A∩B)/P(A)</span>（<code>given</code> 后作分母!）；联合 <span class="math">P(A∩B)=P(A)P(B|A)</span>。若 <code>independent</code>：<span class="math">P(A∩B)=P(A)P(B)</span> 且 <span class="math">P(B|A)=P(B)</span>。</p></section>
+<section class="a4-box"><h4>3. 正态分布经验法则与 Z 值（Ch 6–7）</h4>
+<table class="a4-mini-table"><thead><tr><th>距 μ</th><th>对称区间</th><th>均值到一侧</th><th>单侧尾部</th></tr></thead><tbody>
+<tr><th>±1σ</th><td>68% (0.68)</td><td>34% (0.34)</td><td>16% (0.16)</td></tr>
+<tr><th>±2σ</th><td>95% (0.95)</td><td>47.5% (0.475)</td><td>2.5% (0.025)</td></tr>
+<tr><th>±3σ</th><td>99.7%</td><td>49.85%</td><td>0.15%</td></tr>
+</tbody></table>
+<p><strong>计算方法</strong>：确认 <span class="math">N(μ,σ²)⇒σ＝√方差</span>。区间在均值同侧用<strong>大面积减小面积</strong>；跨过均值用<strong>左右相加</strong>；含半侧整尾记<strong>半边＝50%</strong>（如 <span class="math">P(X&lt;μ+σ)=50%+34%=84%</span>）。</p>
+<p><strong>Z 值公式与标准化</strong>：<span class="math">z=(x−μ)/σ</span>（正号在右侧，负号在左侧），反求 <span class="math">x=μ+zσ</span>；标准化后必服从 <em lang="en">standard normal distribution</em> <span class="math">N(0,1)</span>（期末不考查 Z 表、不与抽样分布合考）。</p></section>
+</div>
+<div class="a4-col">
+<section class="a4-box"><h4>4. 抽样 5 步、概率 vs 非概率与 CLT（Ch 9）</h4>
+<p><strong>抽样设计 5 步（必按顺序写）</strong>：① <em lang="en">Target population</em>（明确对象/范围/时间）→ ② <em lang="en">Sampling frame</em>（从系统导出的<strong>去重名单，1 人只留 1 条</strong>）→ ③ <em lang="en">Sampling method</em> → ④ <em lang="en">Sample size</em> → ⑤ <em lang="en">Data collection</em>。</p>
+<p><strong>四种概率抽样（可做总体统计推断）</strong>：</p>
+<ul><li><em lang="en">Simple random sampling</em>：总体逐个等概率抽取。</li>
+<li><em lang="en">Stratified sampling</em>：先按特征分层，再在<strong>每一层内</strong>随机抽样。</li>
+<li><em lang="en">Cluster sampling</em>：先分群，随机选出<strong>部分群</strong>后调查群内<strong>全部成员</strong>。</li>
+<li><em lang="en">Systematic sampling</em>：间隔 <span class="math">k=N/n</span>，首段随机起点计第 1 个，第 <span class="math">m</span> 个编号 <span class="math">= start+(m−1)k</span>。</li></ul>
+<p><strong>五种非概率抽样（共有缺陷：选择偏差 selection bias，无法算抽样误差或可靠外推总体）</strong>：<em lang="en">Convenience</em>（就近方便）/ <em lang="en">Voluntary response</em>（受访者自愿决定填表）/ <em lang="en">Snowball</em>（老成员推荐转介）/ <em lang="en">Purposive/Judgment</em>（研究者按标准自选）/ <em lang="en">Quota sampling</em>（先定各配额再按方便抽取）。<strong>定额计算锁定分母＝全总体总量</strong>：<span class="math">配额人数 = (该组人口 ÷ 全总体人口) × 目标样本量</span>。</p>
+<p><strong>中心极限定理 <em lang="en">Central Limit Theorem (CLT)</em></strong>：前提是观测独立同分布（<em lang="en">i.i.d.</em>）、总体方差有限非零、且<strong>每批样本量 <span class="math">n</span> 足够大</strong>（抽很多小批不生效!）。结论：<strong>样本均值（<em lang="en">sample mean</em>）</strong>的分布近似正态，中心 <span class="math">μ</span>（原偏态总体分布本身不变!），标准误 <span class="math">SE=σ/√n</span> 不考代入。</p></section>
+<section class="a4-box a4-calc-box"><h4>5. 考场无计算器 · Part D 28 分手算与陷阱核对卡</h4>
+<ul><li><strong>阶乘与组合</strong>：<span class="math">0!=1, 1!=1, 2!=2, 3!=6, 4!=24, 5!=120</span>；<span class="math">C(n,k)=n!/[k!(n−k)!]</span>，常见 <span class="math">C(5,2)=10, C(6,3)=20</span>；泊松 <span class="math">e<sup>−λ</sup></span> 题卷必给，按题给精度算到最后再四舍五入。</li>
+<li><strong>单位换算锁</strong>：分→小时 <span class="math">÷60</span>（15 分=0.25h，20 分=1/3h，24 分=0.4h，30 分=0.5h）；指数 <span class="math">E=1/λ</span> 得小时，问分钟再 <span class="math">×60</span>；区间概率 <span class="math">P(a≤T≤b)=F(b)−F(a)=e<sup>−λa</sup>−e<sup>−λb</sup></span>（注意先减再留小数）。</li>
+<li><strong>K-means 勾股整数</strong>：考题问距离<strong>必须开平方</strong>！熟记 <span class="math">√(3²+4²)=5</span>、<span class="math">√(6²+8²)=10</span>、<span class="math">√(5²+12²)=13</span>、<span class="math">√(0²+d²)=d</span>。</li>
+<li><strong>英文边界词与数据质量准则</strong>：<em lang="en">at least k</em>（<span class="math">≥k</span>）/ <em lang="en">at most k</em>（<span class="math">≤k</span>）/ <em lang="en">more than k</em>（<span class="math">&gt;k</span>）/ <em lang="en">less than k</em>（<span class="math">&lt;k</span>）/ <em lang="en">between a and b</em>（<span class="math">a≤x≤b</span>）。越界值核查原记录，无法核实标缺失（绝不改写）；重复 ID 确系重复导入才去重。</li></ul></section>
+</div>
+</div>
+<div class="a4-fullmark">
+<div class="a4-c-terms"><strong>正面 Part D 高频秒算实战速对（照套步数即可零失误）：</strong></div>
+<div class="a4-templates">
+<div><strong>① 二项/泊松/均匀/指数</strong>：6 枚硬币恰 3 正 <span class="math">=C(6,3)(1/2)⁶=20/64=5/16</span>；每小时 5 条问 24 min（0.4h）得 <span class="math">λ=2</span>，恰 1 条 <span class="math">=2e⁻²</span>，24 分钟内等到 <span class="math">=1−e⁻²</span>；<span class="math">U[18,28]</span> 算 20–23 得 <span class="math">(23−20)/(28−18)=0.3</span>。</div>
+<div><strong>② 正态区间/Z 值/抽样编号</strong>：<span class="math">N(46,9)⇒σ=3</span>，<span class="math">P(40≤X≤49)=P(μ−2σ≤X≤μ+σ)=47.5%+34%=81.5%</span>；<span class="math">864</span> 条系统抽 <span class="math">48</span> 条得 <span class="math">k=18</span>，首号 13 则第 4 号 <span class="math">=13+3×18=67</span>；全市 2400 含某组 360 配额抽 120 得 <span class="math">360÷2400×120=18</span>。</div>
+</div>
+</div>
 </article>
-<article class="sheet"><header><span>CDT502 · A4 反面</span><h3>概率、读图与机器学习</h3></header>
-<div class="sheet-block"><h4>条件概率和独立性</h4><p>已知 A 时，B 发生的概率为 <span class="math">P(B | A)=P(A∩B)/P(A)</span>，其中 <span class="math">P(A)&gt;0</span>。联合概率为 <span class="math">P(A∩B)=P(A)P(B | A)</span>。
-如果 A、B 独立，知道 A 发生时 B 的概率仍是 P(B)，联合概率为 <span class="math">P(A)P(B)</span>。</p></div>
-<div class="sheet-block"><h4>正态与 Z 值</h4><p><span class="math">N(μ,σ<sup>2</sup>)</span> 的第二项是方差，开平方得到标准差。均值两侧各占 50%。</p>
-<div class="table-frame"><table class="normal-table"><thead><tr><th scope="col">距均值</th><th scope="col">对称区间</th><th scope="col">均值到一侧</th><th scope="col">单侧尾部</th></tr></thead><tbody><tr><th scope="row">1σ</th><td>68%</td><td>34%</td><td>16%</td></tr><tr><th scope="row">2σ</th><td>95%</td><td>47.5%</td><td>2.5%</td></tr><tr><th scope="row">3σ</th><td>99.7%</td><td>49.85%</td><td>0.15%</td></tr></tbody></table></div>
-<p>同侧两端各与均值围成一段，取两段的面积差。跨均值时，两侧面积相加。<span class="math">z=(x−μ)/σ</span>，原值 <span class="math">x=μ+zσ</span>。正号偏高，负号偏低，绝对值给出标准差个数。正态变量标准化后服从 <span class="math">N(0,1)</span>。</p></div>
-<div class="sheet-block"><h4>数据、统计与概率类型</h4>
-<dl class="cheat-list"><dt>5V</dt><dd>规模 Volume、多样性 Variety、速度 Velocity、可信度 Veracity、价值 Value。</dd>
-<dt>数据与统计</dt><dd>类别和编号属于定性数据。计数和测量结果属于定量数据。描述统计概括已有记录。推断统计用样本估计总体。</dd>
-<dt>统计量与位置</dt><dd>典型值看集中趋势，散开程度看 dispersion。箱体端点 Q1 和 Q3 是 25%、75%，中线中位数是 50%。</dd>
-<dt>概率的来源</dt><dd>主观概率来自个人判断。古典概率按等可能结果计数。经验概率用实际发生次数除以总观察次数。</dd></dl></div>
-<div class="sheet-block"><h4>可视化、聚类与频繁项集</h4>
-<p>标题写主要发现。评价按如实、清楚、用途、美观。McCandless 含信息（Info 或 Data）、故事（Story 或 Concept）、目标（Goal 或 Function）与视觉形式（Visual Form）。固定横坐标比拟合线高度，取同宽比陡度。同为 95%，带越宽越不精确。直方图宽箱看整体窄箱看局部，热力图按格读。Pearson r 看符号判方向，越离 0 线性相关越强。</p>
-<p>k-means 先预设超参数 k（chosen in advance），可用肘部法、轮廓系数、间隔统计或先验定 k。随机初分质心各求均值，最近质心重分，无换组停，结果受初值影响。欧氏距离 <span class="math">d=√[(x₂−x₁)²+(y₂−y₁)²]</span>。树状图横切读各枝（计算量大）。DBSCAN 按密度聚类。</p>
-<p>支持度＝同含各项交易数÷总交易数。达阈值即频繁，任一子集也频繁，故含非频繁子集的超集必不频繁（常用 Apriori 与 FP-Growth）。</p></div>
-<div class="sheet-block"><h4>机器学习与常用模型</h4>
-<p><strong>监督学习</strong>有标签。分类预测类别，回归预测数值。用独立数据核对预测和真实答案。
-<strong>无监督学习</strong>无目标标签。聚类分组，检查组内特征是否相似。PCA 输出较少的新坐标，保留主要变化。</p>
-<p>训练集拟合，验证集选设置，测试集评估。实际为负类却预测正类，是误报（FP）。</p>
-<p>线性预测＝各项特征乘各自权重再求和＋偏置。MAE 平均绝对误差，MSE 平均平方误差，RMSE＝√MSE。训练目标＝MSE＋λ×惩罚。岭回归用权重平方和，套索用绝对值和，弹性网络混合。</p>
-<p>新权重＝旧权重−学习率×梯度。每批更新一次，保留尾批也计一次。总更新＝每轮批数×轮数。早停看验证集。权重和偏置由训练学得，学习率、批大小和轮数由人设定。</p>
-<p>逻辑回归经 sigmoid 得概率，再比阈值。得分 0 对应概率 0.5。KNN 看 k 个最近邻。决策树按特征分支，最大深度限制分支层数。基尼不纯度＝1−各类别占比平方之和。随机森林合并多棵树的预测。</p></div>
+<article class="sheet"><header><span>CDT502 · A4 反面（Ch 10–16 + Part C/E 满分清单）</span><h3>可视化、聚类项集、机器学习、线性逻辑树模型与英文作答模板</h3></header>
+<div class="a4-grid">
+<div class="a4-col">
+<section class="a4-box"><h4>6. 数据可视化与读图规范（Ch 10）</h4>
+<p><strong>图表标题规范</strong>：标题必须直接写出图表的<strong>主要发现与方向结论</strong>，不写“X vs Y”。<strong>四维评价标准</strong>：<em lang="en">Truth</em>（如实无误导）/ <em lang="en">Clarity</em>（清晰可读）/ <em lang="en">Purpose</em>（切合用途）/ <em lang="en">Beauty</em>（版面和谐）。</p>
+<p><strong>McCandless 四要素</strong>：<em lang="en">Information (Data)</em>（底层记录）/ <em lang="en">Story (Concept)</em>（图形结构呈现出的对比发现）/ <em lang="en">Goal (Function)</em>（读者能用图做出的决策）/ <em lang="en">Visual Form</em>（散点/柱图等图形形式）。</p>
+<p><strong>拟合线、95% CI、直方图与相关性</strong>：比拟合线高低看<strong>同一横坐标竖线交点</strong>，比关联强弱在<strong>相同跨度 <span class="math">Δx</span></strong> 下看斜率陡度。折线周围阴影是<strong>均值的 <span class="math">95%</span> 置信区间</strong>（带越窄越精确；<strong>不是 <span class="math">95%</span> 个体观测范围</strong>）。直方图宽箱看整体形状、窄箱看局部细节。热力图按行列找格（季节旺季看格值高低）。<em lang="en">Pearson r ∈ [−1, 1]</em>：正负判方向，<span class="math">|r|</span> 越接近 1 线性相关越强（r＝−0.84 强于 +0.42）。</p></section>
+<section class="a4-box"><h4>7. 聚类算法与频繁项集挖掘（Ch 11–12）</h4>
+<p><strong><em lang="en">k-means</em>（占比高分必背）</strong>：① <strong>超参数 <span class="math">k</span> 必须事先设定（<em lang="en">chosen in advance</em>，漏写扣重分）</strong>；定 <span class="math">k</span> 四法（不考公式）：<em lang="en">domain knowledge</em>（业务先验）/ <em lang="en">visual inspection</em>（直观观察）/ <em lang="en">elbow method</em>（肘部法）/ <em lang="en">silhouette</em>（轮廓系数）。② 流程：随机初分 → 按成员算质心均值 <span class="math">(x̄, ȳ)</span> → 按欧氏距离 <span class="math">d=√[(x₂−x₁)²+(y₂−y₁)²]</span> 分进最近质心 → 迭代直到 <strong><em lang="en">Stop when no points change clusters</em></strong>（整轮无点换簇才停）。③ 局限：不同随机初分可得不同结果。例：点 (5,4) 到 A(2,0) 距 <span class="math">√(3²+4²)=5</span>、到 B(5,7) 距 <span class="math">3</span>，入 B 后重算新质心。</p>
+<p><strong>层次聚类 <em lang="en">Hierarchical / Dendrogram</em></strong>：纵轴为不相似度 <span class="math">dissimilarity</span>；按阈值水平横切数被切断竖枝得簇数并顺枝下读成员；局限是<strong>计算量大（<em lang="en">computationally expensive</em>）</strong>。<strong>密度聚类</strong>：按点群高密度区域划分簇、稀疏散点认作噪声，短名拼写 <strong><em lang="en">DBSCAN</em></strong>。</p>
+<p><strong>频繁项集（<em lang="en">Frequent Itemsets</em>）</strong>：支持度 <span class="math">support＝同含各项交易数 ÷ 总交易数</span>。只要 <strong><span class="math">support ≥ min_support</span>（含等于!）</strong>即判频繁。<em lang="en">Apriori</em> 先验性质：频繁项集的任一<strong>子集必频繁</strong>；不频繁项集的任一<strong>超集（加新项）必不频繁</strong>；但由双项不频繁不能倒推其中单项不频繁。主流优化算法：<em lang="en">Apriori</em> 与 <em lang="en">FP-Growth</em>。</p></section>
+<section class="a4-box"><h4>8. 深度学习与视觉生成五大高频点（Ch 13 补）</h4>
+<ul><li><strong>推理锁参</strong>：训练学好权重后，推理预测（<em lang="en">inference</em>）阶段权重保持固定不变。</li>
+<li><strong><em lang="en">CNN</em> 权重共享</strong>：同一卷积核扫过图像不同位置，称为 <em lang="en">weight sharing</em>。</li>
+<li><strong>分类 vs 分割</strong>：图像分类给整张图一个类；语义分割（<em lang="en">semantic segmentation</em>）给每个像素分标签。</li>
+<li><strong>注意力（<em lang="en">Attention</em>）手算</strong>：逐行算 <span class="math">Value × Weight</span> 再全部相加；若权重从 A 移给 B，差值即 <span class="math">Δw×(V_B−V_A)</span>。</li>
+<li><strong>生成模型两机制</strong>：<em lang="en">Diffusion</em>（扩散）从噪声起步按提示逐步去噪成图；<em lang="en">Autoregressive</em>（自回归）每预测出新词元就接回上下文末尾继续预测下一词元。</li></ul></section>
+</div>
+<div class="a4-col">
+<section class="a4-box"><h4>9. 机器学习三层图谱、数据集拆分与评估（Ch 13）</h4>
+<p><strong>三层图谱（必背）</strong>：<em lang="en">Supervised</em>（有历史目标标签）分 <strong>分类</strong>（预测离散类别，即便编码为 0/1 仍属分类；模型：逻辑回归、KNN、决策树、随机森林、朴素贝叶斯、SVM）与 <strong>回归</strong>（预测连续数值；模型：线性/岭/套索回归、树、RF）；<em lang="en">Unsupervised</em>（无目标标签）含 <strong>聚类</strong>（k-means、层次、DBSCAN）与 <strong>降维 <em lang="en">PCA</em></strong>（线性投影正交不相关新坐标，免手算）；<em lang="en">Deep Learning</em>（CNN、Attention 等）。</p>
+<p><strong>三集绝不混用</strong>：<em lang="en">Training set</em> 拟合权重/偏置 → <em lang="en">Validation set</em> 挑超参数、选模型与早停 → <em lang="en">Held-out test set</em> 仅用于最终汇报未见数据表现（绝不能用训练集或已选完模型的验证集充当最终测试!）。</p>
+<p><strong>拟合状态与误报</strong>：<em lang="en">Underfitting</em>（太简单，训练与测试错率都高）/ <em lang="en">Useful fit</em> / <em lang="en">Overfitting</em>（死记训练噪声，训练很准而测试失准）。<strong>误报 <em lang="en">False Positive (FP / false alarm)</em></strong>＝实际无火灾/正常（负类）却误判成有火灾/垃圾（正类）。</p></section>
+<section class="a4-box"><h4>10. 线性回归、损失、梯度、批次与正则化（Ch 14）</h4>
+<p><strong>预测方程与完整手算例</strong>：<span class="math">ŷ = b + w₁x₁ + w₂x₂ + …</span>，常数 <span class="math">b</span> 称 <em lang="en">intercept / bias</em>（全特征为 0 时的基准预测值）。例：<span class="math">ŷ=11+3x</span> 在 <span class="math">x=4</span> 得 <span class="math">23</span>。</p>
+<p><strong>误差度量</strong>（误差 <span class="math">e=y−ŷ</span>）：<span class="math">MAE = (1/n)Σ|e|</span>；<span class="math">MSE = (1/n)Σe²</span>（平方对大误差惩罚最重）；<span class="math">RMSE = √MSE</span>（开方还原与原输出相同单位）。</p>
+<p><strong>梯度下降与批次</strong>：<em lang="en">Gradient descent</em> 沿梯度反方向调参 <span class="math">w_new = w_old − η·∇L</span>；学习率 <span class="math">η</span> 过大易越过极小值导致损失震荡或反升。<em lang="en">Batch size=B</em> 每批更新 1 次；保留不足整批的尾批（<em lang="en">partial batch</em>）时，每轮批数 <span class="math">= ⌈N/B⌉</span>，总更新次数 <span class="math">= 每轮批数 × epochs</span>。</p>
+<p><strong>正则化（只惩罚权重 w，不罚偏置 b，目的均是防过拟合）</strong>：<em lang="en">Ridge (L2: Σw²)</em> 整体缩小权重；<em lang="en">Lasso (L1: Σ|w|)</em> 可将无用权重压成 0 做特征选择；<em lang="en">Elastic Net</em> 目标 <span class="math">J = MSE + λ·[r·L1 + (1−r)·L2]</span>（注意 <span class="math">r</span> 对 L1、<span class="math">1−r</span> 对 L2）。</p></section>
+<section class="a4-box"><h4>11. 逻辑回归、早停、KNN、决策树与模型家族（Ch 15–16）</h4>
+<p><strong>逻辑回归 3 步与边界</strong>：① 算线性得分 <span class="math">z=b+Σw_i x_i</span> → ② 过 Sigmoid <span class="math">p=σ(z)=1/(1+e<sup>−z</sup>)</span>（熟记 <span class="math">z=0 ⇒ p=0.5</span>，其余值卷面会给）→ ③ 比阈值：<span class="math">p ≥ threshold ⇒ 1</span>，否则 <span class="math">0</span>。例：<span class="math">z=2, σ(2)=0.881</span>，阈值 0.85 判 1、阈值 0.90 判 0。边界 <span class="math">b+Σw_i x_i=0</span>；用 <em lang="en">log loss</em> 不用 MSE。</p>
+<p><strong>学得参数 vs 人设超参数 &amp; 早停</strong>：训练学得（<em lang="en">weights, bias</em>）；人预先设定超参数（<em lang="en">learning rate, batch size, epochs, k, λ, max_depth</em>）。<em lang="en">Early stopping</em> 监测验证集损失，一旦停止改善（或上升）就停训并回存<strong>验证损失最低那一轮</strong>的权重。</p>
+<p><strong>KNN、树与传统有监督模型</strong>：<em lang="en">KNN</em> 按 <span class="math">(Δx)²+(Δy)²</span> 找最近 <span class="math">k</span> 个邻居多数投票/均值（k 太小易过拟合受噪声影响，太大边界过平滑；分清 KNN 邻居数 k 与 k-means 簇数 k）。决策树算不纯度 <span class="math">Gini = 1 − Σp_c²</span>（全一类为 0，对半为 0.5，6/8 与 2/8 为 0.375，越小越纯）；<em lang="en">max_depth</em> 限高防过拟合。<em lang="en">Random Forest</em> 集成多棵决策树聚合预测；<em lang="en">Naive Bayes</em> 与 <em lang="en">SVM</em> 属于传统有监督分类/回归（非深度学习）。</p></section>
+</div>
+</div>
+<div class="a4-fullmark">
+<div class="a4-c-terms"><strong>Part C 高频英文术语速拼（大小写/单复数/完整写法）：</strong><code>mode</code> · <code>lower / first quartile</code> · <code>subjective probability</code> · <code>standard normal distribution</code> · <code>sample mean</code> · <code>quota sampling</code> · <code>DBSCAN</code> · <code>support</code> · <code>gradient descent</code> · <code>intercept / bias</code> · <code>Central Limit Theorem</code> · <code>Apriori / FP-Growth</code> · <code>early stopping</code> · <code>weight sharing</code> · <code>false positive</code> · <code>held-out test set</code> · <code>Gini impurity</code> · <code>overfitting / underfitting</code> · <code>k chosen in advance</code> · <code>semantic segmentation</code> · <code>log loss</code> · <code>Euclidean distance</code></div>
+<div class="a4-templates">
+<div><strong>Part E ① 图表分析（必得分句式）：</strong><em lang="en">"This is a scatter plot. Title: [Y] was higher/lower as [X] increased. Overall, [X] and [Y] show a positive/negative association."</em></div>
+<div><strong>Part E ② 有监督 vs 无监督对比：</strong><em lang="en">"Plan A is supervised regression/classification (label: actual [Y]; outputs predicted values; check predictions vs actual [Y] on a held-out test set). Plan B is unsupervised clustering (no labels; outputs similar groups; check within-cluster similarity / stability)."</em></div>
+<div><strong>Part E ③ 数据越界与重复编号：</strong><em lang="en">"[Values] fall outside the valid range; two rows share the same [ID]. Check original logs first: correct confirmed values or mark unverified ones as missing (never fabricate). Keep one row for duplicate imports, or assign unique IDs if separate events."</em></div>
+<div><strong>Part E ④ 抽样 5 步 + 分层/整群 + 95% CI 与 k-means 防坑：</strong><em lang="en">"1. Target population → 2. Deduplicated sampling frame → 3. Method → 4. Sample size → 5. Data collection. Stratified draws from EVERY stratum; Cluster picks SOME clusters and surveys ALL units. 95% CI shows uncertainty of the mean (not 95% of individuals); k-means sets k in advance and stops when no points change clusters."</em></div>
+</div>
+<div class="a4-checklist"><strong>交卷前 1 分钟满分核对（E 题 12 分 + D 题 28 分零丢分检查）：</strong>① 全部答案使用英文；② Part E 四题各自写清「结论词 + 依据动词（compare against actual / check original logs / deduplicate / mark missing）」；③ Part D 全部分步先换算相同单位（min÷60）、K-means 距离必开根号、指数区间先相减再留小数；④ 不确定题目对照正面 6 分布表与概率条件分母重核一遍。</div>
+</div>
 </article></div></section>
 
 </main></div><dialog id="slide-viewer" class="slide-viewer" aria-labelledby="slide-viewer-title" aria-describedby="slide-viewer-caption">
