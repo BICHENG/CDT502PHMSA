@@ -890,6 +890,30 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
   font-size: .86rem;
 }
 
+.chapter-mode-bar {
+  margin-top: .65rem;
+}
+.chapter-mode-btn {
+  border-radius: 0;
+  border: 1px solid #c9c3b6;
+  border-left: 3px solid var(--accent);
+  background: #faf8f2;
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 650;
+  padding: .36rem .72rem;
+  text-align: left;
+  max-width: 100%;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.chapter-mode-btn:hover { background: #f2efe5; }
+.chapter-mode-btn[aria-pressed="true"] {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #fff;
+}
+
 .welcome-actions { display: flex; flex-wrap: wrap; gap: 3px 16px; }
 .mock-intro { margin-top: 8px; max-width: 74ch; }
 .mock-part + .mock-part { margin-top: 36px; }
@@ -1064,11 +1088,11 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <div class="welcome">
 <h1 id="start-title">CDT502 期末复习</h1><p>每个考点后都有小练习，判完就能看解析，做错会自动展开同考点加练。正式考试只接受英文答案。</p>
 <div class="mode-switch" role="group" aria-label="学习时长模式">
-<button type="button" class="mode-btn" data-set-mode="6h" aria-pressed="true">6 小时冲刺模式（默认）</button>
-<button type="button" class="mode-btn" data-set-mode="12h" aria-pressed="false">12 小时完整模式</button>
+<button type="button" class="mode-btn" data-set-mode="6h" aria-pressed="true">6 小时冲刺主线（默认）</button>
+<button type="button" class="mode-btn" data-set-mode="12h" aria-pressed="false">恶补详讲模式（展开拆步与多轮加练）</button>
 </div>
-<p class="pace-guide" data-pace-guide="6h"><strong>6 小时冲刺安排</strong>：先花 25 分钟通看双面 <a href="#a4">A4 速查</a>认清全貌；再用约 3 小时学完 50 步核心讲解和 10 道英文术语拼写（哪题做错，下面会自动展开同考点加练）；接着用 25 分钟做 16 题跨章易错题；最后留 2 小时 15 分钟闭卷完成 65 题<a href="#english-mock">英文模拟卷</a>并补错题。</p>
-<p class="pace-guide" data-pace-guide="12h" hidden><strong>12 小时完整安排</strong>：先用约 8 小时走完 16 章正课和第 1 轮小练（做错或没吃透再换组加练）；再用约 2 小时刷完 52 题混合自测、复盘错题并过一遍双面 <a href="#a4">A4 速查</a>；最后留 2 小时闭卷完成 65 题<a href="#english-mock">英文模拟卷</a>。</p>
+<p class="pace-guide" data-pace-guide="6h"><strong>6 小时冲刺主线</strong>：先看双面 <a href="#a4">A4 速查</a>认全貌；再顺读 16 章 50 步核心讲解和 10 道英文术语拼写（哪章卡壳就在章头一键切「恶补详讲」）；接着做 16 题跨章陷阱；最后留 2 小时 15 分钟完成 65 题<a href="#english-mock">英文熟题与模拟卷</a>。</p>
+<p class="pace-guide" data-pace-guide="12h" hidden><strong>恶补详讲模式（原 12 小时）</strong>：展开全部 117 步慢速拆解、多轮变体小练与 52 题混合自测；适合挑卡壳的 1–2 个薄弱章集中补透，弄懂后再一键切回 6 小时冲刺主线。</p>
 <div class="welcome-actions"><a class="exam-link" href="#exam-info">考试安排与英文作答要求</a>
 <a class="exam-link" href="#english-mock">英文模拟卷</a>
 <a class="exam-link" href="./6h/">6 小时独立冲刺版</a>
@@ -12660,8 +12684,8 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       const title = document.createElement('strong');
       const remainMin = Math.round((studyForms.length - studyDone) * 2.5 + (mixedForms.length - mixedDone) * 1.45 + (mockInfo.submitted ? 0 : 115));
       title.textContent = is12h
-        ? '12 小时完整模式 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）'
-        : '6 小时极速模式 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）';
+        ? '恶补详讲模式 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）'
+        : '6 小时冲刺主线 · 已过 ' + allDone + ' / ' + allActiveForms.length + ' 题（余约 ' + remainMin + ' 分钟）';
       const sub = document.createElement('p');
       if (gState.lastHash && gState.lastLabel) {
         sub.textContent = '上次学到：' + gState.lastLabel;
@@ -13233,6 +13257,12 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       applyStudyMode(button.dataset.setMode);
       return;
     }
+    if ('chapterModeToggle' in button.dataset) {
+      const chapter = button.closest('.chapter');
+      applyStudyMode(document.body.dataset.studyMode === '12h' ? '6h' : '12h');
+      if (chapter) chapter.scrollIntoView({ block: 'start' });
+      return;
+    }
     if (button.id === 'toggle-all-mixed') {
       showAllMixed = !showAllMixed;
       for (const el of document.querySelectorAll('#mixed [data-express="extra"]')) {
@@ -13277,6 +13307,13 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
     }
     for (const btn of document.querySelectorAll('[data-set-mode]')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.setMode === nextMode));
+    }
+    for (const btn of document.querySelectorAll('[data-chapter-mode-toggle]')) {
+      const on = nextMode === '12h';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on
+        ? '已开恶补详讲（含全部拆步与多轮小练） · 切回 6 小时冲刺主线'
+        : '本章卡住了 · 切到恶补详讲（展开慢步拆解与多轮小练）';
     }
     for (const guide of document.querySelectorAll('[data-pace-guide]')) {
       guide.hidden = guide.dataset.paceGuide !== nextMode;
@@ -13462,6 +13499,20 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
   setupEnglishMock(numeric, normalizedTerm);
   syncMenu();
   mobile.addEventListener('change', syncMenu);
+  if (document.body.dataset.edition !== 'express') {
+    for (const head of document.querySelectorAll('#study .reading-chapter > .chapter-head')) {
+      if (head.querySelector('[data-chapter-mode-toggle]')) continue;
+      const bar = document.createElement('div');
+      bar.className = 'chapter-mode-bar no-print';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chapter-mode-btn';
+      btn.setAttribute('data-chapter-mode-toggle', '');
+      btn.setAttribute('aria-pressed', 'false');
+      bar.append(btn);
+      head.append(bar);
+    }
+  }
   applyStudyMode(initialMode());
   addEventListener('hashchange', () => goToHash());
   goToHash(Boolean(location.hash));
