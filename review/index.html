@@ -70,6 +70,8 @@ sup { line-height: 0; white-space: nowrap; }
 .toc[open] summary span { transform: translateY(2px) rotate(225deg); }
 .rail nav { display: grid; gap: 3px; }
 .rail nav a { display: grid; grid-template-columns: 23px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px 10px; border: 0; border-left: 3px solid transparent; border-bottom: 1px solid #e7e3d8; border-radius: 0; color: var(--nav); text-decoration: none; line-height: 1.35; font-size: .87rem; min-height: 42px; }
+.rail nav a:has(.toc-tier) { grid-template-columns: 23px minmax(0, 1fr) auto auto; gap: 6px; }
+.rail nav a[data-filtered-out="true"] { opacity: .48; }
 .rail nav a:hover { background: #eae6dc; }
 .rail nav a[aria-current] { background: #ece8de; border-left-color: var(--blue-dark); color: var(--ink); font-weight: 700; }
 .rail nav a small { color: var(--muted); font: 650 .72rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
@@ -587,18 +589,18 @@ body:not([data-enhanced]) :is(.check, .self-check, .normal-switches, .power-tool
 .mnemonic strong { color: #8a5318; }
 .origin-note {
   margin: .45rem 0 .65rem;
-  border: 1px solid #cfd6cf;
-  border-left: 3px solid #2b6658;
-  background: #f7f8f5;
+  border: 1px solid #e2ddd0;
+  border-left: 2px solid #8aa39a;
+  background: #fafaf7;
   border-radius: 0;
   overflow: hidden;
 }
 .origin-note > summary {
-  padding: .42rem .72rem;
+  padding: .36rem .7rem;
   cursor: pointer;
-  font-size: .88rem;
-  font-weight: 650;
-  color: #1d4e42;
+  font-size: .84rem;
+  font-weight: 560;
+  color: #4f5e58;
   list-style: none;
   display: flex;
   align-items: center;
@@ -641,13 +643,20 @@ body[data-study-mode="6h"] [data-express="extra"] { display: none; }
   cursor: pointer;
   min-height: 2.15rem;
 }
+.mini-practice.mini-collapsed {
+  border-color: #e2ddd2;
+  border-left-color: #9b9589;
+  background: #fbfaf7;
+  padding: .62rem .85rem;
+}
+.mini-practice.mini-collapsed h4 { font-size: .92rem; color: #595349; }
 .mini-practice.mini-collapsed .mini-body { display: none; }
 body[data-study-mode="12h"] .mini-toggle { display: none; }
 body[data-study-mode="12h"] .mini-practice.mini-collapsed .mini-body { display: block; }
 .mixed-mode-bar { margin: .5rem 0 .85rem; }
 body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 @media print {
-  .mode-switch, .mini-toggle, .mixed-mode-bar, .study-cockpit, .toc-assistant, .chapter-progress-foot, .bar-jump-btn, .quick-jump-modal, .ppt-drawer, .en-zh-cue-btn, .en-zh-cue { display: none !important; }
+  .mode-switch, .mini-toggle, .mixed-mode-bar, .study-cockpit, .toc-assistant, .chapter-progress-foot, .bar-jump-btn, .quick-jump-modal, .ppt-drawer, .en-zh-cue-btn, .en-zh-cue, .priority-filter-wrap, .chapter-scope-banner, .opt-pill, .term-req-pill, .toc-tier, .chip-tier { display: none !important; }
 }
 
 /* Study Guide Cockpit, Quick Jump, TOC filter, and Chapter Progress Footer */
@@ -715,9 +724,9 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 .guide-chapters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .guide-ch-chip {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 0;
@@ -735,6 +744,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 .guide-ch-chip[data-state="wrong"] { border-color: #e3b2ae; background: #fff6f5; }
 .guide-ch-chip[data-state="wrong"] small { color: var(--bad); font-weight: 700; }
 .guide-ch-chip[data-state="doing"] { border-color: #bfd1f3; background: #f6f9ff; }
+.guide-ch-chip[data-filtered-out="true"] { opacity: .45; }
 .toc-assistant { padding: 4px 4px 8px; display: grid; gap: 6px; }
 .toc-assistant input[type="search"] {
   width: 100%;
@@ -953,7 +963,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 
 /* Professor lecture cues, collapsible PPT drawers, and English-practice Chinese cue */
 .prof-cue {
-  margin-top: .7rem;
+  margin: 0 0 .72rem;
   padding: .55rem .8rem;
   border: 1px solid #cfc9bc;
   border-left: 3px solid var(--accent);
@@ -961,21 +971,24 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
   background: #fdfcf8;
   overflow-wrap: anywhere;
 }
+.prof-cue[data-tier="high"] { border-left-color: #9f2218; background: #fffbfa; }
+.prof-cue[data-tier="mid"] { border-left-color: var(--blue-dark); background: #f9fbff; }
+.prof-cue[data-tier="light"] { border-left-color: #6c7684; background: #fafaf8; }
 .prof-cue-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .45rem .65rem;
+  gap: .38rem .58rem;
   margin-bottom: .32rem;
 }
 .prof-cue-tag {
   display: inline-block;
   padding: .08rem .38rem;
-  border: 1px solid var(--accent);
+  border: 1px solid #b8ab96;
   border-radius: 0;
   background: #fff;
-  color: var(--accent);
-  font-size: .75rem;
+  color: #4f483d;
+  font-size: .74rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -990,19 +1003,27 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
   line-height: 1.55;
   color: var(--ink);
 }
+.prof-cue p.prof-skip {
+  margin-top: .34rem;
+  padding-top: .28rem;
+  border-top: 1px dashed #ddd6c7;
+  font-size: .84rem;
+  line-height: 1.45;
+  color: #5b5346;
+}
 
 .ppt-drawer {
   margin-top: .45rem;
-  border: 1px solid #d5cfc2;
+  border: 1px solid #e2ddd1;
   border-radius: 0;
-  background: var(--white);
+  background: #fbfaf7;
 }
 .ppt-drawer summary {
   cursor: pointer;
-  padding: .42rem .75rem;
-  font-size: .84rem;
-  font-weight: 650;
-  color: var(--blue-dark);
+  padding: .38rem .72rem;
+  font-size: .82rem;
+  font-weight: 560;
+  color: #535d6e;
   line-height: 1.45;
   list-style-position: inside;
   overflow-wrap: anywhere;
@@ -1091,6 +1112,233 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
   line-height: 1.5;
   color: var(--ink);
   overflow-wrap: anywhere;
+}
+
+/* Priority tiers, per-chapter exam compass, and exclusion filter UI */
+.tier-badge {
+  display: inline-block;
+  padding: .08rem .42rem;
+  border: 1px solid #b5ab98;
+  border-radius: 0;
+  font-size: .75rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: .02em;
+}
+.tier-badge[data-tier="high"] {
+  background: #9f2218;
+  border-color: #9f2218;
+  color: #fff;
+}
+.tier-badge[data-tier="mid"] {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #fff;
+}
+.tier-badge[data-tier="light"] {
+  background: #eff2f5;
+  border-color: #9aa5b4;
+  color: #424d5c;
+}
+
+.toc-tier, .chip-tier {
+  display: inline-block;
+  font-style: normal;
+  font-size: .68rem;
+  font-weight: 750;
+  line-height: 1;
+  padding: 2px 3px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  text-align: center;
+}
+.toc-tier[data-tier="high"], .chip-tier[data-tier="high"] {
+  background: #fdf2f1;
+  border-color: #d99f9a;
+  color: #9f2218;
+}
+.toc-tier[data-tier="mid"], .chip-tier[data-tier="mid"] {
+  background: #f1f5fc;
+  border-color: #b4c7e8;
+  color: var(--blue-dark);
+}
+.toc-tier[data-tier="light"], .chip-tier[data-tier="light"] {
+  background: #f2f4f6;
+  border-color: #c6cdd6;
+  color: #556070;
+}
+
+.opt-pill {
+  display: inline-block;
+  margin-left: .45rem;
+  padding: .04rem .36rem;
+  border: 1px solid #d7d1c4;
+  border-radius: 0;
+  background: #fbfaf6;
+  color: #676054;
+  font-size: .72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+.origin-note > summary .opt-pill { margin-left: auto; flex-shrink: 0; }
+.term-req-pill {
+  display: inline-block;
+  margin-left: .45rem;
+  padding: .06rem .4rem;
+  border: 1px solid #d9a19c;
+  border-radius: 0;
+  background: #fdf4f3;
+  color: #9f2218;
+  font-size: .74rem;
+  font-weight: 720;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+.chapter-scope-banner {
+  margin: .65rem 0 .25rem;
+  padding: .58rem .85rem;
+  border: 1px solid #d2ccc0;
+  border-left: 3.5px solid var(--blue-dark);
+  border-radius: 0;
+  background: #fdfcf9;
+  overflow-wrap: anywhere;
+}
+.chapter-scope-banner[data-tier="high"] {
+  border-left-color: #9f2218;
+  background: #fffcfb;
+}
+.chapter-scope-banner[data-tier="light"] {
+  border-left-color: #7c8796;
+  background: #f9fafb;
+}
+.scope-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .7rem;
+  margin-bottom: .35rem;
+}
+.scope-time {
+  font-size: .81rem;
+  font-weight: 620;
+  color: #534c40;
+}
+.chapter-scope-banner p {
+  margin: .18rem 0 0;
+  font-size: .88rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.chapter-scope-banner .scope-skip {
+  font-size: .83rem;
+  color: #595145;
+}
+
+.priority-filter-wrap {
+  margin-top: .65rem;
+  display: flex;
+  flex-direction: column;
+  gap: .48rem;
+}
+.priority-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .42rem;
+}
+.priority-filter-btn {
+  padding: .34rem .72rem;
+  border: 1px solid #c5bfb2;
+  border-radius: 0;
+  background: #fbfaf7;
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 630;
+  cursor: pointer;
+  line-height: 1.35;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.priority-filter-btn:hover { background: #f0ede3; }
+.priority-filter-btn[aria-pressed="true"] {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #fff;
+}
+.priority-filter-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .75rem;
+  padding: .42rem .72rem;
+  border: 1px solid #d5c2a8;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  background: #fdf9f0;
+  font-size: .83rem;
+  color: var(--ink);
+}
+.priority-reset-btn {
+  padding: .2rem .58rem;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: #fff;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.priority-reset-btn:hover { background: #f8eedc; }
+
+.skip-master-drawer {
+  border: 1px solid #d2ccc0;
+  border-left: 3px solid #7c8796;
+  border-radius: 0;
+  background: #fafaf8;
+}
+.skip-master-drawer summary {
+  cursor: pointer;
+  padding: .45rem .78rem;
+  font-size: .84rem;
+  font-weight: 660;
+  color: #3f4a59;
+  list-style-position: inside;
+  overflow-wrap: anywhere;
+}
+.skip-master-drawer summary:hover { background: #f2f4f6; }
+.skip-master-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem .9rem;
+  padding: .6rem .78rem .75rem;
+  border-top: 1px solid #e2ded4;
+  background: var(--white);
+}
+.skip-master-card {
+  border: 1px solid #e4dfd5;
+  padding: .5rem .68rem;
+  background: #fcfcfa;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.skip-master-card h4 {
+  margin: 0 0 .3rem;
+  font-size: .84rem;
+  color: var(--blue-dark);
+}
+.skip-master-card ul {
+  margin: 0;
+  padding-left: 1.15em;
+  font-size: .81rem;
+  line-height: 1.45;
+  color: #4e483d;
+}
+.skip-master-card li + li { margin-top: .22rem; }
+@media (max-width: 770px) {
+  .skip-master-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .welcome-actions { display: flex; flex-wrap: wrap; gap: 3px 16px; }
@@ -1268,7 +1516,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <h1 id="start-title">CDT502 期末复习</h1><p>核心主线每步配透题录音实证、课件原页截图和英文模拟随堂题；哪章卡壳可随时切「恶补详讲」展开中文慢步拆练。正式考试只接受英文答案。</p>
 <div class="mode-switch" role="group" aria-label="学习时长模式">
 <button type="button" class="mode-btn" data-set-mode="6h" aria-pressed="true">6 小时冲刺主线（默认）</button>
-<button type="button" class="mode-btn" data-set-mode="12h" aria-pressed="false">恶补详讲模式（展开拆步与多轮加练）</button>
+<button type="button" class="mode-btn" data-set-mode="12h" aria-pressed="false">恶补详讲（仅薄弱章卡壳时用 · 默认 6h 已覆盖全部透题考点）</button>
 </div>
 <p class="pace-guide" data-pace-guide="6h"><strong>6 小时冲刺主线</strong>：先看双面 <a href="#a4">A4 速查</a>认全貌；再顺读 16 章 50 步核心讲解、看透题实证与 PPT 原页，并直接做 50 道英文模拟随堂题与 10 道术语拼写；接着做 16 题跨章陷阱；最后留 2 小时 15 分钟完成 65 题<a href="#english-mock">英文熟题与模拟卷</a>。</p>
 <p class="pace-guide" data-pace-guide="12h" hidden><strong>恶补详讲模式（原 12 小时）</strong>：展开全部 117 步慢速拆解、多轮变体小练与 52 题混合自测；适合挑卡壳的 1–2 个薄弱章集中补透，弄懂后再一键切回 6 小时冲刺主线。</p>
@@ -1304,7 +1552,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 定性数据，因为每个数字标记一种出行方式</p><p class="reason">看到 2，只能读出这个人坐巴士。把巴士的编号统一改成 7，仍然可以照出行方式分组。这一列是定性数据。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-data-kind" data-mini-pack="data-kind" data-mini-headings="[&quot;编号辨类别&quot;, &quot;换成有单位的值&quot;, &quot;选择能计算的列&quot;]" aria-labelledby="mini-data-kind-title">
 <h4 id="mini-data-kind-title">数据类型小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -1491,7 +1739,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 合并刷卡记录与照片，体现多样性。、C. 按客流加车减少排队，体现价值。</p><p class="reason">不同形式的资料对应多样性，减少排队的实际收益对应价值。重复记录影响可信度。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-five-v" data-mini-pack="five-v" data-mini-headings="[&quot;识别线索&quot;, &quot;同场景换线索&quot;, &quot;新场景辨特征&quot;]" aria-labelledby="mini-five-v-title">
 <h4 id="mini-five-v-title">大数据五个特征小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -1628,7 +1876,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </ul>
 </div></div><section class="mini-practice mini-collapsed" id="mini-data-quality" data-mini-pack="data-quality" data-mini-headings="[&quot;核对异常记录&quot;, &quot;区分两种重号&quot;, &quot;原值无法核实时&quot;]" aria-labelledby="mini-data-quality-title">
 <h4 id="mini-data-quality-title">越界与重号记录小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -1792,7 +2040,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p>若用样本判断两条线路的平均等候时间是否有差别，可以用<strong>统计检验<span class="exam-term" lang="en">（hypothesis testing）</span></strong>。若用样本估计票价如何随乘车距离变化，可以用<strong>回归<span class="exam-term" lang="en">（regression）</span></strong>。</p>
 </div></div><section class="mini-practice mini-collapsed" id="mini-describe-infer" data-mini-pack="describe-infer" data-mini-headings="[&quot;从实测值求平均数&quot;, &quot;描述样本&quot;, &quot;用样本估计总体&quot;]" aria-labelledby="mini-describe-infer-title">
 <h4 id="mini-describe-infer-title">统计量、描述和推断小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -1998,7 +2246,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </svg><figcaption>先找鳍长一行、体重一列。右下角的 0.87 在色标的正数一端。蓝色格是负数，接近白色的格更接近 0。</figcaption></figure>
 </div></div><section class="mini-practice mini-collapsed" id="mini-chart-types" data-mini-pack="chart-types" data-mini-headings="[&quot;一组数看分布&quot;, &quot;同一批记录看关系&quot;, &quot;换成另一种比较&quot;]" aria-labelledby="mini-chart-types-title">
 <h4 id="mini-chart-types-title">按问题选择统计图</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -2656,7 +2904,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 掷出 5 是一个可能结果。、C. 事件 M 正好包含 1 和 2。</p><p class="reason">样本空间要列全 1 到 6，所以 5 是可能结果，3 也在里面。事件 M 从中挑出小于 3 的结果，只有 1 和 2。用 4 检查 D。4 是偶数，掷出 4 时 M 不发生。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-outcome-event" data-mini-pack="outcome-event" data-mini-headings="[&quot;数全部可能结果&quot;, &quot;换成达标的事件&quot;, &quot;改边界求概率&quot;]" aria-labelledby="mini-outcome-event-title">
 <h4 id="mini-outcome-event-title">从结果到事件的练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -2855,7 +3103,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">3/5（60%）</p><p class="reason">竖线右边是 B，表示已知领了对讲机。分母是领了对讲机的 25 次，其中 15 次是早班，所以 P(A | B)＝15÷25＝60%。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-conditional" data-mini-pack="conditional" data-mini-headings="[&quot;先找分母&quot;, &quot;交换已知条件&quot;, &quot;在新场景选分母&quot;]" aria-labelledby="mini-conditional-title">
 <h4 id="mini-conditional-title">条件概率与联合概率小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -3022,7 +3270,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">24%</p><p class="reason">先取 A 发生的 0.3，再乘 A 发生时 B 的概率。因为两件事独立，知道 A 已经发生，B 的概率仍是 0.8。所以同时发生的概率是 0.3 × 0.8＝0.24。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-independence" data-mini-pack="independence" data-mini-headings="[&quot;给定条件后的机会&quot;, &quot;改成同时发生&quot;, &quot;用新数据检验独立&quot;]" aria-labelledby="mini-independence-title">
 <h4 id="mini-independence-title">独立事件的条件与乘法</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -3230,7 +3478,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p>二项与泊松数整数次（离散），指数记录等待时长（连续）。单次试验只记 1（成功）或 0（失败），对应伯努利分布。</p>
 </div></div><section class="mini-practice mini-collapsed" id="mini-model-choice" data-mini-pack="model-choice" data-mini-headings="[&quot;数固定试验中的达标次数&quot;, &quot;数一段时间里的到达次数&quot;, &quot;区分等多久与来几次&quot;]" aria-labelledby="mini-model-choice-title">
 <h4 id="mini-model-choice-title">按记录对象选择分布</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -3397,7 +3645,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. （0.75，0.25，0.1875）</p><p class="reason">坏灯泡记为 1，所以 p＝P(X＝1)＝0.25。正常灯泡记为 0，P(X＝0)＝1−p＝0.75。伯努利变量的期望为 p＝0.25，方差为 p(1−p)＝0.25×0.75＝0.1875。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-model-bernoulli" data-mini-pack="model-bernoulli" data-mini-headings="[&quot;求补概率&quot;, &quot;按 p 求期望和方差&quot;, &quot;换掉 0 和 1 的编码&quot;]" aria-labelledby="mini-model-bernoulli-title">
 <h4 id="mini-model-bernoulli-title">伯努利变量小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -3597,7 +3845,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 2 和 1.6</p><p class="reason">题目数 10 件产品里的次品总数，所以用二项分布。期望为 np＝10×0.2＝2，方差为 np(1−p)＝10×0.2×0.8＝1.6。单件的 0、1 标记也用同一个次品率 p，按伯努利分布算出的期望和方差是 0.2 和 0.16。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-model-binomial" data-mini-pack="model-binomial" data-mini-headings="[&quot;算次数的期望或方差&quot;, &quot;数达标位置&quot;, &quot;算恰好几次达标&quot;]" aria-labelledby="mini-model-binomial-title">
 <h4 id="mini-model-binomial-title">二项分布小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -3783,7 +4031,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <div class="full-only"><aside class="model-formula" aria-label="泊松分布公式">
 <p><strong>泊松分布</strong><span>λ 是该时段内的平均次数，k 是题目所问的次数</span></p><div><span class="math">P(X=k)=<wbr>e<sup>−λ</sup><wbr>×λ<sup>k</sup>/k!</span><span class="math">E(X) = λ</span><span class="math">Var(X) = λ</span></div></aside></div></div></div><section class="mini-practice mini-collapsed" id="mini-model-poisson" data-mini-pack="model-poisson" data-mini-headings="[&quot;速率换成整段均值&quot;, &quot;从均值算零次&quot;, &quot;算恰好发生指定次数&quot;]" aria-labelledby="mini-model-poisson-title">
 <h4 id="mini-model-poisson-title">泊松计数小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -3975,7 +4223,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </form><div class="after-practice"><aside class="model-formula" aria-label="均匀分布公式">
 <p><strong>均匀分布</strong><span>a 和 b 分别表示取值的下限和上限</span></p><div><span class="math">区间内 f(x)=1/(b−a)，区间外 f(x)=0</span><span class="math">E(X) = (a+b)/2</span><span class="math">Var(X) = (b−a)<sup>2</sup>/12</span></div></aside></div></div><section class="mini-practice mini-collapsed" id="mini-model-uniform" data-mini-pack="model-uniform" data-mini-headings="[&quot;算目标宽度&quot;, &quot;去掉区间外的部分&quot;, &quot;换成求期望和方差&quot;]" aria-labelledby="mini-model-uniform-title">
 <h4 id="mini-model-uniform-title">均匀分布的区间小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -4247,7 +4495,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">f(59)＝e<sup>−4.5</sup>/[3×√(2×π)]。</p><p class="reason">59−50＝9，指数是 −(9×9)÷(2×9)＝−4.5。分母根号内仍为 2×π，根号外乘标准差 3。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-normal-parameters" data-mini-pack="normal-parameters" data-mini-headings="[&quot;认出均值和标准差&quot;, &quot;在均值处读一半面积&quot;, &quot;比较或计算密度&quot;]" aria-labelledby="mini-normal-parameters-title">
 <h4 id="mini-normal-parameters-title">正态分布的参数与曲线</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -4467,7 +4715,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">约 97.5%</p><p class="reason">70 分在均值右侧 (70−60)÷5＝2 个标准差处。低于 70 分覆盖均值左边的 50%，再加 60 到 70 分的一段。按对称性，这一段约占 95%÷2＝47.5%，合计约 97.5%。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-normal-rule" data-mini-pack="normal-rule" data-mini-headings="[&quot;计算中央区间的概率&quot;, &quot;换成一侧尾部&quot;, &quot;按分界点定位区间&quot;]" aria-labelledby="mini-normal-rule-title">
 <h4 id="mini-normal-rule-title">正态经验法则小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -4950,7 +5198,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p><strong>指数分布</strong><span>λ 是单位时间内的平均发生次数，t 是时间</span></p><div><span class="math">t≥0 时 f(t)=λ×e<sup>−λ×t</sup>，t&lt;0 时 f(t)=0</span><span class="math">E(X) = 1/λ</span><span class="math">Var(X) = 1/λ<sup>2</sup></span></div></aside></details>
 </div></div><section class="mini-practice mini-collapsed" id="mini-exponential-wait" data-mini-pack="exponential-wait" data-mini-headings="[&quot;用速率求期望&quot;, &quot;用同一速率求方差&quot;, &quot;速率翻倍后的等待&quot;]" aria-labelledby="mini-exponential-wait-title">
 <h4 id="mini-exponential-wait-title">指数等待时间小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -5194,7 +5442,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <span class="math">E＝1/λ</span><span class="math">Var＝1/λ<sup>2</sup></span></div></li></ul></section>
 </div></div><section class="mini-practice mini-collapsed" id="mini-exponential-cdf" data-mini-pack="exponential-cdf" data-mini-headings="[&quot;识别超时右尾&quot;, &quot;改成限时内等到&quot;, &quot;变化的是密度还是累计&quot;]" aria-labelledby="mini-exponential-cdf-title">
 <h4 id="mini-exponential-cdf-title">限时与超时概率小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -5402,7 +5650,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看范答与得分点</summary><div class="solution-card"><p class="answer-line">确定本学期借过书的全体学生为目标总体。用借阅系统生成去重的学生名单作为抽样框。选用简单随机抽样。按所需精度和可用人力确定要抽多少名学生。向抽到的学生收集 1 至 5 分的评分。</p><p class="reason">得分点是按顺序写明目标总体、抽样框、抽样方法、样本量和收集数据。总体要写明学期和借阅条件。抽样框要能用来选人，每名学生只列一次。最后交代实际如何收集评分。<br><span lang="en">Define the target population as all students who borrowed books this term. Use a list with one entry per eligible student as the sampling frame. Select students by simple random sampling. Set the sample size based on the precision needed and the staff available. Ask each selected student for a rating from 1 to 5.</span></p><div class="self-check"><button type="button" data-mark-written="correct">符合得分点</button><button type="button" data-mark-written="wrong">需要重练</button></div></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-sampling-design" data-mini-pack="sampling-design" data-mini-headings="[&quot;确认目标总体&quot;, &quot;找到抽样框&quot;, &quot;区分样本统计量与总体参数&quot;]" aria-labelledby="mini-sampling-design-title">
 <h4 id="mini-sampling-design-title">抽样对象与计量范围</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -5620,7 +5868,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">D. 539 号</p><p class="reason">1,200÷80＝15。第 539 号在名单范围内，539−14＝525＝35×15。其余编号减去 14 的结果都除不尽 15。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-random-sampling" data-mini-pack="random-sampling" data-mini-headings="[&quot;每个组内抽人&quot;, &quot;改成整组入样&quot;, &quot;按间隔找编号&quot;, &quot;写出抽样英文名&quot;]" data-mini-revision="2" aria-labelledby="mini-random-sampling-title">
 <h4 id="mini-random-sampling-title">分层、整群和系统抽样小练习</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -6372,7 +6620,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. 故事是右下象限呈现高分低人气，目标是帮助读者找出可能被忽视的犬种。</p><p class="reason">故事是图中组织出来的比较。右下象限把较高的分数与较低的人气摆在一起。目标是读者用这项比较识别哪些犬种可能被忽视。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-viz-framework" data-mini-pack="viz-framework" data-mini-headings="[&quot;选信息标题&quot;, &quot;判断图的目标&quot;, &quot;辨认信息、画法与评价&quot;]" data-mini-revision="3" aria-labelledby="mini-viz-framework-title">
 <h4 id="mini-viz-framework-title">标题、故事与图的用途</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -6639,7 +6887,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. 甲的线更高，乙的带更宽。乙的均值估计较不精确。</p><p class="reason">10 点处，甲的线高，平均用时估计较大。乙的阴影从 4 到 12 分钟，甲的从 13 到 17 分钟。乙的带在竖直方向更宽，均值估计更不精确。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-viz-scatter" data-mini-pack="viz-scatter" data-mini-headings="[&quot;读点群方向&quot;, &quot;分清线高和陡度&quot;, &quot;均值区间与图例&quot;]" data-mini-revision="3" aria-labelledby="mini-viz-scatter-title">
 <h4 id="mini-viz-scatter-title">散点、拟合线和均值带</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -6851,7 +7099,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">1960 年 1 月为 417 千人。1959 年这三个月中以 8 月最多。</p><p class="reason">1 月一行和 1960 年一列交在 417。沿 1959 年一列看，6 至 8 月依次为 472、548、559 千人，最大值在 8 月。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-viz-aggregates" data-mini-pack="viz-aggregates" data-mini-headings="[&quot;选直方图组距&quot;, &quot;判断相关方向与强弱&quot;, &quot;定位行列交叉格&quot;]" data-mini-revision="3" aria-labelledby="mini-viz-aggregates-title">
 <h4 id="mini-viz-aggregates-title">直方图和热力图读数</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -7117,7 +7365,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p data-source-pages="mining:7,11">同簇点越接近，<strong>簇内变异（within-cluster variation，簇内各点到质心的整体分散程度）</strong>越小；即使 k 相同，不同随机初分也可能停在不同分组。</p>
 </div></div><section class="mini-practice mini-collapsed" id="mini-cluster-kmeans" data-mini-pack="cluster-kmeans" data-mini-headings="[&quot;按欧氏距离分组&quot;, &quot;按新成员求质心&quot;, &quot;用英文判断下一步&quot;]" data-mini-revision="3" aria-labelledby="mini-cluster-kmeans-title">
 <h4 id="mini-cluster-kmeans-title">算距离、分组和更新质心</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -7416,7 +7664,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">D. {A, B}、{C, D}、{E}</p><p class="reason">切线穿过三条竖向分支。逐支向下追到叶节点，得到 {A, B}、{C, D} 和 {E}。E 在切线以上才与 C、D 所在簇合并。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-cluster-tree" data-mini-pack="cluster-tree" data-mini-headings="[&quot;低位切线数分支&quot;, &quot;抬高切线看变化&quot;, &quot;列出每组的成员&quot;]" aria-labelledby="mini-cluster-tree-title">
 <h4 id="mini-cluster-tree-title">沿切线读取层次聚类</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -7984,7 +8232,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. {茶, 饼干} 频繁。、D. {茶, 牛奶, 苹果} 不频繁。</p><p class="reason">删掉苹果后，{茶, 饼干} 的支持度至少为 25%。给 {茶, 牛奶} 加饼干或苹果，支持度都至多为 20%，两个超集都不频繁。{牛奶} 单项的支持度可能高于 20%，还需另查。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-itemset-patterns" data-mini-pack="itemset-patterns" data-mini-headings="[&quot;删项后的判断&quot;, &quot;原本未达标时加项&quot;, &quot;原本达标时加项&quot;]" data-mini-revision="3" aria-labelledby="mini-itemset-patterns-title">
 <h4 id="mini-itemset-patterns-title">增减商品时的频繁性</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -8147,7 +8395,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">D. 甲用线性回归，乙用二元逻辑回归。</p><p class="reason">甲的目标是以港元计的数值，线性回归可用。乙的 1、0 是两个类别的编号，二元逻辑回归可用于这项分类任务。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-ml-task-types" data-mini-pack="ml-task-types" data-mini-headings="[&quot;预测有单位的数&quot;, &quot;改成预测类别&quot;, &quot;只有特征时找组&quot;]" data-mini-revision="3" aria-labelledby="mini-ml-task-types-title">
 <h4 id="mini-ml-task-types-title">按历史答案和预测目标判断任务</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -8424,7 +8672,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 甲欠拟合，乙过拟合。</p><p class="reason">甲连训练样本中的主要规律也没学到，属于欠拟合。乙学进训练样本里的偶然波动，换成独立样本后失准，属于过拟合。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-ml-data-eval" data-mini-pack="ml-data-eval" data-mini-headings="[&quot;选对当前使用的数据&quot;, &quot;按表数错误和正确预测&quot;, &quot;用新记录的表现判断拟合&quot;]" data-mini-revision="3" aria-labelledby="mini-ml-data-eval-title">
 <h4 id="mini-ml-data-eval-title">数据划分、评估与拟合</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -8630,7 +8878,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. 得到在主要变化方向上的一个新坐标，高度和叶宽都参与决定这个数。</p><p class="reason">第一主成分沿投影后方差最大的方向取坐标。苗高和叶宽共同决定每棵苗在这条线上的新位置。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-ml-unsupervised-output" data-mini-pack="ml-unsupervised-output" data-mini-headings="[&quot;按指定组数分簇&quot;, &quot;读合并过程&quot;, &quot;读懂主成分新坐标与方向&quot;]" data-mini-revision="3" aria-labelledby="mini-ml-unsupervised-output-title">
 <h4 id="mini-ml-unsupervised-output-title">聚类与降维结果</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -8890,7 +9138,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看范答与得分点</summary><div class="solution-card"><p class="answer-line">甲可用文字引导的扩散模型。它从噪声图表示开始，按提示逐步去噪，最后生成图像。乙可用自回归语言模型。它先用已有的两句预测下一个词元，选出后接到已有文字末尾，再用接好的文字预测下一词元，重复直到结束。</p><p class="reason">图像部分要写扩散、从噪声开始和文字引导的多轮去噪。续写部分要写自回归、预测下一词元以及把所选词元加入上下文后重复。<br><span lang="en">A text-conditioned diffusion model starts from noise and repeatedly denoises it under the text prompt. An autoregressive language model predicts the next token, appends the selected token to the context and repeats.</span></p><div class="self-check"><button type="button" data-mark-written="correct">符合得分点</button><button type="button" data-mark-written="wrong">需要重练</button></div></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-ml-deep-learning" data-mini-pack="ml-deep-learning" data-mini-headings="[&quot;辨训练和推理&quot;, &quot;写权重共享&quot;, &quot;换权重复算&quot;, &quot;认清分割与两种生成&quot;]" data-mini-revision="4" aria-labelledby="mini-ml-deep-learning-title">
 <h4 id="mini-ml-deep-learning-title">深度学习的四种题法</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -9349,7 +9597,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 想减少这笔大误差对指标的影响，可用 MAE。、C. 同一批订单上，按 MSE 和按 RMSE 从小到大排，模型名次相同。</p><p class="reason">MAE 让绝对误差按大小线性计入。MSE 和 RMSE 都先平方，差得大的订单影响更大。开方保持大小顺序，并把<span class="measure-square">分钟²</span>还原成分钟。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-linear-loss" data-mini-pack="linear-loss" data-mini-headings="[&quot;取绝对值后平均&quot;, &quot;由实测和预测求 RMSE&quot;, &quot;按开方后的指标排序&quot;]" data-mini-revision="3" aria-labelledby="mini-linear-loss-title">
 <h4 id="mini-linear-loss-title">由预测误差计算 MAE、MSE 和 RMSE</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -9791,7 +10039,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">6.5。</p><p class="reason">L1＝1＋2＝3，L2＝1＋4＝5。混合惩罚为 0.25×3＋0.75×5＝4.5，加上 2 得 6.5。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-linear-regularization" data-mini-pack="linear-regularization" data-mini-headings="[&quot;计算绝对值和&quot;, &quot;计算岭回归目标&quot;, &quot;混合两种惩罚&quot;]" data-mini-revision="2" aria-labelledby="mini-linear-regularization-title">
 <h4 id="mini-linear-regularization-title">权重的 L1、L2 和混合惩罚</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -10032,7 +10280,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看范答与得分点</summary><div class="solution-card"><p class="answer-line">边界为 x₂＝4−x₁。第一封得分 −1，判 0。第二封得分 0，在边界上，按规则判 1。</p><p class="reason">得分点。① p＝0.5 对应 z＝0，把 z 置零并解出 x₂。② 第一封 z＝−4＋1＋2＝−1，所以 p 低于 0.5。③ 第二封 z＝−4＋2＋2＝0，p 恰好达到阈值。<br><span lang="en">At the threshold of 0.5, the decision boundary is x₁ + x₂ = 4.</span></p><div class="self-check"><button type="button" data-mark-written="correct">符合得分点</button><button type="button" data-mark-written="wrong">需要重练</button></div></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-logistic-score" data-mini-pack="logistic-score" data-mini-headings="[&quot;算得分和查概率&quot;, &quot;改阈值后重新判类&quot;, &quot;沿决策边界判另一条记录&quot;]" aria-labelledby="mini-logistic-score-title">
 <h4 id="mini-logistic-score-title">逻辑回归从得分到分类</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -10231,7 +10479,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">early stopping。</p><p class="reason">这是早停<span class="exam-term" lang="en">（early stopping）</span>。0.38 是最低验证损失，保留第 2 轮保存的模型参数。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-logistic-training" data-mini-pack="logistic-training" data-mini-headings="[&quot;找出训练所得参数&quot;, &quot;用验证损失选轮数&quot;, &quot;部署时改分类阈值&quot;]" aria-labelledby="mini-logistic-training-title">
 <h4 id="mini-logistic-training-title">训练设置、早停和部署阈值</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -10434,7 +10682,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. KNN 的 k＝1 时，离新样本最近的那个训练样本决定预测。、C. KNN 的 k 很大时，较远的样本也会参与投票，可能掩盖附近的规律。</p><p class="reason">KNN 的 k 是每次预测采用的近邻个数。取 1 时只听最近的样本，取太多会纳入远处的点。k-means 的 k 是预先指定的簇数。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-knn-neighbors" data-mini-pack="knn-neighbors" data-mini-headings="[&quot;取最近的一条&quot;, &quot;改成三条投票&quot;, &quot;换成预测数值&quot;]" aria-labelledby="mini-knn-neighbors-title">
 <h4 id="mini-knn-neighbors-title">近邻距离、投票与数值预测</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -10668,7 +10916,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 优先用乙，因为它在同一验证集上的准确率更高。</p><p class="reason">验证集更接近预测新样本的场景。乙的验证准确率 83% 高于甲的 65%，甲的训练和验证表现相差较大，提示过拟合风险。max_depth 限制单条路径上的分裂次数。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-decision-tree" data-mini-pack="decision-tree" data-mini-headings="[&quot;先走根结点&quot;, &quot;条件变化再走一层&quot;, &quot;用本结点的总量求 Gini&quot;]" aria-labelledby="mini-decision-tree-title">
 <h4 id="mini-decision-tree-title">决策树的路径和结点中的类别</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -10848,7 +11096,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 用朴素贝叶斯预测邮件属于正常或垃圾，属于传统有监督分类。、C. 用支持向量机从已标注的照片学习并预测猫或狗，属于传统有监督分类。、D. 决策树的叶结点可以输出一个房价预测值，这属于回归。</p><p class="reason">朴素贝叶斯和支持向量机在这两个案例中都用带标签的数据预测类别，属于传统有监督分类。0 和 1 在邮件案例中代表类别。决策树预测的房价是数值，属于回归。</p></div></details>
 </form></div><section class="mini-practice mini-collapsed" id="mini-model-families" data-mini-pack="model-families" data-mini-headings="[&quot;汇总分类树的票&quot;, &quot;区分森林和单棵树&quot;, &quot;换一种监督模型&quot;]" aria-labelledby="mini-model-families-title">
 <h4 id="mini-model-families-title">监督模型的预测目标和汇总</h4>
-<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）</button><div class="mini-body">
+<button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false">选做巩固小练（随堂答对可直接跳过 · 答错自动展开）</button><div class="mini-body">
 <p class="mini-position" data-mini-position aria-live="polite"></p>
 <div data-mini-slot></div>
 <p class="mini-outcome" data-mini-outcome hidden></p>
@@ -11006,7 +11254,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </form></details></div></section></section>
 <section class="view chapter" data-view id="mixed" aria-labelledby="mixed-title">
 <header class="chapter-head"><h2 id="mixed-title">混合自测</h2><p class="lead" id="mixed-practice-title">做完课程讲解后检验跨章题型。6 小时模式先做 16 道高频陷阱，也可一键展开全部 52 题。简答先用中文写出判断和理由。</p>
-<nav class="section-nav" aria-label="自测题型"><a href="#mixed-a">A · 单选</a><a href="#mixed-b">B · 多选</a><a href="#mixed-c">C · 填空</a><a href="#mixed-d">D · 计算</a><a href="#mixed-e">E · 简短论述</a></nav><div class="mixed-mode-bar"><button type="button" class="exam-link" id="toggle-all-mixed">展开全部 52 题混合自测</button></div></header>
+<nav class="section-nav" aria-label="自测题型"><a href="#mixed-a">A · 单选</a><a href="#mixed-b">B · 多选</a><a href="#mixed-c">C · 填空</a><a href="#mixed-d">D · 计算</a><a href="#mixed-e">E · 简短论述</a></nav><div class="mixed-mode-bar"><button type="button" class="exam-link" id="toggle-all-mixed">展开其余 36 题扩展练习（非必做，时间紧跳过）</button></div></header>
 <div class="chapter-body" id="mixed-practice"><section id="mixed-a" class="mixed-part" aria-labelledby="part-A"><h3 id="part-A" class="drill-heading">A · 单选</h3><form class="question" id="mix-data" data-kind="single" data-part="A" data-topic="five-v" data-express="extra" data-grading="{&quot;expected&quot;: [1]}" aria-labelledby="mix-data-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q01</span><span class="section-letter">A</span><span>单选</span><span class="q-mark"></span></div>
 <div class="prompt" id="mix-data-prompt"><p>商场用 01、02、03 给顾客偏好的颜色编码。店员发现有些记录填错了，有些重复了。颜色偏好是哪类数据？错填和重复影响大数据的哪项特征？</p></div><div class="choices" role="group" aria-label="单选选项"><label class="choice"><input type="radio" name="answer" value="0" aria-label="A. 定量数据、可信度"><span class="letter">A</span><span class="choice-label">定量数据、可信度</span></label><label class="choice"><input type="radio" name="answer" value="1" aria-label="B. 定性数据、可信度"><span class="letter">B</span><span class="choice-label">定性数据、可信度</span></label><label class="choice"><input type="radio" name="answer" value="2" aria-label="C. 定性数据、多样性"><span class="letter">C</span><span class="choice-label">定性数据、多样性</span></label><label class="choice"><input type="radio" name="answer" value="3" aria-label="D. 定量数据、规模"><span class="letter">D</span><span class="choice-label">定量数据、规模</span></label></div>
@@ -12209,7 +12457,7 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
 <footer class="slide-viewer-foot"><p id="slide-viewer-caption"></p>
 <a id="slide-viewer-original" target="_blank" rel="noopener">打开 PDF 原页</a>
 </footer>
-</dialog><script type="application/json" id="cdt502-cue-data">{"slidesBase": "slides", "decks": {"l1": "第 1 讲 · 大数据入门", "l2": "第 2 讲 · 统计描述", "p1": "第 3 讲 · 概率 Part 1", "p2": "第 3 讲 · 概率 Part 2", "sampling": "第 4 讲 · 抽样与 CLT", "viz_p1": "第 5 讲 · 可视化框架", "viz_dogs": "第 5 讲 · 犬种案例图", "viz_mc": "第 5 讲 · McCandless 图", "viz_p2": "第 5 讲 · 聚类与项集", "viz_s6": "第 6 讲 · 图表实操", "ml1": "第 8 讲 · 机器学习概论", "ml2": "第 9 讲 · 有监督学习"}, "steps": {"data-code": {"source": "透题课 1 · 录音 1 (00:34–01:21)", "cue": "老师口头对比男女分组（定性）与通勤可接受成本数值（定量），明确区分两类数据是第 1 讲重点。", "slides": [["ch01_l1_19", "l1", 19, "第 19 页：定性与定量数据的对比分类图"], ["ch01_l1_20", "l1", 20, "第 20 页：通勤路线、里程与耗时示例"]]}, "flow-five-v": {"source": "透题课 1 · 录音 1 (01:21–02:43)", "cue": "老师点名 5V 两种考法：直接选出大数据特征，或按情境案例（如全港地铁年出行记录）判断对应哪个 V。", "slides": [["ch01_l1_21", "l1", 21, "第 21 页：大数据的定义与产生背景"], ["ch01_l1_22", "l1", 22, "第 22 页：大数据 5V 的英文名称与含义"]]}, "l2-data-verify": {"source": "第 1 讲数据检查 · Moodle 期末题册 Q93", "cue": "题册压轴简答高频题：先回查原始记录再决定改值、标缺失还是去重或改号，不可凭空删数据。", "slides": [["ch01_l1_22_q", "l1", 22, "第 22 页：Veracity 数据可信度与核查起点"]]}, "stats-describe": {"source": "透题课 1 · 录音 1 (04:07–07:01)", "cue": "老师要求能用一句话分清「数据 vs 统计」，考题给情境（如画图 vs 检验、置信区间、回归）辨认描述与推断统计。", "slides": [["ch02_l2_11", "l2", 11, "第 11 页：统计学的定义与研究对象"], ["ch02_l2_20", "l2", 20, "第 20 页：描述统计与推断统计的任务划分"]]}, "flow-chart-purpose": {"source": "透题课 1 · 录音 1 (08:11–09:29)", "cue": "老师点名必认散点图、直方图、热力图和箱线图，并理解频数是出现次数，后续可视化还会展开考读图。", "slides": [["ch02_l2_22", "l2", 22, "第 22 页：描述统计常用图表清单"], ["ch02_l2_23", "l2", 23, "第 23 页：频数分布表（出现次数）"]]}, "stats-mode": {"source": "透题课 1 · 录音 1 (09:42–11:41) & 录音 2 (00:00–04:55)", "cue": "老师反复强调分清三大度量：集中趋势（mean、median、mode）、离散度（方差、标准差）和位置（百分位、四分位）。", "slides": [["ch02_l2_25", "l2", 25, "第 25 页：三类描述指标总览图"], ["ch02_l2_38", "l2", 38, "第 38 页：位置度量（百分位与四分位数）"]]}, "stats-box": {"source": "透题课 1 · 录音 2 (05:20–05:34)", "cue": "老师带看箱线图，重点区分上四分位 Q3（75%）、中位数（50%）与下四分位 Q1（25%），强调箱内线不是均值。", "slides": [["ch02_l2_54", "l2", 54, "第 54 页：箱线图五条线与 Q1、median、Q3 对应位置"], ["ch02_viz_45", "viz_s6", 45, "第 6 讲第 45 页：账单箱线图读箱边与箱内线"]]}, "flow-prob-source": {"source": "透题课 1 · 录音 3 (01:25–03:45)", "cue": "老师用掷硬币对比求职面试区分古典、经验与主观概率，特意挖坑追问前 50 次出 30 正后第 51 次的概率。", "slides": [["ch03_p1_08", "p1", 8, "第 8 页：客观与主观概率、公平硬币例"], ["ch03_p1_09", "p1", 9, "第 9 页：古典概率与经验概率计算公式"]]}, "prob-event": {"source": "透题课 1 · 录音 3 (03:45–04:53)", "cue": "老师点名随机试验、结果、样本空间和事件四个基础概念，提醒每个词有严格定义不可混为一谈。", "slides": [["ch03_p1_12", "p1", 12, "第 12 页：Random Experiment、Sample Space、Event、Outcome"]]}, "flow-condition-two-ways": {"source": "透题课 1 · 录音 3 (05:33–10:44)", "cue": "老师以下雨带伞与不放回抽球讲条件概率，提醒先看清题目求条件 P(B|A) 还是联合 P(A∩B)，选对分母。", "slides": [["ch04_p1_16", "p1", 16, "第 16 页：不放回抽球下的条件概率分支"], ["ch04_p1_24", "p1", 24, "第 24 页：条件概率与乘法公式 P(A∩B)＝P(A)×P(B|A)"]]}, "event-independent": {"source": "透题课 1 · 录音 3 (06:12–07:29 & 10:44–11:35)", "cue": "老师示范简答问「相互独立」的含义，并在选择与计算里盯紧 independent 关键词，直接相乘 P(A)×P(B)。", "slides": [["ch04_p1_18", "p1", 18, "第 18 页：独立事件与互斥事件定义对比"], ["ch04_p1_20", "p1", 20, "第 20 页：两独立事件的联合概率乘法公式"]]}, "flow-three-models": {"source": "透题课 1 · 录音 3 (13:34–18:48) & 录音 4 (08:58–09:20)", "cue": "老师点名六大分布全写上 A4 纸（监考不会给公式），考辨认离散与连续（如身高小数算连续、分数算离散）。", "slides": [["ch05_p2_05", "p2", 5, "第 5 页：离散型与连续型随机变量分类"], ["ch05_p2_10", "p2", 10, "第 10 页：六种概率分布总览与星标重点表（第 59 页同类）"]]}, "bern-moments": {"source": "透题课 1 · 录音 3 (17:29–18:14)", "cue": "老师从伯努利讲起，要求记住每种分布都有概率函数、期望和方差公式，给场景能代公式算期望与方差。", "slides": [["ch05_p2_11", "p2", 11, "第 11 页：伯努利分布的概率函数、期望与方差"]]}, "flow-binom-three": {"source": "透题课 1 · 录音 3 (16:27–18:48)", "cue": "老师点名二项分布记进 A4 纸，要求会认固定次数独立试验并套公式算出恰好 k 次的概率、期望与方差。", "slides": [["ch05_p2_14", "p2", 14, "第 14 页：二项分布公式与参数含义"]]}, "flow-poisson-exact-two": {"source": "透题课 1 · 录音 3 (16:27–18:48)", "cue": "老师点名泊松分布进 A4 纸，注意把每小时速率先换算成题目所问时段的平均次数 λ 再代公式。", "slides": [["ch05_p2_18", "p2", 18, "第 18 页：泊松分布公式与期望、方差"]]}, "uniform-area": {"source": "透题课 1 · 录音 3 (19:16–20:27)", "cue": "老师指着矩形密度图强调：给出函数和区间起止点，必须能看图按重叠加宽乘高度算出区间概率及期望方差。", "slides": [["ch05_p2_23", "p2", 23, "第 23 页：均匀分布矩形密度图与期望、方差公式"]]}, "norm-params": {"source": "透题课 1 · 录音 3 (20:47–23:00) & 透题课 2 · 录音 B (00:34–01:24)", "cue": "两场课都连续强调「非常非常重要，可能考不止一次」，牢记曲线总面积是 1 及 N(μ, σ²) 第二项是方差。", "slides": [["ch06_p2_25", "p2", 25, "第 25 页：正态曲线形状、对称性与总面积为 1"], ["ch06_p2_26", "p2", 26, "第 26 页：正态分布期望 E(X)＝μ 与方差 Var(X)＝σ²"]]}, "flow-normal-intervals": {"source": "透题课 1 · 录音 4 (00:05–04:22)", "cue": "老师口头演练多种区间变体（3 到 7、5 到 6、左右尾与扣除法），必考经验法则 68%、95%、99.7% 拆半拼接。", "slides": [["ch06_p2_31", "p2", 31, "第 31 页：正态分布分段比例 34%、13.5% 图示"], ["ch06_p2_36", "p2", 36, "第 36 页：60 到 65 与右尾比例计算例题"]]}, "flow-z-reverse": {"source": "透题课 1 · 录音 4 (04:33–07:29) & 透题课 2 · 录音 B (26:04–26:14)", "cue": "老师反复强调只需要掌握第 3 讲单个观测值的 Z 值计算（不与抽样合考），会正算、反推并能口述偏离含义。", "slides": [["ch07_p2_43", "p2", 43, "第 43 页：Z 值的相对位置定义"], ["ch07_p2_48", "p2", 48, "第 48 页：身高例题 Z 值计算步骤"]]}, "flow-z-standard-normal": {"source": "透题课 1 · 录音 4 (04:33–06:00) & 透题课 2 · 录音 B (01:03–01:11)", "cue": "老师明确标准正态分布 N(0, 1) 均值为 0、标准差为 1，并说明期末不考去标准正态表（Z 表）查概率数值。", "slides": [["ch07_p2_45", "p2", 45, "第 45 页：标准化公式 Z＝(x−μ)/σ 与 N(0, 1)"]]}, "flow-exp-mean": {"source": "透题课 1 · 录音 4 (07:29–07:48)", "cue": "老师转入指数分布，明确要求掌握其概率函数记法，并能直接套用期望 E(X)＝1÷λ 与方差公式完成单位换算。", "slides": [["ch08_p2_51", "p2", 51, "第 51 页：指数分布 X∼Exp(λ) 定义与衰减曲线"], ["ch08_p2_52", "p2", 52, "第 52 页：指数密度、累积分布及期望方差公式"]]}, "flow-exp-interval": {"source": "透题课 1 · 录音 4 (07:48–09:20)", "cue": "老师手势比划阈值为 x 的累积概率 F(x)＝1−e⁻λˣ 与右尾 e⁻λˣ，并指星标六分布总表要求背进 A4 纸。", "slides": [["ch08_p2_52_cdf", "p2", 52, "第 52 页：指数累积概率 F(x)＝P(X≤x)＝1−e⁻λˣ"], ["ch08_p2_59", "p2", 59, "第 59 页：六种概率分布星标重点总表"]]}, "l2-sampling-design-steps": {"source": "透题课 2 · 录音 B (03:08–05:18 & 26:47–27:10)", "cue": "老师说抽样「肯定是必考的」，简答写出 5 步设计流程就能拿分，多选注意目标总体 3 要素与抽样框。", "slides": [["ch09_samp_11", "sampling", 11, "第 11 页：抽样设计的五步标准流程"], ["ch09_samp_13", "sampling", 13, "第 13 页：Step 1 目标总体纳入条件与分析单位"]]}, "l2-sampling-interval": {"source": "透题课 2 · 录音 B (05:19–13:18)", "cue": "四种概率抽样老师连说两次「这是必考的」，点名分层与整群可出简答对比，系统抽样会求步长及判断入样编号。", "slides": [["ch09_samp_20", "sampling", 20, "第 20 页：分层抽样（每层内抽）与第 21 页整群对比"], ["ch09_samp_22", "sampling", 22, "第 22 页：系统抽样步长计算与起点示例"]]}, "l2-sampling-quota-count": {"source": "透题课 2 · 录音 B (13:18–22:05)", "cue": "老师点名配额抽样是非概率里最重要的一种，「很有可能会让你计算」，且牢记所有非概率方法共有的偏差缺陷。", "slides": [["ch09_samp_24", "sampling", 24, "第 24 页：五种非概率抽样总览"], ["ch09_samp_30", "sampling", 30, "第 30 页：配额抽样按比例换算人数示例"]]}, "l2-sampling-clt-conditions": {"source": "透题课 2 · 录音 B (22:05–25:51)", "cue": "老师连说三次 CLT「非常重要」，说明会给情境案例让写定理英文名，并检查大样本、独立同分布等前提条件。", "slides": [["ch09_samp_43", "sampling", 43, "第 43 页：不同偏斜总体在均值抽样后趋向正态"], ["ch09_samp_47", "sampling", 47, "第 47 页：中心极限定理（CLT）三项适用条件"]]}, "viz-dog-story-goal": {"source": "透题课 2 · 录音 B (27:10–34:00)", "cue": "老师直言 McCandless 四要素「可以说是必考的」，常考犬种图对号入座或给第四季度销售图拟简洁发现标题。", "slides": [["ch10_viz_12", "viz_p1", 12, "Part 1 第 12 页：McCandless 四要素框架与好图标准"], ["ch10_viz_dogs", "viz_dogs", 1, "Best Dogs 原图：人气与综合评分四象限对比"]]}, "viz-band-read": {"source": "透题课 2 · 录音 B (34:02–36:50) & 录音 D (05:11–05:48)", "cue": "老师示范分组散点图拟合线比高矮、比斜率陡度，并特意提示折线阴影带是均值 95% 置信区间，不是个体范围。", "slides": [["ch10_s6_17", "viz_s6", 22, "第 6 讲第 22 页：分组散点图与趋势线斜率比较"], ["ch10_s6_32", "viz_s6", 32, "第 6 讲第 32 页：均值线与 95% 置信区间阴影带"]]}, "viz-pearson-read": {"source": "透题课 2 · 录音 B (36:50–40:23)", "cue": "老师称 Pearson 相关系数「非常重要」，常考企鹅相关热力图按行列表格找数、航班季节性旺月，以及宽窄直方图比较。", "slides": [["ch10_s6_36", "viz_s6", 36, "第 6 讲第 36 页：10、20、40 箱直方图颗粒度对比"], ["ch10_s6_53", "viz_s6", 53, "第 6 讲第 53 页：企鹅相关性热力图与航班（59 页）"]]}, "l2-cluster-stop": {"source": "透题课 2 · 录音 B (41:16–50:30) & 录音 D (06:13–06:54)", "cue": "老师说 k-means「一定会出现且占较多分」，漏写 k 必须事先定会扣重分，计算只考二维整数欧氏距离与停止条件。", "slides": [["ch11_p2_05", "viz_p2", 5, "Part 2 第 5 页：k-means 定义、预设 k 与定 k 四法"], ["ch11_p2_09", "viz_p2", 9, "Part 2 第 9 页：Step 4–5 最近质心更新与停止条件"]]}, "l2-cluster-cut": {"source": "透题课 2 · 录音 B (50:31–57:05) & 录音 A (51:50–52:44)", "cue": "老师提醒层次聚类重点考看树状图：认清纵轴是不相似度，按距离阈值横切数有几簇，记住其缺点是计算量大。", "slides": [["ch11_p2_14", "viz_p2", 14, "Part 2 第 14 页：凝聚式层次聚类树状图合并过程"], ["ch11_p2_25", "viz_p2", 25, "Part 2 第 25 页：按不相似度高度横切读出各簇成员"]]}, "l2-cluster-density-read": {"source": "透题课 2 · 录音 A (52:44–53:10)", "cue": "老师专门点出「你需要记住密度（density）」，考题描述按点群密集区域分组时直接认出并拼写 DBSCAN。", "slides": [["ch11_ml1_20", "ml1", 20, "ML 第 1 讲第 20 页：DBSCAN 列入无监督基于密度方法"]]}, "l2-itemset-threshold-read": {"source": "透题课 2 · 录音 A (00:49–08:54 & 54:59–55:13)", "cue": "老师两次强调支持度和频繁判断「一定会出现」，注意考试判定标准是大于等于（≥）最低支持度阈值才算频繁。", "slides": [["ch12_p2_31", "viz_p2", 31, "Part 2 第 31 页：交易表原数据与支持度计算"], ["ch12_p2_32", "viz_p2", 32, "Part 2 第 32 页：at least min_sup 等号边界条件"]]}, "l2-itemset-subsets": {"source": "透题课 2 · 录音 A (09:45–13:12)", "cue": "老师要求记住优化算法英文名 Apriori 与 FP-Growth，并理解非频繁项集多加一项（超集）必定仍不频繁。", "slides": [["ch12_p2_40", "viz_p2", 40, "Part 2 第 40 页：支持度单调性定理与剪枝推论"], ["ch12_p2_41", "viz_p2", 41, "Part 2 第 41 页：Apriori 与 FP-Growth 算法示意"]]}, "l2-ml-task-labels": {"source": "透题课 2 · 录音 A (13:47–18:27 & 55:24–56:24)", "cue": "老师建议把有监督、无监督三层分类图写进 A4 纸，明说简答「很可能会考」按有没有标签区分分类、回归与聚类。", "slides": [["ch13_ml1_10", "ml1", 10, "ML 第 1 讲第 10 页：有监督、无监督、任务与模型总图"], ["ch13_ml1_21", "ml1", 21, "ML 第 1 讲第 21 页：有监督与无监督对比表"]]}, "l2-ml-independent-split": {"source": "透题课 2 · 录音 A (18:39–23:31)", "cue": "老师强调训练集不能用来充当测试评估，同时反复追问诈骗检测里的误报（false alarm / FP）方向别选反。", "slides": [["ch13_ml1_45", "ml1", 45, "ML 第 1 讲第 45 页：测试邮件泄露进训练的防泄漏例"], ["ch13_ml1_63", "ml1", 63, "ML 第 1 讲第 63 页：诈骗检测表里误报 FP 与漏报 FN 格子"]]}, "l2-ml-fit-behavior": {"source": "透题课 2 · 录音 A (23:57–25:19)", "cue": "老师指着拟合三图强调评价模型看未见过的新数据表现，并能从训练与验证分数落差判断欠拟合、合适拟合还是过拟合。", "slides": [["ch13_ml2_11", "ml2", 11, "ML 第 2 讲第 11 页：Underfitting、Useful fit 与 Overfitting 曲线对比"]]}, "l2-ml-pca-output": {"source": "透题课 2 · 录音 A (53:10–56:49)", "cue": "老师连续强调 PCA 概念「一定会出现」但免手算：记住它做降维（dimensionality reduction），输出正交不相关新坐标。", "slides": [["ch13_ml1_71", "ml1", 71, "ML 第 1 讲第 71 页：PCA 降维去冗余与主成分输出"]]}, "l2-deep-shared-filter": {"source": "透题课 2 · 录音 A (56:49–57:24)", "cue": "Session 13 本讲无下载 PDF 附件；老师口头交代考得不多但必有一题，重点按题册 Q39/40/92 练 CNN 权重共享与推理锁参。", "slides": [["ch13_ml1_10_dl", "ml1", 10, "ML 第 1 讲第 10 页：深度学习与传统机器学习位置对照"]]}, "l2-deep-weighted-output": {"source": "透题课 2 · 录音 A (56:49–57:24)", "cue": "Session 13 无随课讲义附件；按 Moodle 期末题册 Q79、80、98–100 练透注意力加权求和、扩散去噪和自回归生成句式。", "slides": []}, "l2-linear-prediction": {"source": "透题课 2 · 录音 A (25:20–27:13)", "cue": "老师说线性回归加权求和加偏置的定义「非常非常重要，它一定会考」，偏置等于所有特征为 0 时的基准预测值。", "slides": [["ch14_ml2_15", "ml2", 15, "ML 第 2 讲第 15 页：线性回归公式 y_hat＝偏置＋加权和"], ["ch14_ml2_18", "ml2", 18, "ML 第 2 讲第 18 页：多特征线性回归例算"]]}, "l2-linear-error-table": {"source": "透题课 2 · 录音 A (27:21–31:50)", "cue": "老师提醒不能带计算器，把 MAE、MSE、RMSE 公式写进 A4 纸，必考小表手算对比大错惩罚（MSE 与 RMSE）与平均误差。", "slides": [["ch14_ml2_21", "ml2", 21, "ML 第 2 讲第 21 页：L1/MAE、L2/MSE 与 RMSE 公式汇总"], ["ch14_ml2_22", "ml2", 22, "ML 第 2 讲第 22 页：平方误差放大偏差与开方还原单位例算"]]}, "l2-gradient-update": {"source": "透题课 2 · 录音 A (31:54–33:02 & 41:25–41:58)", "cue": "老师反复强调记住梯度下降英文名 Gradient Descent，理解沿梯度反方向更新以及学习率过大导致损失跳跃或反升。", "slides": [["ch14_ml2_26", "ml2", 26, "ML 第 2 讲第 26 页：Gradient Descent 沿负梯度方向迭代"], ["ch14_ml2_27", "ml2", 27, "ML 第 2 讲第 27 页：步长过小、适中与过大的损失曲线对比"]]}, "l2-tail-batch": {"source": "透题课 2 · 录音 A (33:02–34:42) & 录音 D (07:55–11:50)", "cue": "老师说 Batch Size 非常核心且「一定要算对一遍」，分清题目若明确保留不足整批的尾批（partial batch）时每轮要多算 1 次。", "slides": [["ch14_ml2_28", "ml2", 28, "ML 第 2 讲第 28 页：Batch Size、Epoch 与更新次数公式"], ["ch14_ml2_30", "ml2", 30, "ML 第 2 讲第 30 页：批大小与训练轮次随堂算例"]]}, "l2-elastic-objective": {"source": "透题课 2 · 录音 A (34:42–38:02)", "cue": "老师要求记住正则化防过拟合以及 L1 套索、L2 岭回归与 Elastic Net（0.4/0.6 加权示例）区别，偏置不参与惩罚。", "slides": [["ch14_ml2_32", "ml2", 32, "ML 第 2 讲第 32–33 页：Ridge 与 Lasso 正则化公式对比"], ["ch14_ml2_34", "ml2", 34, "ML 第 2 讲第 34 页：Elastic Net 混合 L1 与 L2 目标函数"]]}, "l2-logistic-email": {"source": "透题课 2 · 录音 A (38:02–41:13 & 42:58–43:29) & 录音 D (12:29–17:29)", "cue": "老师两次点名第 42、45、46 页说「一定一定会出现」，强调完整算清三步及二维决策边界，复杂 e⁻ᶻ 值考卷会给。", "slides": [["ch15_ml2_42", "ml2", 42, "ML 第 2 讲第 42 页：邮件垃圾分类得分、概率与阈值三步例算"], ["ch15_ml2_45", "ml2", 45, "ML 第 2 讲第 45 页（印刷 46）：二维决策边界 z＝0 例图"]]}, "l2-early-stopping": {"source": "透题课 2 · 录音 A (41:25–42:58)", "cue": "老师点名必考区分参数与超参数，同时记牢英文名 Early Stopping，根据验证损失最低轮次趁早停训存档。", "slides": [["ch15_ml2_12", "ml2", 12, "ML 第 2 讲第 12 页：参数与超参数对照分类"], ["ch15_ml2_50", "ml2", 50, "ML 第 2 讲第 50 页：Early Stopping 验证损失最低轮次图"]]}, "l2-knn-distance": {"source": "透题课 2 · 录音 A (43:29–47:24)", "cue": "老师强调辨别 KNN 的邻居数 k 与 k-means 簇数，不考复杂应用，只需懂欧氏距离找最近 k 个邻居投票及 k 大小利弊。", "slides": [["ch16_ml2_56", "ml2", 56, "ML 第 2 讲第 56 页：KNN 按距离度量找最近邻与多数投票"], ["ch16_ml2_60", "ml2", 60, "ML 第 2 讲第 60 页：超参数 k 过小易受噪、过大糊边界"]]}, "l2-tree-gini": {"source": "透题课 2 · 录音 A (47:24–48:45)", "cue": "老师点名 Gini 页「很重要请你理解」，又口报第 82 页强调可以不背所有参数，但必懂 max_depth 最大深度与优缺点权衡。", "slides": [["ch16_ml2_73", "ml2", 73, "ML 第 2 讲第 73 页：Gini impurity 基尼不纯度与分裂选择"], ["ch16_ml2_81", "ml2", 81, "ML 第 2 讲第 81 页（印刷 82）：max_depth 与树深控制"]]}, "l2-supervised-families": {"source": "透题课 2 · 录音 A (48:45–51:50)", "cue": "老师交代随机森林只考它与决策树联系，朴素贝叶斯与 SVM 只认它们属传统有监督（非深度学习）分类或回归模型。", "slides": [["ch16_ml2_84", "ml2", 84, "ML 第 2 讲第 84 页：Random Forest 聚合多棵决策树"], ["ch16_ml2_95", "ml2", 95, "ML 第 2 讲第 95 页：有监督传统模型定位（SVM 与 Naive Bayes）"]]}}}</script><script type="application/json" id="cdt502-en-practice">{"data-code": {"prompt": "A commuter survey codes travel mode as 1 = subway, 2 = bus, and 3 = walk. Which data type does this column represent?", "options": ["Quantitative data, because the column stores integers", "Qualitative data, because each number labels a travel mode", "Both quantitative and qualitative, because numbers record travel categories", "Cannot be classified yet without knowing how many commuters chose each mode"], "hint": "Map code 2 back to its travel mode, then check whether 2 - 1 measures a meaningful numeric difference.", "zhCue": "题干：用 1/2/3 编码地铁、巴士、步行，问这一列属哪类数据（qualitative = 定性，quantitative = 定量）。", "enAnswer": "B. Qualitative data, because each number labels a travel mode."}, "flow-five-v": {"prompt": "A bus operator combines smart-card tap records with station photos, spots several duplicate tap entries, and dispatches extra buses based on passenger demand to cut queues. Select TWO correct matches.", "options": ["Combining smart-card records with photos illustrates Variety.", "Spotting duplicate tap records illustrates Velocity.", "Dispatching extra buses to cut queues illustrates Value.", "Scheduling buses from tap records illustrates Volume."], "hint": "Separate the mix of data formats, data accuracy/trustworthiness, and the real-world benefit achieved.", "zhCue": "关键词：Variety = 多样性，Velocity = 速度，Veracity = 可信度，Value = 价值，Volume = 规模。", "enAnswer": "A and C (Variety for mixed formats; Value for reducing queues)."}, "l2-data-verify": {"prompt": "Each respondent receives a unique survey ID and rates satisfaction from 1 to 5. The exported table contains one rating of 9 and two rows sharing ID K32. What should you do first before computing summary statistics?", "options": ["Automatically cap 9 to 5 and delete both K32 rows.", "Check the original questionnaires and import logs to verify both the rating 9 and the two K32 rows.", "Include 9 in the average together with the other ratings.", "Keep both K32 rows as long as their ratings match."], "hint": "Rating 9 violates the valid 1–5 range, while duplicate ID K32 raises a record-identity question.", "zhCue": "关键词：unique ID = 唯一编号，rating 1–5 = 合法范围，duplicated = 重复导入；汇总前先核对原始记录。", "enAnswer": "B. Verify both anomalies against the original questionnaires and import logs."}, "stats-describe": {"prompt": "An analyst surveys 80 shops sampled across a city and reports only the turnover distribution and mean turnover of those 80 sampled shops. Which statement and reason are both correct?", "options": ["Descriptive statistics, because the conclusions cover only the surveyed shops", "Descriptive statistics, because shop turnover is quantitative data", "Inferential statistics, because the 80 shops are only part of the city", "Inferential statistics, because the records were used to calculate a mean"], "hint": "Check which group of shops the report actually draws conclusions about.", "zhCue": "关键词：descriptive = 描述已有样本，inferential = 由样本推论总体；盯住结论说的是那 80 家还是全市。", "enAnswer": "A. Descriptive statistics, because the conclusions cover only the surveyed shops."}, "flow-chart-purpose": {"prompt": "A community centre records visitor stay durations. Based on the intervals and counts in the figure, which chart type is shown?", "options": ["Scatter plot", "Heatmap", "Histogram", "Box plot"], "hint": "Notice the adjacent numeric intervals on the horizontal axis and bar heights showing visitor counts.", "zhCue": "读图提示：横轴是连续区间（0-2, 2-4, 4-6），柱子紧挨着表示各区间人数。", "enAnswer": "C. Histogram."}, "stats-mode": {"prompt": "Waiting times for five passengers are 19, 7, 4, 8, and 7 minutes. Find the mode (in minutes).", "fieldLabels": ["Mode (minutes)"], "placeholder": "Enter a number", "hint": "Count how many times each value appears.", "zhCue": "题干：五位乘客等车时间 19, 7, 4, 8, 7 分钟；mode = 众数（出现次数最多的数）。", "enAnswer": "Mode = 7 minutes."}, "stats-box": {"prompt": "Read the box plot below. Find the 75th percentile of these scores.", "fieldLabels": ["75th percentile (score)"], "placeholder": "Enter a number", "hint": "Track which direction scores increase along the horizontal axis, then locate the right edge of the box (Q3).", "zhCue": "读图提示：75th percentile = 上四分位数 Q3，对应箱体右边界（箱中线是中位数 Q2，左须右须为极值）。", "enAnswer": "82 points (upper quartile Q3 = right edge of the box)."}, "flow-prob-source": {"prompt": "Three people estimate whether the bus will be late: Person A judges 30% from live traffic; Person B finds 15 of the past 50 trips were late (15/50); Person C draws from 10 equally likely scenario cards where 3 say late (3/10). Match A, B, and C to their probability types.", "options": ["Subjective, classical, empirical", "Empirical, subjective, classical", "Subjective, empirical, classical", "All three use empirical probability"], "hint": "Distinguish personal judgment, observed historical frequency, and equally likely theoretical outcomes.", "zhCue": "关键词：subjective = 主观经验判断，empirical = 历史实测次数占比，classical = 等可能结果计数。", "enAnswer": "C. Subjective, empirical, classical."}, "prob-event": {"prompt": "A fair six-sided die is rolled once (outcomes 1 to 6). Let event M be \"rolling a number less than 3\". Select ALL correct statements.", "options": ["Rolling a 5 is one possible outcome in the sample space.", "Because 3 is not in event M, 3 is not in the sample space either.", "Event M consists of exactly {1, 2}.", "Rolling any even number makes event M occur."], "hint": "First list all six outcomes in the sample space, then pick those strictly below 3.", "zhCue": "关键词：sample space = 样本空间（全部 1-6），event = 事件；less than 3 不包含 3，even = 偶数。", "enAnswer": "A and C."}, "flow-condition-two-ways": {"prompt": "Product A: 30% of visitors open the page, and 60% of page-openers place an order. Find the probability that a visitor does both.<br>Product B: Out of 100 visitors, 50 open the page and 20 both open and order. Given a visitor opened the page, find the probability they place an order.", "fieldLabels": ["Product A: P(open and order)", "Product B: P(order | open)"], "placeholder": "Decimal, fraction, or %", "hint": "Circle the base group for each question: all visitors vs. only the 50 page-openers.", "zhCue": "甲从全体里先选打开再选下单（乘法法则）；乙已知打开页面的 50 人中有 20 人下单（条件概率分母为 50）。", "enAnswer": "Product A: 18% (0.18); Product B: 40% (0.4)."}, "event-independent": {"prompt": "Events A and B are independent. Given P(A) = 0.3 and P(B) = 0.8, find the exact probability P(A ∩ B) that both events occur.", "fieldLabels": ["P(A ∩ B)"], "placeholder": "Decimal, fraction, or %", "hint": "When A and B are independent, knowing A happened leaves P(B) unchanged; multiply P(A) by P(B).", "zhCue": "关键词：independent = 相互独立；同时发生即 P(A)×P(B)。填小数、分数或百分数均可。", "enAnswer": "0.24 (or 24%)."}, "flow-three-models": {"prompt": "A service desk keeps three logs:<br>Task A: Inspect a fixed batch of 6 items independently with constant pass rate, counting how many pass.<br>Task B: Count arrivals during a fixed 30-minute window.<br>Task C: Measure the waiting time until the next arrival.<br>Arrivals occur one by one at a constant mean rate with independent counts in disjoint intervals. Match Tasks A, B, and C to their distributions.", "options": ["Poisson, Binomial, Exponential", "Binomial, Exponential, Poisson", "Binomial, Poisson, Exponential", "Binomial, Binomial, Exponential"], "hint": "Check what is recorded in each task: successes in n trials, count in a fixed time window, or waiting duration.", "zhCue": "甲：固定 6 次试验数成功次数；乙：固定半小时段数到达人次；丙：量等下一位的时长。", "enAnswer": "C. Binomial, Poisson, Exponential."}, "bern-moments": {"prompt": "A bulb is picked at random: defective = 1 (X = 1) with probability 25%, working = 0 (X = 0). Select P(X = 0), E[X], and Var(X) in order.", "options": ["(0.25, 0.75, 0.1875)", "(0.75, 0.25, 0.1875)", "(0.75, 0.25, 0.25)", "(0.75, 0.25, 0.0625)"], "hint": "Identify p = P(X = 1) first, then use P(X = 0) = 1 - p, E[X] = p, and Var(X) = p(1 - p).", "zhCue": "伯努利分布：坏记为 1 则 p = 0.25；要求依次选出 P(X=0)、期望 E[X]、方差 Var(X)。", "enAnswer": "B. (0.75, 0.25, 0.1875)."}, "flow-binom-three": {"prompt": "A fair coin is tossed independently 6 times. Step through the three boxes below to compute the probability of getting exactly 3 heads.", "fieldLabels": ["Step 1: Ways to order 3 chosen positions (e.g., 1, 2, 3)", "Step 2: Distinct 3-position combinations out of 6 tosses", "Step 3: Exact probability of getting 3 heads (C(6,3) × (1/2)^6)"], "placeholder": "Number or fraction", "hint": "First find 3! ways to list any fixed trio of positions, divide 6×5×4 by 3! to avoid double counting, then multiply by (1/2)^6.", "zhCue": "先算 3 个指定位置的排列数 3!，再用 6×5×4 除以它得组合数 C(6,3)，最后乘单组概率 (1/2)⁶。", "enAnswer": "Orderings = 6; Combinations = 20; Probability = 5/16 (0.3125)."}, "flow-poisson-exact-two": {"prompt": "Signals arrive at a constant average rate of 3 per hour with independent counts in disjoint intervals. Given e^(-1.5) ≈ 0.223130, find the probability of receiving exactly 2 signals in 30 minutes (round final probability to 4 decimal places).", "fieldLabels": ["Step 1: Observation duration in hours", "Step 2: Mean count λ for this window", "Step 3: P(X = 2) rounded to 4 decimal places"], "placeholder": "Number (final step: 4 decimals)", "hint": "Convert 30 minutes to hours first, scale λ to that window, then evaluate e^(-λ) × λ^2 / 2!.", "zhCue": "先把 30 分钟换成小时，再按时长乘每小时速率得 λ，最后代入泊松公式 P(X=2)＝e^(-λ)λ²/2!（最终保留四位小数）。", "enAnswer": "0.5 hours; λ = 1.5; P(X = 2) ≈ 0.2510."}, "uniform-area": {"prompt": "Travel time is uniformly distributed on [10, 30] minutes. Find the exact probability that a trip takes between 12 and 17 minutes.", "fieldLabels": ["P(12 ≤ X ≤ 17)"], "placeholder": "Decimal, fraction, or %", "hint": "Divide the target interval width (17 - 12) by the total support width (30 - 10).", "zhCue": "连续均匀分布 U[10, 30]：用所求区间宽度除以总区间宽度（面积比例）。", "enAnswer": "1/4 (or 0.25 / 25%)."}, "norm-params": {"prompt": "Random variable X follows N(80, 16). Identify the mean, variance, and standard deviation in order.", "options": ["(80, 4, 16)", "(80, 16, 4)", "(16, 80, 4)", "(80, 16, 16)"], "hint": "In N(μ, σ²), the second parameter is variance σ², not standard deviation σ.", "zhCue": "注意记号 N(μ, σ²)：第二项 16 是方差，标准差要开平方。", "enAnswer": "B. (80, 16, 4)."}, "flow-normal-intervals": {"prompt": "Commute duration is normally distributed with mean 40 minutes and standard deviation 4 minutes. Compare P(44 ≤ X ≤ 48) and P(36 ≤ X ≤ 48) using the empirical rule (68–95–99.7%). Which pair of calculations is correct?", "options": ["Both use 47.5% - 34%.", "First uses 47.5% - 34%; second uses 47.5% + 34%.", "First uses 47.5% + 34%; second uses 47.5% - 34%.", "Both use 47.5% + 34%."], "hint": "Mark 36, 40, 44, and 48 on the axis: 44 and 48 lie on the same side of 40, whereas 36 and 48 lie on opposite sides.", "zhCue": "均值 40、标准差 4：44 到 48 在均值同侧，用 47.5% 减 34%；36 到 48 跨过均值，两侧相加。", "enAnswer": "B. Same-side interval subtracts (47.5% - 34%); cross-mean interval adds (47.5% + 34%)."}, "flow-z-reverse": {"prompt": "A batch of parts has mean length 44 mm and standard deviation 6 mm. One part has z = -1.5. Find its signed deviation from the mean and its actual length.", "fieldLabels": ["Signed deviation (x - μ, in mm)", "Actual length x (in mm)"], "placeholder": "Enter a number", "hint": "Convert -1.5 standard deviations into millimetres first via z × σ, then add to the mean μ = 44.", "zhCue": "先用 z×σ 算出偏离均值多少毫米（带负号），再加回均值 44 mm。", "enAnswer": "-9 mm deviation; 35 mm length."}, "flow-z-standard-normal": {"prompt": "Part diameter X (in mm) follows N(24, 4). Each diameter is standardized into Z using this distribution's mean and standard deviation. Select the distribution of Z and the Z-value for X = 21 mm.", "options": ["N(0, 4), -1.5", "N(0, 1), +1.5", "N(0, 1), -0.75", "N(0, 1), -1.5"], "hint": "Standard deviation σ = √4 = 2 mm; standardized scores always follow N(0, 1).", "zhCue": "标准正态分布恒为 N(0, 1)；注意分母是标准差 √4＝2，不是方差 4。", "enAnswer": "D. N(0, 1), z = -1.5."}, "flow-exp-mean": {"prompt": "Trucks arrive at a loading bay at an average rate of 5 per hour, and waiting time until the next truck follows an exponential distribution. Find the mean waiting time in minutes.", "fieldLabels": ["Mean waiting time (minutes)"], "placeholder": "Enter a number", "hint": "Compute mean wait in hours (1 / λ) first, then multiply by 60 to convert to minutes.", "zhCue": "每小时平均到 5 台，平均等待 1/5 小时，题问的是多少分钟。", "enAnswer": "12 minutes."}, "flow-exp-interval": {"prompt": "Trucks arrive at an average rate of 3 per hour (exponential waiting time). Given e^(-1) ≈ 0.367879 and e^(-3) ≈ 0.049787, find the probability that the next truck arrives between 20 and 60 minutes after waiting starts (round final probability to 4 decimal places).", "fieldLabels": ["Step 1: λt at 20 minutes", "Step 2: λt at 60 minutes", "Step 3: P(20 min ≤ T ≤ 60 min) to 4 decimals"], "placeholder": "Number (final step: 4 decimals)", "hint": "Convert 20 and 60 minutes into hours (1/3 and 1 hour), then use F(60) - F(20).", "zhCue": "先把 20 和 60 分钟折算成小时乘速率 3 得 λt；区间概率用 F(60) 减 F(20)，最后一步再四舍五入。", "enAnswer": "λt = 1 and 3; P = 0.3181."}, "l2-sampling-design-steps": {"prompt": "A library wants to estimate the mean satisfaction score (1 to 5) of students who borrowed books this term. The loan system exports one row per checkout, so frequent borrowers appear multiple times. Write the 5 sampling design steps in order in English, and explain how to build the sampling frame from the loan records.", "fieldLabels": ["Write your 5-step English response"], "placeholder": "1. Target population... 2. Sampling frame (deduplicated)... 3. Sampling method... 4. Sample size... 5. Data collection...", "hint": "List the five ordered steps: target population, deduplicated sampling frame (one entry per eligible student), sampling method, sample size, and data collection.", "zhCue": "Part E 英文简答题：按顺序写目标总体、去重后的抽样框（按人头每人一条）、抽样方法、样本量、收集评分。下面范答已给出英文模板。", "enAnswer": "Target population: all students who borrowed books this term. Sampling frame: deduplicated list (one row per student). Method: simple random sampling. Set sample size by desired precision & resources. Collect 1–5 ratings from selected students."}, "l2-sampling-interval": {"prompt": "A factory numbers 840 parts from 1 to 840 and needs a systematic random sample of 60 parts. The random start in the first block is part #9. Find the sampling interval k and the ID of the 4th selected part.", "fieldLabels": ["Sampling interval k", "ID of the 4th selected part"], "placeholder": "Enter an integer", "hint": "Divide population size (840) by target sample size (60); start counting from #9 as the 1st selected part.", "zhCue": "系统抽样间隔 k = 总体 840 ÷ 样本量 60；9 号算第 1 个，第 4 个加 3 次间隔。", "enAnswer": "Interval k = 14; 4th part = #51."}, "l2-sampling-quota-count": {"prompt": "A city has 2,400 registered volunteers and targets a quota sample of 120 people stratified by district and age. East District has 900 volunteers, including 360 aged 18–29. Proportional to their share of all registered volunteers citywide, how many 18–29 volunteers from East District should be interviewed?", "fieldLabels": ["Quota count (people)"], "placeholder": "Enter an integer", "hint": "Compute 360 / 2,400 first (not 360 / 900), then multiply by the target sample of 120.", "zhCue": "定额抽样比例按全市登记志愿者总人数 2,400 作分母（360÷2400×120），别误用东区 900 作分母。", "enAnswer": "18 people (360 / 2400 × 120)."}, "l2-sampling-clt-conditions": {"prompt": "Individual hospital waiting times follow a right-skewed population distribution with finite, non-zero variance. Researchers draw repeated random samples of a fixed size n and record each sample's mean waiting time. Select TWO correct statements.", "options": ["When observations within each sample are i.i.d. and sample size n is large enough, CLT implies the distribution of sample means is approximately normal.", "Taking very many samples guarantees the sample mean distribution is approximately normal even when each sample has only n = 2 observations.", "Checking the sample-size condition refers to n, the number of observations in each sample.", "When sample size n is large enough, individual waiting times in the population become normally distributed."], "hint": "Separate \"number of observations per sample (n)\" from \"how many samples are drawn\", and distinguish the sample mean distribution from the raw population.", "zhCue": "CLT（中心极限定理）要求每批样本量 n 够大且独立同分布；分布变近似正态的是“各批均值”，原总体依然右偏。", "enAnswer": "A and C."}, "viz-dog-story-goal": {"prompt": "In the dog-breeds chart, each labelled point represents a breed plotted with composite score on the x-axis and public popularity on the y-axis; breeds in the bottom-right quadrant score high but have low popularity. Select the correct pairing of Story and Goal.", "options": ["Story: a dog silhouette marks each breed; Goal: plot composite score on the x-axis.", "Story: use AKC registration rankings; Goal: divide the chart into four quadrants.", "Story: high-score/low-popularity breeds stand out in the bottom-right; Goal: help readers spot overlooked breeds.", "Story: help readers choose overlooked breeds; Goal: display high scores in the bottom-right."], "hint": "Story is the comparison structured by the chart; Goal is what the audience uses that comparison to do.", "zhCue": "McCandless 四要素中，Story（概念/故事）指图中呈现出的对比关系，Goal（功能/目标）指读者看完能做什么决策。", "enAnswer": "C. Story = high-score/low-popularity contrast in bottom-right; Goal = help readers spot overlooked breeds."}, "viz-band-read": {"prompt": "Teams A and B recorded mean delivery times across hours. Looking at 10:00 on the plot, choose the correct interpretation of the mean estimates.", "figCaption": "Solid line: Group A; dashed line: Group B; grey vertical line marks 10:00. Shaded bands show 95% confidence intervals for the mean.", "options": ["Team A's line is higher, so Team A's mean estimate is less precise.", "Team B's line is lower, so Team B's mean estimate is more precise.", "Team A's line is higher and Team B's band is wider, so Team B's mean estimate is less precise.", "Team A's narrower band means 95% of individual Team A deliveries fall inside that band."], "hint": "At 10:00, read line height for the estimated mean, and read vertical band width for precision.", "zhCue": "看 10 点那条灰竖线：实线高表示甲平均用时更长；阴影带越宽表示均值估计越不精确（注意置信带针对的是“均值”，不是单笔订单）。", "enAnswer": "C. Team A has the higher mean; Team B has the wider CI band (less precise mean estimate)."}, "viz-pearson-read": {"prompt": "A customer survey heatmap reports Pearson r values with satisfaction: Wait Time is -0.84, and Visit Count is +0.42. Select the correct interpretation.", "options": ["Longer waits tend to go with higher satisfaction; Wait Time has the stronger linear correlation.", "Longer waits tend to go with lower satisfaction; Visit Count has the stronger linear correlation.", "Longer waits tend to go with lower satisfaction; Wait Time has the stronger linear correlation.", "Wait Time has a positive linear correlation with satisfaction, whereas Visit Count has a negative one."], "hint": "Read the sign (+ or -) for direction, then compare absolute distances |r| from 0 for strength.", "zhCue": "Pearson r：负号代表负相关（等越久越不满意）；强弱看离 0 多远（|-0.84| 大于 |0.42|）。", "enAnswer": "C. Longer waits go with lower satisfaction (negative r), and Wait Time has stronger correlation (|0.84| > |0.42|)."}, "l2-cluster-stop": {"prompt": "In one iteration of k-means, 12 observations are assigned to their nearest centroids and 1 observation switches clusters. Choose what to do next and the stopping condition.", "options": ["Stop immediately because only one observation changed cluster.", "Recompute each centroid from its updated cluster members, reassign to nearest centroids, and stop when no points change clusters.", "Increase to k + 1, re-initialize randomly, and stop once a new cluster forms.", "Keep old centroids and stop whenever at least one observation stays in its cluster."], "hint": "Compare this iteration's cluster assignments against the previous iteration; any change requires updating centroids.", "zhCue": "题干：这一轮有 1 个点换了簇，问下一步和停止条件（stop when no points change clusters = 整轮无人换组才停）。", "enAnswer": "B. Update centroids, reassign points, and stop when no points change clusters."}, "l2-cluster-cut": {"prompt": "The dendrogram below shows agglomerative hierarchical clustering for five stations. Cutting horizontally at dissimilarity threshold 3, choose the resulting clusters and their members.", "figCaption": "Dashed horizontal line marks dissimilarity threshold 3.", "options": ["{A, B, C, D, E}", "{A, B}, {C, D, E}", "{A}, {B}, {C, D}, {E}", "{A, B}, {C, D}, {E}"], "hint": "Count how many vertical branches cross the dashed line at height 3, and trace each down to its leaves.", "zhCue": "顺着高度 3 的虚线找交点，有几根竖枝被切断就分几簇，再顺枝往下读出站点字母。", "enAnswer": "D. {A, B}, {C, D}, {E}."}, "l2-cluster-density-read": {"prompt": "An environmental map shows dense regions of closely packed monitoring points separated by sparse scatter. You want to group clusters by regions where points pack densely. Select the most suitable method.", "options": ["K-means clustering", "Linear regression", "DBSCAN", "Supervised classification"], "hint": "Look at the criterion specified in the prompt: grouping by high local point density.", "zhCue": "按点聚集的密度（dense regions）来成簇并把稀疏零散点当噪声，对应哪个算法。", "enAnswer": "C. DBSCAN."}, "l2-itemset-threshold-read": {"prompt": "A shop has 8 transactions, and 7 of them contain both Rice Ball and Tea. The minimum support threshold is 0.875. Select the support of {Rice Ball, Tea} and whether it is frequent.", "options": ["0.700, frequent", "0.875, infrequent", "0.875, frequent", "0.0875, infrequent"], "hint": "Compute 7 / 8 = 0.875 and compare against minimum support >= 0.875.", "zhCue": "支持度 support = 同含项订单数 ÷ 总订单数 = 7/8；达到或等于阈值（≥）就算频繁（frequent）。", "enAnswer": "C. 0.875, frequent."}, "l2-itemset-subsets": {"prompt": "In the same transaction database with minimum support 25%, {Tea, Biscuit, Apple} has support 25% and {Tea, Milk} has support 20%. Select TWO statements that must be true.", "options": ["{Tea, Biscuit} is frequent.", "{Tea, Milk, Biscuit} is frequent.", "{Milk} is infrequent.", "{Tea, Milk, Apple} is infrequent."], "hint": "Check whether each option removes items from a frequent set (support stays >= 25%) or adds items to an infrequent set (support stays <= 20%).", "zhCue": "先验性质（Apriori）：频繁项集的子集必频繁（删项支持度只升不降）；不频繁项集的超集必不频繁（加项支持度只降不升）。单项 {Milk} 不能倒推。", "enAnswer": "A and D."}, "l2-ml-task-labels": {"prompt": "A bus company logs trip records. Select TWO tasks that use supervised learning.", "options": ["Predict the next bus's travel duration in minutes using historical trip features and recorded actual durations.", "Group trips by similarity using only trip duration and passenger count without target labels.", "Predict whether the next bus will be on time using historical trip features and known on-time/late labels.", "Compress multiple trip metrics into fewer coordinates that preserve main variation."], "hint": "Check which options provide historical ground-truth target labels for the model to learn from.", "zhCue": "有监督学习（supervised learning）必须有历史已知目标答案（标签或已知实测值），无论是预测连续数值还是预测分类。", "enAnswer": "A and C (B is clustering; D is PCA dimensionality reduction)."}, "l2-ml-independent-split": {"prompt": "Support has 120 unique labelled emails. The plan allocates 70% to training, 10% to validation, and the rest to testing. The team wants to choose between two candidate models and then report performance on unseen emails. Select the proper workflow.", "options": ["Train on 84 emails, pick the model using 24 emails, and run final evaluation on 12 emails.", "Train on 84 emails, pick the model using 12 emails, and run final evaluation on those same 12 emails.", "Train on 84 emails, pick the model using a separate 12 validation emails, and run final evaluation on the held-out 24 test emails.", "Train on 84 emails, take 12 of those 84 to pick the model, and keep 24 for final evaluation."], "hint": "Find 10% (12) and 70% (84) of 120, keep training/validation/test strictly separate, and use validation to select the model.", "zhCue": "120×70%＝84 训练、120×10%＝12 验证挑模型、剩余 24 封独立测试；三份绝不混用，挑模型用验证集，最终评估用未见测试集。", "enAnswer": "C. Train on 84, validate on 12, test on held-out 24."}, "l2-ml-fit-behavior": {"prompt": "Two spam classifiers use the same training set and an independent test set from the same source. Model A misses obvious general rules and performs poorly on both sets. Model B memorizes random words in the training emails, scoring high on training but poorly on test. Diagnose Model A and Model B.", "options": ["Model A overfits; Model B underfits.", "Model A underfits; Model B overfits.", "Both models underfit.", "Model A fits well; Model B overfits."], "hint": "Compare whether each model learned the main training signal and whether training accuracy holds on unseen test data.", "zhCue": "甲（两头都错）没学进主规律＝欠拟合 underfit；乙（训练准、测试差）背下训练噪声＝过拟合 overfit。", "enAnswer": "B. Model A underfits; Model B overfits."}, "l2-ml-pca-output": {"prompt": "A nursery records seedling height and leaf width (taller seedlings tend to have wider leaves). After PCA keeping only the first principal component (PC1), what does each seedling receive?", "options": ["Keep original height and discard leaf width.", "A cluster ID based on similarity of height and leaf width.", "One new coordinate along the direction of greatest variance, determined jointly by height and leaf width.", "Both original measurements plus one predicted class label."], "hint": "With one principal component kept, each observation is represented by a single projected coordinate built from both original features.", "zhCue": "PCA 降维只保留 PC1 时：每棵苗得到 1 个新坐标，且高度和叶宽共同参与线性投影（不是直接删掉其中一列，也不是聚类号）。", "enAnswer": "C. One new coordinate along maximum variance built from both features."}, "l2-deep-shared-filter": {"prompt": "To detect tiny cracks along glass edges, a CNN applies the exact same filter across different positions of a photo. Name this principle of reusing the same filter weights across locations.", "fieldLabels": ["English term"], "placeholder": "Enter exact English term (e.g., ... sharing)", "hint": "Think of the two-word term describing how different image patches reuse identical filter parameters.", "zhCue": "CNN 用同一个卷积核扫描照片不同位置（共用同一套参数/权重）。注意本题请用英文填两词术语。", "enAnswer": "weight sharing (or parameter sharing)."}, "l2-deep-weighted-output": {"prompt": "Using the three values in the table below, compute the attention weighted output under Weight Set 1, then recompute under Weight Set 2.", "tableHtml": "<div class=\"table-frame\"><table><caption>Both weight sets share the same values<\/caption><thead><tr><th scope=\"col\">Position<\/th><th scope=\"col\">Value<\/th><th scope=\"col\">Weight Set 1<\/th><th scope=\"col\">Weight Set 2<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">A<\/th><td>12<\/td><td>0.50<\/td><td>0.25<\/td><\/tr><tr><th scope=\"row\">B<\/th><td>8<\/td><td>0.25<\/td><td>0.50<\/td><\/tr><tr><th scope=\"row\">C<\/th><td>4<\/td><td>0.25<\/td><td>0.25<\/td><\/tr><\/tbody><\/table><\/div>", "fieldLabels": ["Output under Weight Set 1", "Output under Weight Set 2"], "placeholder": "Enter a number", "hint": "Multiply Value × Weight row by row, then sum all three products for each set.", "zhCue": "注意力加权输出：逐行计算「数值×权重」然后全部相加。第一组与第二组只换了 A 和 B 的权重。", "enAnswer": "Set 1 = 9; Set 2 = 8."}, "l2-linear-prediction": {"prompt": "A delivery model predicts travel time y_hat = 5 + 3*x_1 + 2*x_2 (in minutes), where x_1 is distance (km) and x_2 is parcel count. For an order of 4 km with 2 parcels, compute the predicted delivery time (in minutes).", "fieldLabels": ["Predicted time (minutes)"], "placeholder": "Enter a number", "hint": "Multiply each feature by its weight, then add the intercept/bias 5 once.", "zhCue": "直接代入线性预测公式 y_hat = 5 + 3×4 + 2×2 即可。", "enAnswer": "21 minutes."}, "l2-linear-error-table": {"prompt": "Using the four actual and predicted delivery times below, compute MAE, MSE, and RMSE.", "tableHtml": "<div class=\"table-frame\"><table><caption>Delivery times (minutes)<\/caption><thead><tr><th scope=\"col\">Order<\/th><th scope=\"col\">Actual<\/th><th scope=\"col\">Predicted<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">1<\/th><td>13<\/td><td>15<\/td><\/tr><tr><th scope=\"row\">2<\/th><td>22<\/td><td>18<\/td><\/tr><tr><th scope=\"row\">3<\/th><td>16<\/td><td>12<\/td><\/tr><tr><th scope=\"row\">4<\/th><td>20<\/td><td>20<\/td><\/tr><\/tbody><\/table><\/div>", "fieldLabels": ["MAE (minutes)", "MSE (minutes²)", "RMSE (minutes)"], "placeholder": "Enter a number", "hint": "Compute the four errors (Actual - Predicted: -2, 4, 4, 0), take absolute values for MAE, squares for MSE, and √MSE for RMSE.", "zhCue": "四笔误差先做差（实测-预测：-2, 4, 4, 0）：MAE 取绝对值平均，MSE 取平方平均，RMSE 对 MSE 开平方。", "enAnswer": "MAE = 2.5 min; MSE = 9 min²; RMSE = 3 min."}, "l2-gradient-update": {"prompt": "A delivery-time model updates its weights opposite to the loss gradient, and the team compares different learning rates for step size. Select the training algorithm and the role of the learning rate.", "options": ["Gradient descent; learning rate controls the size of each weight update.", "Gradient descent; learning rate sets the number of training epochs.", "Early stopping; learning rate controls the size of each weight update.", "Early stopping; learning rate picks which batch of data is used."], "hint": "Match moving opposite the gradient to the optimization algorithm, and check what the learning rate multiplies.", "zhCue": "顺着梯度反方向更新权重 = 梯度下降（gradient descent）；学习率（learning rate）控制每次更新走多大步长。", "enAnswer": "A. Gradient descent; learning rate controls update step size."}, "l2-tail-batch": {"prompt": "Another training run has 26 examples with a maximum batch size of 6. Keeping the final smaller tail batch, each batch triggers one weight update. How many updates occur in one epoch?", "fieldLabels": ["Updates per epoch"], "placeholder": "Enter an integer", "hint": "Four full batches use 24 examples; check whether the remaining 2 examples form one extra update.", "zhCue": "总共 26 条样本、每批最多 6 条、保留尾批：24 条分成 4 个满批，余下 2 条单算第 5 批。", "enAnswer": "5 updates per epoch."}, "l2-elastic-objective": {"prompt": "A linear model has training MSE = 2 and two feature weights -1 and 2 (already on training scale). Its Elastic Net objective is J = MSE + λ × [r × L1 + (1 - r) × L2], where L1 = |w1| + |w2| and L2 = w1² + w2². With λ = 1 and r = 0.25, compute J.", "fieldLabels": ["Objective J"], "placeholder": "Number or decimal", "hint": "Compute L1 = |-1| + |2| = 3 and L2 = (-1)² + 2² = 5, blend with r = 0.25 and (1 - r) = 0.75, then add MSE = 2.", "zhCue": "先算 L1 = |-1|+|2|＝3、L2 = (-1)²+2²＝5，按比例 r=0.25 与 1-r=0.75 加权后乘 λ=1，再加上 MSE=2。", "enAnswer": "J = 6.5."}, "l2-logistic-email": {"prompt": "A spam classifier uses suspicious word count x_1 and link count x_2 with weights w_1 = 1, w_2 = 2, and bias b = -3. An email has x_1 = 2 and x_2 = 1. Given σ(-1) = 0.269, σ(0) = 0.500, and σ(1) = 0.731, compute score z = b + w_1*x_1 + w_2*x_2, probability p = σ(z), and predicted class (1 if p >= 0.75 else 0).", "fieldLabels": ["Step 1: Linear score z", "Step 2: Spam probability p", "Step 3: Predicted class (0 or 1)"], "placeholder": "Enter a number", "hint": "Compute z first, look up σ(z) from the given values, then compare p against threshold 0.75.", "zhCue": "先算线性得分 z＝−3+1×2+2×1，再查题给的 σ(z) 得概率 p，最后和阈值 0.75 比较得出 0 或 1。", "enAnswer": "z = 1; p = 0.731; predicted class = 0 (below 0.75 threshold)."}, "l2-early-stopping": {"prompt": "A spam classifier trains for 3 epochs: training loss drops every epoch, while validation loss is 0.54, 0.38, and 0.43. Training halts once validation performance stops improving and keeps the Epoch 2 weights. Name this training rule in English.", "fieldLabels": ["English term"], "placeholder": "Enter exact English term (2 words)", "hint": "Think of the two-word training rule that halts training based on validation loss.", "zhCue": "验证集损失在第 2 轮降到最低后第 3 轮反弹回升，于是提前结束训练并保留第 2 轮权重。请写出该规则的两词英文名称。", "enAnswer": "early stopping."}, "l2-knn-distance": {"prompt": "Classify a target email at (1, 1) using KNN (Euclidean distance, k = 3 majority vote, coordinates = suspicious words, links). Select the 3 nearest neighbors and the predicted class.", "tableHtml": "<div class=\"table-frame\"><table><caption>Four labelled emails<\/caption><thead><tr><th scope=\"col\">Email<\/th><th scope=\"col\">Coordinates<\/th><th scope=\"col\">Actual class<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">D<\/th><td>(5, 1)<\/td><td>Normal<\/td><\/tr><tr><th scope=\"row\">C<\/th><td>(0, 3)<\/td><td>Spam<\/td><\/tr><tr><th scope=\"row\">A<\/th><td>(1, 0)<\/td><td>Normal<\/td><\/tr><tr><th scope=\"row\">B<\/th><td>(3, 1)<\/td><td>Spam<\/td><\/tr><\/tbody><\/table><\/div>", "options": ["A, B, D (Normal)", "B, C, D (Spam)", "A, B, C (Spam)", "A, C, D (Normal)"], "hint": "Compare squared Euclidean distances from (1, 1) to each email first, then count votes among the closest k = 3.", "zhCue": "待判点 (1, 1)：先算到 D、C、A、B 的距离平方 (Δx)²+(Δy)² 找最近的 3 封，再按这 3 封里少数服从多数投票。", "enAnswer": "C. Neighbors A, B, C predict Spam (2 Spam, 1 Normal)."}, "l2-tree-gini": {"prompt": "In a classification tree, Node A has 6 Class A and 2 Class B cases, while Node B has 4 Class A and 4 Class B cases. Compute Node A's Class A proportion p_A, Node A's Gini impurity, and Node B's Gini impurity (using Gini = 1 - sum of squared class proportions).", "fieldLabels": ["Node A: Class A proportion p_A", "Node A: Gini impurity", "Node B: Gini impurity"], "placeholder": "Decimal or fraction", "hint": "Sum total cases inside each node separately (8 in A, 8 in B), square the two class proportions, and subtract from 1.", "zhCue": "基尼不纯度 Gini = 1 - (p_A² + p_B²)，分母是各自结点内的总样本数（甲 6+2=8，乙 4+4=8）。", "enAnswer": "p_A = 0.75; Gini(A) = 0.375; Gini(B) = 0.5."}, "l2-supervised-families": {"prompt": "Each model below learns from labelled training data. Select ALL correct statements about model families and tasks.", "options": ["Using Naive Bayes to classify emails as normal or spam is traditional supervised classification.", "Coding email classes as 0 and 1 turns logistic regression spam detection into numeric regression.", "Using an SVM on labelled photos to predict cat vs. dog is traditional supervised classification.", "A decision tree leaf outputting a predicted house price represents a regression task."], "hint": "Check whether the target output is a discrete category (even when coded 0/1) or a continuous numeric quantity.", "zhCue": "区分分类与回归看输出本质：0/1 编码依然代表类别（分类），房价是连续数值（回归）；朴素贝叶斯和 SVM 都属传统有监督学习。", "enAnswer": "A, C, and D."}}</script><div class="quick-jump-modal" id="quick-jump-modal" role="dialog" aria-modal="true" aria-labelledby="qj-title" hidden><div class="qj-dialog"><div class="qj-head"><h2 id="qj-title">快速跳转（章 / 考点 / 模拟题）</h2><button type="button" class="qj-close" id="qj-close" aria-label="关闭快速跳转">关闭</button></div><input type="search" id="qj-input" class="qj-input" placeholder="输入关键词：如 A12、DBSCAN、Q1、梯度、回归..." aria-label="搜索章节、考点或模拟题" autocomplete="off"><p class="qj-hint">快捷键 <code>/</code> 或 <code>Ctrl+K</code> 打开，<code>↑↓</code> 选择，<code>Enter</code> 跳转</p><div id="qj-list" class="qj-list" role="listbox"></div></div></div><script>function setupEnglishMock(numeric, normalizedTerm) {
+</dialog><script type="application/json" id="cdt502-cue-data">{"slidesBase": "slides", "decks": {"l1": "第 1 讲 · 大数据入门", "l2": "第 2 讲 · 统计描述", "p1": "第 3 讲 · 概率 Part 1", "p2": "第 3 讲 · 概率 Part 2", "sampling": "第 4 讲 · 抽样与 CLT", "viz_p1": "第 5 讲 · 可视化框架", "viz_dogs": "第 5 讲 · 犬种案例图", "viz_mc": "第 5 讲 · McCandless 图", "viz_p2": "第 5 讲 · 聚类与项集", "viz_s6": "第 6 讲 · 图表实操", "ml1": "第 8 讲 · 机器学习概论", "ml2": "第 9 讲 · 有监督学习"}, "chapters": {"data": {"tier": "mid", "tierLabel": "常规必拿", "timeHint": "约 10 分钟 · 辨析与数据质量", "focus": "考定量与定性数据辨认、大数据 5V，以及越界值标缺失与同号去重的数据质量简答题。", "skip": "结构化、半结构化、非结构化数据分类及数据驱动决策概论。"}, "stats": {"tier": "mid", "tierLabel": "常规必拿", "timeHint": "约 15 分钟 · 三度量与箱线图", "focus": "考描述与推断统计辨别、四种基本图识别、三大度量，以及箱线图 Q1、中位数与 Q3 读值。", "skip": "统计检验具体流程、频数细分类型、SPSS 描述分析操作、极差与方差繁琐细节。"}, "probability": {"tier": "light", "tierLabel": "轻考速扫", "timeHint": "约 6 分钟 · 分清三类即走", "focus": "考古典、经验与主观概率分类（含第 51 次掷硬币独立性）及样本空间和事件四概念。", "skip": "维恩图与概率加减规则页面，以及 50 或 30 个多事件的繁琐计算。"}, "events": {"tier": "mid", "tierLabel": "常规必拿", "timeHint": "约 8 分钟 · 条件与独立计算", "focus": "考辨认条件概率分母、乘法公式，以及看清 independent 直接相乘求联合概率。", "skip": "抽绿球原题、贝叶斯公式展开式、概率树分支细节以及交并补法则。"}, "models": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 24 分钟 · 六分布写进 A4", "focus": "必考六大分布全写入 A4 纸（考场不给公式），考离散与连续辨别、期望方差与区段手算。", "skip": "离散概率分布的抽象一般定义，以及课件里灯泡寿命等繁琐冗余例题。"}, "normal": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 10 分钟 · 多次必考经验法则", "focus": "两场课均连说非常非常重要且可能考不止一次，必考总面积为 1、方差开方与经验法则拼接。", "skip": "正态分布与箱线图换算公式，以及超过经验法则以外的 Z 表查表数值。"}, "zscore": {"tier": "light", "tierLabel": "轻考速扫", "timeHint": "约 6 分钟 · 单值计算与 N(0,1)", "focus": "考单观测值 z 正推与反求、偏离含义口述及标准正态 N(0,1) 拼写，不考查 Z 表。", "skip": "按 z 值查标准正态概率表，以及 Z 值与抽样样本均值的合并计算。"}, "exponential": {"tier": "light", "tierLabel": "轻考速扫", "timeHint": "约 6 分钟 · 记公式与单位换算", "focus": "考指数密度与累积公式辨认、期望方差 E(X)=1/λ 换算及 F(b)−F(a) 区间等待概率。", "skip": "背诵指数 e⁻ˣ 精确数值（复杂数值卷面必给，只需列对式并按要求四舍五入）。"}, "sampling": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 20 分钟 · 四抽样与配额 CLT", "focus": "必考抽样五步设计、四种概率抽样（分层与整群对比、系统步长）、配额算人数及 CLT 条件与英文名。", "skip": "中心极限定理公式代入计算（如标准误数值计算）及无关细节。"}, "visualization": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 14 分钟 · 四要素与读图", "focus": "必考散点图拟发现标题与关联描述、McCandless 四要素对应、95% 均值置信带、Pearson r 与热力图。", "skip": "脱离案例背诵好图目标清单、颜色与色调美学细项，以及五秒原则。"}, "clustering": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 15 分钟 · k-means 占重分", "focus": "k-means 占高分必写超参数 k 事先定及停止条件，会二维整数欧氏距离、树状图横切与 DBSCAN 拼写。", "skip": "肘部法与轮廓系数公式计算、k-means 复杂多轮手算，以及从原始数据手绘聚类树。"}, "itemsets": {"tier": "mid", "tierLabel": "常规必拿", "timeHint": "约 9 分钟 · ≥ 阈值与超集推论", "focus": "考支持度 ≥ 最低支持度判定（含等于）、子集必频繁与超集不频繁推论及两优化算法英文名。", "skip": "Apriori 候选生成繁琐步骤与 FP-Growth 建树投影的独立算法实现题。"}, "machine-learning": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 24 分钟 · 三层图与 PCA 误报", "focus": "必考有监督与无监督三层对比（可能出简答）、三集防泄漏、FP 误报、过拟合、PCA 与深度学习题。", "skip": "PCA 实际应用操作与手算、文本与图像细致特征工程流程，以及 Boosting 提升方法。"}, "linear-model": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 22 分钟 · 回归大头全算一遍", "focus": "回归模型占分重且考得细，必考预测与截距偏置、MAE/MSE/RMSE、梯度下降、批次轮数与三类正则。", "skip": "单独考线性回归的逐点残差概念（考重点直接在误差损失指标公式对比与手算）。"}, "logistic-model": {"tier": "high", "tierLabel": "必考重头", "timeHint": "约 12 分钟 · 三步例算必考", "focus": "点名必考邮件三步完整算（z、σ(z) 与阈值决策）、z=0 边界、参数超参数区分与 Early Stopping。", "skip": "逻辑回归上的 L1、L2 系数正则化（正则化统一在第 14 讲线性回归考察）。"}, "neighbor-tree": {"tier": "mid", "tierLabel": "常规必拿", "timeHint": "约 12 分钟 · 距离投票与 Gini", "focus": "考 KNN 距离排序与 k 利弊、基尼不纯度手算与 max_depth、随机森林与树的联系、模型家族归类。", "skip": "KNN 复杂应用题、决策树全套参数表、随机森林内部细节以及 SVM 和朴素贝叶斯原理。"}}, "skipMaster": [{"group": "一、数据、统计与概率基础明确不考（透题课 1 录音 1–3）", "items": ["Ch 1：结构化、半结构化、非结构化分类，以及数据驱动决策概论", "Ch 2：SPSS 描述分析实操、第二讲统计检验流程、频数细分类型与极差方差细枝", "Ch 3–4：抽绿球原样题、交并补概率规则页、概率树分支、贝叶斯公式展开式及几十个事件计算"]}, {"group": "二、概率分布、正态 Z 值与抽样明确不考（透题课 1 录音 3–4 & 透题课 2 录音 B）", "items": ["Ch 5–6：离散分布一般抽象定义、灯泡寿命冗余例题、正态分布与箱线图换算式", "Ch 7：按 z 值查标准正态概率表（Z 表），以及把 Z 值与样本抽样合并出计算题", "Ch 9：中心极限定理 CLT 的公式代入手算（标准误数值计算不考，只考情境识别和条件）"]}, {"group": "三、可视化、聚类与项集明确不考（透题课 2 录音 B & A）", "items": ["Ch 10：脱离案例背诵好图目标、仅列框架元素名、颜色色调美学细项与五秒原则（5-second rule）", "Ch 11：肘部法与轮廓系数计算式、k-means 复杂多轮手算、从原始数据画树及直接背不相似度数字", "Ch 12：Apriori 候选集繁琐步聚与 FP-Growth 建树投影的独立算法考题（只记名字与单调剪枝性质）"]}, {"group": "四、机器学习与四大模型明确不考（透题课 2 录音 A）", "items": ["Ch 13：PCA 实际操作计算、文本图像复杂特征处理、以及 Boosting 提升集成方法", "Ch 14–15：单独考察线性回归逐点残差概念、以及逻辑回归模型的系数正则化", "Ch 16：KNN 复杂应用、决策树 max_depth 之外的全套参数、随机森林细节及 SVM/朴素贝叶斯原理"]}], "steps": {"data-code": {"tier": "mid", "source": "透题课 1 · 录音 1 (00:34–01:21)", "cue": "老师口头对比男女分组（定性）与通勤可接受成本数值（定量），明确区分两类数据是第 1 讲重点。", "skip": "结构化、半结构化、非结构化三类划分明确不考。", "slides": [["ch01_l1_19", "l1", 19, "第 19 页：定性与定量数据的对比分类图"], ["ch01_l1_20", "l1", 20, "第 20 页：通勤路线、里程与耗时示例"]]}, "flow-five-v": {"tier": "mid", "source": "透题课 1 · 录音 1 (01:21–02:43)", "cue": "老师点名 5V 两种考法：直接选出大数据特征，或按情境案例（如全港地铁年出行记录）判断对应哪个 V。", "skip": "数据驱动决策概论案例老师直接跳过。", "slides": [["ch01_l1_21", "l1", 21, "第 21 页：大数据的定义与产生背景"], ["ch01_l1_22", "l1", 22, "第 22 页：大数据 5V 的英文名称与含义"]]}, "l2-data-verify": {"tier": "high", "source": "第 1 讲数据检查 · Moodle 期末题册 Q93", "cue": "题册压轴简答高频题：先回查原始记录再决定改值、标缺失还是去重或改号，不可凭空删数据。", "slides": [["ch01_l1_22_q", "l1", 22, "第 22 页：Veracity 数据可信度与核查起点"]]}, "stats-describe": {"tier": "mid", "source": "透题课 1 · 录音 1 (04:07–07:01)", "cue": "老师要求能用一句话分清「数据 vs 统计」，考题给情境（如画图 vs 检验、置信区间、回归）辨认描述与推断统计。", "skip": "第 2 讲具体统计检验操作及 SPSS 描述操作明确不考。", "slides": [["ch02_l2_11", "l2", 11, "第 11 页：统计学的定义与研究对象"], ["ch02_l2_20", "l2", 20, "第 20 页：描述统计与推断统计的任务划分"]]}, "flow-chart-purpose": {"tier": "mid", "source": "透题课 1 · 录音 1 (08:11–09:29)", "cue": "老师点名必认散点图、直方图、热力图和箱线图，并理解频数是出现次数，后续可视化还会展开考读图。", "skip": "无需花时间背频数的具体细分子类型。", "slides": [["ch02_l2_22", "l2", 22, "第 22 页：描述统计常用图表清单"], ["ch02_l2_23", "l2", 23, "第 23 页：3.1 频数表（仅记频数代表出现次数，具体分类略）"]]}, "stats-mode": {"tier": "mid", "source": "透题课 1 · 录音 1 (09:42–11:41) & 录音 2 (00:00–04:55)", "cue": "老师反复强调分清三大度量：集中趋势（mean、median、mode）、离散度（方差、标准差）和位置（百分位、四分位）。", "skip": "极差 range 和方差的计算细节老师说明不会问得很细。", "slides": [["ch02_l2_25", "l2", 25, "第 25 页：三类描述指标总览图"], ["ch02_l2_38", "l2", 38, "第 38 页：位置度量（百分位与四分位数）"]]}, "stats-box": {"tier": "mid", "source": "透题课 1 · 录音 2 (05:20–05:34)", "cue": "老师带看箱线图，重点区分上四分位 Q3（75%）、中位数（50%）与下四分位 Q1（25%），强调箱内线不是均值。", "slides": [["ch02_l2_54", "l2", 54, "第 54 页：箱线图五条线与 Q1、median、Q3 对应位置"], ["ch02_viz_45", "viz_s6", 45, "第 6 讲第 45 页：账单箱线图读箱边与箱内线"]]}, "flow-prob-source": {"tier": "light", "source": "透题课 1 · 录音 3 (01:25–03:45)", "cue": "老师用掷硬币对比求职面试区分古典、经验与主观概率，特意挖坑追问前 50 次出 30 正后第 51 次的概率。", "skip": "交并补规则页面老师反复说明无需花工夫。", "slides": [["ch03_p1_08", "p1", 8, "第 8 页：客观与主观概率、公平硬币例"], ["ch03_p1_09", "p1", 9, "第 9 页：古典概率与经验概率计算公式"]]}, "prob-event": {"tier": "light", "source": "透题课 1 · 录音 3 (03:45–04:53)", "cue": "老师点名随机试验、结果、样本空间和事件四个基础概念，提醒每个词有严格定义不可混为一谈。", "skip": "30 或 50 个复杂事件计算明确不考。", "slides": [["ch03_p1_12", "p1", 12, "第 12 页：Random Experiment、Sample Space、Event、Outcome"]]}, "flow-condition-two-ways": {"tier": "mid", "source": "透题课 1 · 录音 3 (05:33–10:44)", "cue": "老师以下雨带伞与不放回抽球讲条件概率，提醒先看清题目求条件 P(B|A) 还是联合 P(A∩B)，选对分母。", "skip": "抽绿球原题、概率树展开计算与贝叶斯展开式均跳过。", "slides": [["ch04_p1_23", "p1", 23, "第 23 页：Conditional Probability 雨天与网页条件概率场景"], ["ch04_p1_24", "p1", 24, "第 24 页：条件概率与乘法公式 P(A∩B)＝P(A)×P(B|A)"]]}, "event-independent": {"tier": "mid", "source": "透题课 1 · 录音 3 (06:12–07:29 & 10:44–11:35)", "cue": "老师示范简答问「相互独立」的含义，并在选择与计算里盯紧 independent 关键词，直接相乘 P(A)×P(B)。", "slides": [["ch04_p1_18", "p1", 18, "第 18 页：独立事件与互斥事件定义对比"], ["ch04_p1_20", "p1", 20, "第 20 页：两独立事件的联合概率乘法公式"]]}, "flow-three-models": {"tier": "high", "source": "透题课 1 · 录音 3 (13:34–18:48) & 录音 4 (08:58–09:20)", "cue": "老师点名六大分布全写上 A4 纸（监考不会给公式），考辨认离散与连续（如身高小数算连续、分数算离散）。", "skip": "随机变量繁琐概念例页及离散分布一般抽象定义略过。", "slides": [["ch05_p2_05", "p2", 5, "第 5 页：离散型与连续型随机变量分类"], ["ch05_p2_10", "p2", 10, "第 10 页：六种概率分布总览与星标重点表（第 59 页同类）"]]}, "bern-moments": {"tier": "high", "source": "透题课 1 · 录音 3 (17:29–18:14)", "cue": "老师从伯努利讲起，要求记住每种分布都有概率函数、期望和方差公式，给场景能代公式算期望与方差。", "slides": [["ch05_p2_11", "p2", 11, "第 11 页：伯努利分布的概率函数、期望与方差"]]}, "flow-binom-three": {"tier": "high", "source": "透题课 1 · 录音 3 (16:27–18:48)", "cue": "老师点名二项分布记进 A4 纸，要求会认固定次数独立试验并套公式算出恰好 k 次的概率、期望与方差。", "slides": [["ch05_p2_14", "p2", 14, "第 14 页：二项分布公式与参数含义"]]}, "flow-poisson-exact-two": {"tier": "high", "source": "透题课 1 · 录音 3 (16:27–18:48)", "cue": "老师点名泊松分布进 A4 纸，注意把每小时速率先换算成题目所问时段的平均次数 λ 再代公式。", "slides": [["ch05_p2_18", "p2", 18, "第 18 页：泊松分布公式与期望、方差"]]}, "uniform-area": {"tier": "high", "source": "透题课 1 · 录音 3 (19:16–20:27)", "cue": "老师指着矩形密度图强调：给出函数和区间起止点，必须能看图按重叠加宽乘高度算出区间概率及期望方差。", "slides": [["ch05_p2_23", "p2", 23, "第 23 页：均匀分布矩形密度图与期望、方差公式"]]}, "norm-params": {"tier": "high", "source": "透题课 1 · 录音 3 (20:47–23:00) & 透题课 2 · 录音 B (00:34–01:24)", "cue": "两场课都连续强调「非常非常重要，可能考不止一次」，牢记曲线总面积是 1 及 N(μ, σ²) 第二项是方差。", "slides": [["ch06_p2_25", "p2", 25, "第 25 页：正态曲线形状、对称性与总面积为 1"], ["ch06_p2_26", "p2", 26, "第 26 页：正态分布期望 E(X)＝μ 与方差 Var(X)＝σ²"]]}, "flow-normal-intervals": {"tier": "high", "source": "透题课 1 · 录音 4 (00:05–04:22)", "cue": "老师口头演练多种区间变体（3 到 7、5 到 6、左右尾与扣除法），必考经验法则 68%、95%、99.7% 拆半拼接。", "skip": "正态分布与箱线图关系公式仅自看，非核心考题。", "slides": [["ch06_p2_31", "p2", 31, "第 31 页：正态分布分段比例 34%、13.5% 图示"], ["ch06_p2_36", "p2", 36, "第 36 页：60 到 65 与右尾比例计算例题"]]}, "flow-z-reverse": {"tier": "light", "source": "透题课 1 · 录音 4 (04:33–07:29) & 透题课 2 · 录音 B (26:04–26:14)", "cue": "老师反复强调只需要掌握第 3 讲单个观测值的 Z 值计算（不与抽样合考），会正算、反推并能口述偏离含义。", "skip": "Z 值与样本抽样合并出题明确不考。", "slides": [["ch07_p2_43", "p2", 43, "第 43 页：Z 值的相对位置定义"], ["ch07_p2_48", "p2", 48, "第 48 页：身高例题 Z 值计算步骤"]]}, "flow-z-standard-normal": {"tier": "light", "source": "透题课 1 · 录音 4 (04:33–06:00) & 透题课 2 · 录音 B (01:03–01:11)", "cue": "老师明确标准正态分布 N(0, 1) 均值为 0、标准差为 1，并说明期末不考去标准正态表（Z 表）查概率数值。", "skip": "按 Z 值查标准正态概率表明确不考。", "slides": [["ch07_p2_45", "p2", 45, "第 45 页：标准化公式 Z＝(x−μ)/σ 与 N(0, 1)"]]}, "flow-exp-mean": {"tier": "light", "source": "透题课 1 · 录音 4 (07:29–07:48)", "cue": "老师转入指数分布，明确要求掌握其概率函数记法，并能直接套用期望 E(X)＝1÷λ 与方差公式完成单位换算。", "skip": "灯泡寿命等繁琐冗余 PPT 题略过。", "slides": [["ch08_p2_51", "p2", 51, "第 51 页：指数分布 X∼Exp(λ) 定义与衰减曲线"], ["ch08_p2_52", "p2", 52, "第 52 页：指数密度、累积分布及期望方差公式"]]}, "flow-exp-interval": {"tier": "light", "source": "透题课 1 · 录音 4 (07:48–09:20)", "cue": "老师手势比划阈值为 x 的累积概率 F(x)＝1−e⁻λˣ 与右尾 e⁻λˣ，并指星标六分布总表要求背进 A4 纸。", "slides": [["ch08_p2_52_cdf", "p2", 52, "第 52 页：指数累积概率 F(x)＝P(X≤x)＝1−e⁻λˣ"], ["ch08_p2_59", "p2", 59, "第 59 页：六种概率分布星标重点总表"]]}, "l2-sampling-design-steps": {"tier": "high", "source": "透题课 2 · 录音 B (03:08–05:18 & 26:47–27:10)", "cue": "老师说抽样「肯定是必考的」，简答写出 5 步设计流程就能拿分，多选注意目标总体 3 要素与抽样框。", "slides": [["ch09_samp_11", "sampling", 11, "第 11 页：抽样设计的五步标准流程"], ["ch09_samp_13", "sampling", 13, "第 13 页：Step 1 目标总体纳入条件与分析单位"]]}, "l2-sampling-interval": {"tier": "high", "source": "透题课 2 · 录音 B (05:19–13:18)", "cue": "四种概率抽样老师连说两次「这是必考的」，点名分层与整群可出简答对比，系统抽样会求步长及判断入样编号。", "slides": [["ch09_samp_20", "sampling", 20, "第 20 页：分层抽样（每层内抽）与第 21 页整群对比"], ["ch09_samp_22", "sampling", 22, "第 22 页：系统抽样步长计算与起点示例"]]}, "l2-sampling-quota-count": {"tier": "high", "source": "透题课 2 · 录音 B (13:18–22:05)", "cue": "老师点名配额抽样是非概率里最重要的一种，「很有可能会让你计算」，且牢记所有非概率方法共有的偏差缺陷。", "slides": [["ch09_samp_24", "sampling", 24, "第 24 页：五种非概率抽样总览"], ["ch09_samp_30", "sampling", 30, "第 30 页：配额抽样按比例换算人数示例"]]}, "l2-sampling-clt-conditions": {"tier": "high", "source": "透题课 2 · 录音 B (22:05–25:51)", "cue": "老师连说三次 CLT「非常重要」，说明会给情境案例让写定理英文名，并检查大样本、独立同分布等前提条件。", "skip": "CLT 公式代入手算（如标准误具体数值计算）明确不考。", "slides": [["ch09_samp_43", "sampling", 43, "第 43 页：不同偏斜总体在均值抽样后趋向正态"], ["ch09_samp_47", "sampling", 47, "第 47 页：中心极限定理（CLT）三项适用条件"]]}, "viz-dog-story-goal": {"tier": "high", "source": "透题课 2 · 录音 B (27:10–34:00)", "cue": "老师直言 McCandless 四要素「可以说是必考的」，常考犬种图对号入座或给第四季度销售图拟简洁发现标题。", "skip": "脱离案例背好图目标或框架名、颜色色调细项与五秒原则均不考。", "slides": [["ch10_viz_12", "viz_p1", 12, "Part 1 第 12 页：McCandless 四要素框架与好图标准"], ["ch10_viz_dogs", "viz_dogs", 1, "Best Dogs 原图：人气与综合评分四象限对比"]]}, "viz-band-read": {"tier": "high", "source": "透题课 2 · 录音 B (34:02–36:50) & 录音 D (05:11–05:48)", "cue": "老师示范分组散点图拟合线比高矮、比斜率陡度，并特意提示折线阴影带是均值 95% 置信区间，不是个体范围。", "slides": [["ch10_s6_17", "viz_s6", 22, "第 6 讲第 22 页：分组散点图与趋势线斜率比较"], ["ch10_s6_32", "viz_s6", 32, "第 6 讲第 32 页：均值线与 95% 置信区间阴影带"]]}, "viz-pearson-read": {"tier": "high", "source": "透题课 2 · 录音 B (36:50–40:23)", "cue": "老师称 Pearson 相关系数「非常重要」，常考企鹅相关热力图按行列表格找数、航班季节性旺月，以及宽窄直方图比较。", "slides": [["ch10_s6_36", "viz_s6", 36, "第 6 讲第 36 页：10、20、40 箱直方图颗粒度对比"], ["ch10_s6_53", "viz_s6", 53, "第 6 讲第 53 页：企鹅相关性热力图与航班（59 页）"]]}, "l2-cluster-stop": {"tier": "high", "source": "透题课 2 · 录音 B (41:16–50:30) & 录音 D (06:13–06:54)", "cue": "老师说 k-means「一定会出现且占较多分」，漏写 k 必须事先定会扣重分，计算只考二维整数欧氏距离与停止条件。", "skip": "肘部法与轮廓系数公式计算及 k-means 复杂多轮迭代手算均不考。", "slides": [["ch11_p2_05", "viz_p2", 5, "Part 2 第 5 页：k-means 定义、预设 k 与定 k 四法"], ["ch11_p2_09", "viz_p2", 9, "Part 2 第 9 页：Step 4–5 最近质心更新与停止条件"]]}, "l2-cluster-cut": {"tier": "high", "source": "透题课 2 · 录音 B (50:31–57:05) & 录音 A (51:50–52:44)", "cue": "老师提醒层次聚类重点考看树状图：认清纵轴是不相似度，按距离阈值横切数有几簇，记住其缺点是计算量大。", "skip": "从原始数据手绘树状图及直接背诵 dissimilarity 数值均不考。", "slides": [["ch11_p2_14", "viz_p2", 14, "Part 2 第 14 页：凝聚式层次聚类树状图合并过程"], ["ch11_p2_25", "viz_p2", 25, "Part 2 第 25 页：按不相似度高度横切读出各簇成员"]]}, "l2-cluster-density-read": {"tier": "mid", "source": "透题课 2 · 录音 A (52:44–53:10)", "cue": "老师专门点出「你需要记住密度（density）」，考题描述按点群密集区域分组时直接认出并拼写 DBSCAN。", "slides": [["ch11_ml1_20", "ml1", 20, "ML 第 1 讲第 20 页：DBSCAN 列入无监督基于密度方法"]]}, "l2-itemset-threshold-read": {"tier": "mid", "source": "透题课 2 · 录音 A (00:49–08:54 & 54:59–55:13)", "cue": "老师两次强调支持度和频繁判断「一定会出现」，注意考试判定标准是大于等于（≥）最低支持度阈值才算频繁。", "slides": [["ch12_p2_31", "viz_p2", 31, "Part 2 第 31 页：交易表原数据与支持度计算"], ["ch12_p2_32", "viz_p2", 32, "Part 2 第 32 页：at least min_sup 等号边界条件"]]}, "l2-itemset-subsets": {"tier": "mid", "source": "透题课 2 · 录音 A (09:45–13:12)", "cue": "老师要求记住优化算法英文名 Apriori 与 FP-Growth，并理解非频繁项集多加一项（超集）必定仍不频繁。", "skip": "Apriori 与 FP-Growth 的独立算法执行步骤考题不会单独考。", "slides": [["ch12_p2_40", "viz_p2", 40, "Part 2 第 40 页：支持度单调性定理与剪枝推论"], ["ch12_p2_41", "viz_p2", 41, "Part 2 第 41 页：Apriori 与 FP-Growth 算法示意"]]}, "l2-ml-task-labels": {"tier": "high", "source": "透题课 2 · 录音 A (13:47–18:27 & 55:24–56:24)", "cue": "老师建议把有监督、无监督三层分类图写进 A4 纸，明说简答「很可能会考」按有没有标签区分分类、回归与聚类。", "skip": "文本与图像如何细拆特征处理流程不会深入考。", "slides": [["ch13_ml1_10", "ml1", 10, "ML 第 1 讲第 10 页：有监督、无监督、任务与模型总图"], ["ch13_ml1_21", "ml1", 21, "ML 第 1 讲第 21 页：有监督与无监督对比表"]]}, "l2-ml-independent-split": {"tier": "high", "source": "透题课 2 · 录音 A (18:39–23:31)", "cue": "老师强调训练集不能用来充当测试评估，同时反复追问诈骗检测里的误报（false alarm / FP）方向别选反。", "slides": [["ch13_ml1_45", "ml1", 45, "ML 第 1 讲第 45 页：测试邮件泄露进训练的防泄漏例"], ["ch13_ml1_63", "ml1", 63, "ML 第 1 讲第 63 页：诈骗检测表里误报 FP 与漏报 FN 格子"]]}, "l2-ml-fit-behavior": {"tier": "high", "source": "透题课 2 · 录音 A (23:57–25:19)", "cue": "老师指着拟合三图强调评价模型看未见过的新数据表现，并能从训练与验证分数落差判断欠拟合、合适拟合还是过拟合。", "slides": [["ch13_ml2_11", "ml2", 11, "ML 第 2 讲第 11 页：Underfitting、Useful fit 与 Overfitting 曲线对比"]]}, "l2-ml-pca-output": {"tier": "high", "source": "透题课 2 · 录音 A (53:10–56:49)", "cue": "老师连续强调 PCA 概念「一定会出现」但免手算：记住它做降维（dimensionality reduction），输出正交不相关新坐标。", "skip": "PCA 的实际计算与应用操作明确不考。", "slides": [["ch13_ml1_71", "ml1", 71, "ML 第 1 讲第 71 页：PCA 降维去冗余与主成分输出"]]}, "l2-deep-shared-filter": {"tier": "mid", "source": "透题课 2 · 录音 A (56:49–57:24)", "cue": "Session 13 本讲无下载 PDF 附件；老师口头交代考得不多但必有一题，重点按题册 Q39/40/92 练 CNN 权重共享与推理锁参。", "skip": "深度学习底层训练细节与复杂网络架构不会深究。", "slides": [["ch13_ml1_10_dl", "ml1", 10, "ML 第 1 讲第 10 页：深度学习与传统机器学习位置对照"]]}, "l2-deep-weighted-output": {"tier": "mid", "source": "透题课 2 · 录音 A (56:49–57:24)", "cue": "Session 13 无随课讲义附件；按 Moodle 期末题册 Q79、80、98–100 练透注意力加权求和、扩散去噪和自回归生成句式。", "skip": "考卷只出少量题，会加权乘和与两种生成句式即可别花过多时间。", "slides": []}, "l2-linear-prediction": {"tier": "high", "source": "透题课 2 · 录音 A (25:20–27:13)", "cue": "老师说线性回归加权求和加偏置的定义「非常非常重要，它一定会考」，偏置等于所有特征为 0 时的基准预测值。", "skip": "单独考线性回归逐点残差的概念明确不涉及。", "slides": [["ch14_ml2_15", "ml2", 15, "ML 第 2 讲第 15 页：线性回归公式 y_hat＝偏置＋加权和"], ["ch14_ml2_18", "ml2", 18, "ML 第 2 讲第 18 页：多特征线性回归例算"]]}, "l2-linear-error-table": {"tier": "high", "source": "透题课 2 · 录音 A (27:21–31:50)", "cue": "老师提醒不能带计算器，把 MAE、MSE、RMSE 公式写进 A4 纸，必考小表手算对比大错惩罚（MSE 与 RMSE）与平均误差。", "slides": [["ch14_ml2_21", "ml2", 21, "ML 第 2 讲第 21 页：L1/MAE、L2/MSE 与 RMSE 公式汇总"], ["ch14_ml2_22", "ml2", 22, "ML 第 2 讲第 22 页：平方误差放大偏差与开方还原单位例算"]]}, "l2-gradient-update": {"tier": "high", "source": "透题课 2 · 录音 A (31:54–33:02 & 41:25–41:58)", "cue": "老师反复强调记住梯度下降英文名 Gradient Descent，理解沿梯度反方向更新以及学习率过大导致损失跳跃或反升。", "slides": [["ch14_ml2_26", "ml2", 26, "ML 第 2 讲第 26 页：Gradient Descent 沿负梯度方向迭代"], ["ch14_ml2_27", "ml2", 27, "ML 第 2 讲第 27 页：步长过小、适中与过大的损失曲线对比"]]}, "l2-tail-batch": {"tier": "high", "source": "透题课 2 · 录音 A (33:02–34:42) & 录音 D (07:55–11:50)", "cue": "老师说 Batch Size 非常核心且「一定要算对一遍」，分清题目若明确保留不足整批的尾批（partial batch）时每轮要多算 1 次。", "slides": [["ch14_ml2_28", "ml2", 28, "ML 第 2 讲第 28 页：Batch Size、Epoch 与更新次数公式"], ["ch14_ml2_30", "ml2", 30, "ML 第 2 讲第 30 页：批大小与训练轮次随堂算例"]]}, "l2-elastic-objective": {"tier": "high", "source": "透题课 2 · 录音 A (34:42–38:02)", "cue": "老师要求记住正则化防过拟合以及 L1 套索、L2 岭回归与 Elastic Net（0.4/0.6 加权示例）区别，偏置不参与惩罚。", "slides": [["ch14_ml2_32", "ml2", 32, "ML 第 2 讲第 32–33 页：Ridge 与 Lasso 正则化公式对比"], ["ch14_ml2_34", "ml2", 34, "ML 第 2 讲第 34 页：Elastic Net 混合 L1 与 L2 目标函数"]]}, "l2-logistic-email": {"tier": "high", "source": "透题课 2 · 录音 A (38:02–41:13 & 42:58–43:29) & 录音 D (12:29–17:29)", "cue": "老师两次点名第 42、45、46 页说「一定一定会出现」，强调完整算清三步及二维决策边界，复杂 e⁻ᶻ 值考卷会给。", "skip": "逻辑回归上的 L1、L2 系数正则化明确不考。", "slides": [["ch15_ml2_42", "ml2", 42, "ML 第 2 讲第 42 页：邮件垃圾分类得分、概率与阈值三步例算"], ["ch15_ml2_45", "ml2", 45, "ML 第 2 讲第 45 页（印刷 46）：二维决策边界 z＝0 例图"]]}, "l2-early-stopping": {"tier": "high", "source": "透题课 2 · 录音 A (41:25–42:58)", "cue": "老师点名必考区分参数与超参数，同时记牢英文名 Early Stopping，根据验证损失最低轮次趁早停训存档。", "slides": [["ch15_ml2_12", "ml2", 12, "ML 第 2 讲第 12 页：参数与超参数对照分类"], ["ch15_ml2_50", "ml2", 50, "ML 第 2 讲第 50 页：Early Stopping 验证损失最低轮次图"]]}, "l2-knn-distance": {"tier": "mid", "source": "透题课 2 · 录音 A (43:29–47:24)", "cue": "老师强调辨别 KNN 的邻居数 k 与 k-means 簇数，不考复杂应用，只需懂欧氏距离找最近 k 个邻居投票及 k 大小利弊。", "skip": "KNN 复杂应用与扩展变体明确不考。", "slides": [["ch16_ml2_56", "ml2", 56, "ML 第 2 讲第 56 页：KNN 按距离度量找最近邻与多数投票"], ["ch16_ml2_60", "ml2", 60, "ML 第 2 讲第 60 页：超参数 k 过小易受噪、过大糊边界"]]}, "l2-tree-gini": {"tier": "mid", "source": "透题课 2 · 录音 A (47:24–48:45)", "cue": "老师点名 Gini 页「很重要请你理解」，又口报第 82 页强调可以不背所有参数，但必懂 max_depth 最大深度与优缺点权衡。", "skip": "除 max_depth 外不必死背决策树全套参数。", "slides": [["ch16_ml2_73", "ml2", 73, "ML 第 2 讲第 73 页：Gini impurity 基尼不纯度与分裂选择"], ["ch16_ml2_81", "ml2", 81, "ML 第 2 讲第 81 页（印刷 82）：max_depth 与树深控制"]]}, "l2-supervised-families": {"tier": "mid", "source": "透题课 2 · 录音 A (48:45–51:50)", "cue": "老师交代随机森林只考它与决策树联系，朴素贝叶斯与 SVM 只认它们属传统有监督（非深度学习）分类或回归模型。", "skip": "提升方法（Boosting）完全不考，随机森林实现及 SVM/朴素贝叶斯原理跳过。", "slides": [["ch16_ml2_84", "ml2", 84, "ML 第 2 讲第 84 页：Random Forest 聚合多棵决策树"], ["ch16_ml2_95", "ml2", 95, "ML 第 2 讲第 95 页：有监督传统模型定位（SVM 与 Naive Bayes）"]]}}}</script><script type="application/json" id="cdt502-en-practice">{"data-code": {"prompt": "A commuter survey codes travel mode as 1 = subway, 2 = bus, and 3 = walk. Which data type does this column represent?", "options": ["Quantitative data, because the column stores integers", "Qualitative data, because each number labels a travel mode", "Both quantitative and qualitative, because numbers record travel categories", "Cannot be classified yet without knowing how many commuters chose each mode"], "hint": "Map code 2 back to its travel mode, then check whether 2 - 1 measures a meaningful numeric difference.", "zhCue": "题干：用 1/2/3 编码地铁、巴士、步行，问这一列属哪类数据（qualitative = 定性，quantitative = 定量）。", "enAnswer": "B. Qualitative data, because each number labels a travel mode."}, "flow-five-v": {"prompt": "A bus operator combines smart-card tap records with station photos, spots several duplicate tap entries, and dispatches extra buses based on passenger demand to cut queues. Select TWO correct matches.", "options": ["Combining smart-card records with photos illustrates Variety.", "Spotting duplicate tap records illustrates Velocity.", "Dispatching extra buses to cut queues illustrates Value.", "Scheduling buses from tap records illustrates Volume."], "hint": "Separate the mix of data formats, data accuracy/trustworthiness, and the real-world benefit achieved.", "zhCue": "关键词：Variety = 多样性，Velocity = 速度，Veracity = 可信度，Value = 价值，Volume = 规模。", "enAnswer": "A and C (Variety for mixed formats; Value for reducing queues)."}, "l2-data-verify": {"prompt": "Each respondent receives a unique survey ID and rates satisfaction from 1 to 5. The exported table contains one rating of 9 and two rows sharing ID K32. What should you do first before computing summary statistics?", "options": ["Automatically cap 9 to 5 and delete both K32 rows.", "Check the original questionnaires and import logs to verify both the rating 9 and the two K32 rows.", "Include 9 in the average together with the other ratings.", "Keep both K32 rows as long as their ratings match."], "hint": "Rating 9 violates the valid 1–5 range, while duplicate ID K32 raises a record-identity question.", "zhCue": "关键词：unique ID = 唯一编号，rating 1–5 = 合法范围，duplicated = 重复导入；汇总前先核对原始记录。", "enAnswer": "B. Verify both anomalies against the original questionnaires and import logs."}, "stats-describe": {"prompt": "An analyst surveys 80 shops sampled across a city and reports only the turnover distribution and mean turnover of those 80 sampled shops. Which statement and reason are both correct?", "options": ["Descriptive statistics, because the conclusions cover only the surveyed shops", "Descriptive statistics, because shop turnover is quantitative data", "Inferential statistics, because the 80 shops are only part of the city", "Inferential statistics, because the records were used to calculate a mean"], "hint": "Check which group of shops the report actually draws conclusions about.", "zhCue": "关键词：descriptive = 描述已有样本，inferential = 由样本推论总体；盯住结论说的是那 80 家还是全市。", "enAnswer": "A. Descriptive statistics, because the conclusions cover only the surveyed shops."}, "flow-chart-purpose": {"prompt": "A community centre records visitor stay durations. Based on the intervals and counts in the figure, which chart type is shown?", "options": ["Scatter plot", "Heatmap", "Histogram", "Box plot"], "hint": "Notice the adjacent numeric intervals on the horizontal axis and bar heights showing visitor counts.", "zhCue": "读图提示：横轴是连续区间（0-2, 2-4, 4-6），柱子紧挨着表示各区间人数。", "enAnswer": "C. Histogram."}, "stats-mode": {"prompt": "Waiting times for five passengers are 19, 7, 4, 8, and 7 minutes. Find the mode (in minutes).", "fieldLabels": ["Mode (minutes)"], "placeholder": "Enter a number", "hint": "Count how many times each value appears.", "zhCue": "题干：五位乘客等车时间 19, 7, 4, 8, 7 分钟；mode = 众数（出现次数最多的数）。", "enAnswer": "Mode = 7 minutes."}, "stats-box": {"prompt": "Read the box plot below. Find the 75th percentile of these scores.", "fieldLabels": ["75th percentile (score)"], "placeholder": "Enter a number", "hint": "Track which direction scores increase along the horizontal axis, then locate the right edge of the box (Q3).", "zhCue": "读图提示：75th percentile = 上四分位数 Q3，对应箱体右边界（箱中线是中位数 Q2，左须右须为极值）。", "enAnswer": "82 points (upper quartile Q3 = right edge of the box)."}, "flow-prob-source": {"prompt": "Three people estimate whether the bus will be late: Person A judges 30% from live traffic; Person B finds 15 of the past 50 trips were late (15/50); Person C draws from 10 equally likely scenario cards where 3 say late (3/10). Match A, B, and C to their probability types.", "options": ["Subjective, classical, empirical", "Empirical, subjective, classical", "Subjective, empirical, classical", "All three use empirical probability"], "hint": "Distinguish personal judgment, observed historical frequency, and equally likely theoretical outcomes.", "zhCue": "关键词：subjective = 主观经验判断，empirical = 历史实测次数占比，classical = 等可能结果计数。", "enAnswer": "C. Subjective, empirical, classical."}, "prob-event": {"prompt": "A fair six-sided die is rolled once (outcomes 1 to 6). Let event M be \"rolling a number less than 3\". Select ALL correct statements.", "options": ["Rolling a 5 is one possible outcome in the sample space.", "Because 3 is not in event M, 3 is not in the sample space either.", "Event M consists of exactly {1, 2}.", "Rolling any even number makes event M occur."], "hint": "First list all six outcomes in the sample space, then pick those strictly below 3.", "zhCue": "关键词：sample space = 样本空间（全部 1-6），event = 事件；less than 3 不包含 3，even = 偶数。", "enAnswer": "A and C."}, "flow-condition-two-ways": {"prompt": "Product A: 30% of visitors open the page, and 60% of page-openers place an order. Find the probability that a visitor does both.<br>Product B: Out of 100 visitors, 50 open the page and 20 both open and order. Given a visitor opened the page, find the probability they place an order.", "fieldLabels": ["Product A: P(open and order)", "Product B: P(order | open)"], "placeholder": "Decimal, fraction, or %", "hint": "Circle the base group for each question: all visitors vs. only the 50 page-openers.", "zhCue": "甲从全体里先选打开再选下单（乘法法则）；乙已知打开页面的 50 人中有 20 人下单（条件概率分母为 50）。", "enAnswer": "Product A: 18% (0.18); Product B: 40% (0.4)."}, "event-independent": {"prompt": "Events A and B are independent. Given P(A) = 0.3 and P(B) = 0.8, find the exact probability P(A ∩ B) that both events occur.", "fieldLabels": ["P(A ∩ B)"], "placeholder": "Decimal, fraction, or %", "hint": "When A and B are independent, knowing A happened leaves P(B) unchanged; multiply P(A) by P(B).", "zhCue": "关键词：independent = 相互独立；同时发生即 P(A)×P(B)。填小数、分数或百分数均可。", "enAnswer": "0.24 (or 24%)."}, "flow-three-models": {"prompt": "A service desk keeps three logs:<br>Task A: Inspect a fixed batch of 6 items independently with constant pass rate, counting how many pass.<br>Task B: Count arrivals during a fixed 30-minute window.<br>Task C: Measure the waiting time until the next arrival.<br>Arrivals occur one by one at a constant mean rate with independent counts in disjoint intervals. Match Tasks A, B, and C to their distributions.", "options": ["Poisson, Binomial, Exponential", "Binomial, Exponential, Poisson", "Binomial, Poisson, Exponential", "Binomial, Binomial, Exponential"], "hint": "Check what is recorded in each task: successes in n trials, count in a fixed time window, or waiting duration.", "zhCue": "甲：固定 6 次试验数成功次数；乙：固定半小时段数到达人次；丙：量等下一位的时长。", "enAnswer": "C. Binomial, Poisson, Exponential."}, "bern-moments": {"prompt": "A bulb is picked at random: defective = 1 (X = 1) with probability 25%, working = 0 (X = 0). Select P(X = 0), E[X], and Var(X) in order.", "options": ["(0.25, 0.75, 0.1875)", "(0.75, 0.25, 0.1875)", "(0.75, 0.25, 0.25)", "(0.75, 0.25, 0.0625)"], "hint": "Identify p = P(X = 1) first, then use P(X = 0) = 1 - p, E[X] = p, and Var(X) = p(1 - p).", "zhCue": "伯努利分布：坏记为 1 则 p = 0.25；要求依次选出 P(X=0)、期望 E[X]、方差 Var(X)。", "enAnswer": "B. (0.75, 0.25, 0.1875)."}, "flow-binom-three": {"prompt": "A fair coin is tossed independently 6 times. Step through the three boxes below to compute the probability of getting exactly 3 heads.", "fieldLabels": ["Step 1: Ways to order 3 chosen positions (e.g., 1, 2, 3)", "Step 2: Distinct 3-position combinations out of 6 tosses", "Step 3: Exact probability of getting 3 heads (C(6,3) × (1/2)^6)"], "placeholder": "Number or fraction", "hint": "First find 3! ways to list any fixed trio of positions, divide 6×5×4 by 3! to avoid double counting, then multiply by (1/2)^6.", "zhCue": "先算 3 个指定位置的排列数 3!，再用 6×5×4 除以它得组合数 C(6,3)，最后乘单组概率 (1/2)⁶。", "enAnswer": "Orderings = 6; Combinations = 20; Probability = 5/16 (0.3125)."}, "flow-poisson-exact-two": {"prompt": "Signals arrive at a constant average rate of 3 per hour with independent counts in disjoint intervals. Given e^(-1.5) ≈ 0.223130, find the probability of receiving exactly 2 signals in 30 minutes (round final probability to 4 decimal places).", "fieldLabels": ["Step 1: Observation duration in hours", "Step 2: Mean count λ for this window", "Step 3: P(X = 2) rounded to 4 decimal places"], "placeholder": "Number (final step: 4 decimals)", "hint": "Convert 30 minutes to hours first, scale λ to that window, then evaluate e^(-λ) × λ^2 / 2!.", "zhCue": "先把 30 分钟换成小时，再按时长乘每小时速率得 λ，最后代入泊松公式 P(X=2)＝e^(-λ)λ²/2!（最终保留四位小数）。", "enAnswer": "0.5 hours; λ = 1.5; P(X = 2) ≈ 0.2510."}, "uniform-area": {"prompt": "Travel time is uniformly distributed on [10, 30] minutes. Find the exact probability that a trip takes between 12 and 17 minutes.", "fieldLabels": ["P(12 ≤ X ≤ 17)"], "placeholder": "Decimal, fraction, or %", "hint": "Divide the target interval width (17 - 12) by the total support width (30 - 10).", "zhCue": "连续均匀分布 U[10, 30]：用所求区间宽度除以总区间宽度（面积比例）。", "enAnswer": "1/4 (or 0.25 / 25%)."}, "norm-params": {"prompt": "Random variable X follows N(80, 16). Identify the mean, variance, and standard deviation in order.", "options": ["(80, 4, 16)", "(80, 16, 4)", "(16, 80, 4)", "(80, 16, 16)"], "hint": "In N(μ, σ²), the second parameter is variance σ², not standard deviation σ.", "zhCue": "注意记号 N(μ, σ²)：第二项 16 是方差，标准差要开平方。", "enAnswer": "B. (80, 16, 4)."}, "flow-normal-intervals": {"prompt": "Commute duration is normally distributed with mean 40 minutes and standard deviation 4 minutes. Compare P(44 ≤ X ≤ 48) and P(36 ≤ X ≤ 48) using the empirical rule (68–95–99.7%). Which pair of calculations is correct?", "options": ["Both use 47.5% - 34%.", "First uses 47.5% - 34%; second uses 47.5% + 34%.", "First uses 47.5% + 34%; second uses 47.5% - 34%.", "Both use 47.5% + 34%."], "hint": "Mark 36, 40, 44, and 48 on the axis: 44 and 48 lie on the same side of 40, whereas 36 and 48 lie on opposite sides.", "zhCue": "均值 40、标准差 4：44 到 48 在均值同侧，用 47.5% 减 34%；36 到 48 跨过均值，两侧相加。", "enAnswer": "B. Same-side interval subtracts (47.5% - 34%); cross-mean interval adds (47.5% + 34%)."}, "flow-z-reverse": {"prompt": "A batch of parts has mean length 44 mm and standard deviation 6 mm. One part has z = -1.5. Find its signed deviation from the mean and its actual length.", "fieldLabels": ["Signed deviation (x - μ, in mm)", "Actual length x (in mm)"], "placeholder": "Enter a number", "hint": "Convert -1.5 standard deviations into millimetres first via z × σ, then add to the mean μ = 44.", "zhCue": "先用 z×σ 算出偏离均值多少毫米（带负号），再加回均值 44 mm。", "enAnswer": "-9 mm deviation; 35 mm length."}, "flow-z-standard-normal": {"prompt": "Part diameter X (in mm) follows N(24, 4). Each diameter is standardized into Z using this distribution's mean and standard deviation. Select the distribution of Z and the Z-value for X = 21 mm.", "options": ["N(0, 4), -1.5", "N(0, 1), +1.5", "N(0, 1), -0.75", "N(0, 1), -1.5"], "hint": "Standard deviation σ = √4 = 2 mm; standardized scores always follow N(0, 1).", "zhCue": "标准正态分布恒为 N(0, 1)；注意分母是标准差 √4＝2，不是方差 4。", "enAnswer": "D. N(0, 1), z = -1.5."}, "flow-exp-mean": {"prompt": "Trucks arrive at a loading bay at an average rate of 5 per hour, and waiting time until the next truck follows an exponential distribution. Find the mean waiting time in minutes.", "fieldLabels": ["Mean waiting time (minutes)"], "placeholder": "Enter a number", "hint": "Compute mean wait in hours (1 / λ) first, then multiply by 60 to convert to minutes.", "zhCue": "每小时平均到 5 台，平均等待 1/5 小时，题问的是多少分钟。", "enAnswer": "12 minutes."}, "flow-exp-interval": {"prompt": "Trucks arrive at an average rate of 3 per hour (exponential waiting time). Given e^(-1) ≈ 0.367879 and e^(-3) ≈ 0.049787, find the probability that the next truck arrives between 20 and 60 minutes after waiting starts (round final probability to 4 decimal places).", "fieldLabels": ["Step 1: λt at 20 minutes", "Step 2: λt at 60 minutes", "Step 3: P(20 min ≤ T ≤ 60 min) to 4 decimals"], "placeholder": "Number (final step: 4 decimals)", "hint": "Convert 20 and 60 minutes into hours (1/3 and 1 hour), then use F(60) - F(20).", "zhCue": "先把 20 和 60 分钟折算成小时乘速率 3 得 λt；区间概率用 F(60) 减 F(20)，最后一步再四舍五入。", "enAnswer": "λt = 1 and 3; P = 0.3181."}, "l2-sampling-design-steps": {"prompt": "A library wants to estimate the mean satisfaction score (1 to 5) of students who borrowed books this term. The loan system exports one row per checkout, so frequent borrowers appear multiple times. Write the 5 sampling design steps in order in English, and explain how to build the sampling frame from the loan records.", "fieldLabels": ["Write your 5-step English response"], "placeholder": "1. Target population... 2. Sampling frame (deduplicated)... 3. Sampling method... 4. Sample size... 5. Data collection...", "hint": "List the five ordered steps: target population, deduplicated sampling frame (one entry per eligible student), sampling method, sample size, and data collection.", "zhCue": "Part E 英文简答题：按顺序写目标总体、去重后的抽样框（按人头每人一条）、抽样方法、样本量、收集评分。下面范答已给出英文模板。", "enAnswer": "Target population: all students who borrowed books this term. Sampling frame: deduplicated list (one row per student). Method: simple random sampling. Set sample size by desired precision & resources. Collect 1–5 ratings from selected students."}, "l2-sampling-interval": {"prompt": "A factory numbers 840 parts from 1 to 840 and needs a systematic random sample of 60 parts. The random start in the first block is part #9. Find the sampling interval k and the ID of the 4th selected part.", "fieldLabels": ["Sampling interval k", "ID of the 4th selected part"], "placeholder": "Enter an integer", "hint": "Divide population size (840) by target sample size (60); start counting from #9 as the 1st selected part.", "zhCue": "系统抽样间隔 k = 总体 840 ÷ 样本量 60；9 号算第 1 个，第 4 个加 3 次间隔。", "enAnswer": "Interval k = 14; 4th part = #51."}, "l2-sampling-quota-count": {"prompt": "A city has 2,400 registered volunteers and targets a quota sample of 120 people stratified by district and age. East District has 900 volunteers, including 360 aged 18–29. Proportional to their share of all registered volunteers citywide, how many 18–29 volunteers from East District should be interviewed?", "fieldLabels": ["Quota count (people)"], "placeholder": "Enter an integer", "hint": "Compute 360 / 2,400 first (not 360 / 900), then multiply by the target sample of 120.", "zhCue": "定额抽样比例按全市登记志愿者总人数 2,400 作分母（360÷2400×120），别误用东区 900 作分母。", "enAnswer": "18 people (360 / 2400 × 120)."}, "l2-sampling-clt-conditions": {"prompt": "Individual hospital waiting times follow a right-skewed population distribution with finite, non-zero variance. Researchers draw repeated random samples of a fixed size n and record each sample's mean waiting time. Select TWO correct statements.", "options": ["When observations within each sample are i.i.d. and sample size n is large enough, CLT implies the distribution of sample means is approximately normal.", "Taking very many samples guarantees the sample mean distribution is approximately normal even when each sample has only n = 2 observations.", "Checking the sample-size condition refers to n, the number of observations in each sample.", "When sample size n is large enough, individual waiting times in the population become normally distributed."], "hint": "Separate \"number of observations per sample (n)\" from \"how many samples are drawn\", and distinguish the sample mean distribution from the raw population.", "zhCue": "CLT（中心极限定理）要求每批样本量 n 够大且独立同分布；分布变近似正态的是“各批均值”，原总体依然右偏。", "enAnswer": "A and C."}, "viz-dog-story-goal": {"prompt": "In the dog-breeds chart, each labelled point represents a breed plotted with composite score on the x-axis and public popularity on the y-axis; breeds in the bottom-right quadrant score high but have low popularity. Select the correct pairing of Story and Goal.", "options": ["Story: a dog silhouette marks each breed; Goal: plot composite score on the x-axis.", "Story: use AKC registration rankings; Goal: divide the chart into four quadrants.", "Story: high-score/low-popularity breeds stand out in the bottom-right; Goal: help readers spot overlooked breeds.", "Story: help readers choose overlooked breeds; Goal: display high scores in the bottom-right."], "hint": "Story is the comparison structured by the chart; Goal is what the audience uses that comparison to do.", "zhCue": "McCandless 四要素中，Story（概念/故事）指图中呈现出的对比关系，Goal（功能/目标）指读者看完能做什么决策。", "enAnswer": "C. Story = high-score/low-popularity contrast in bottom-right; Goal = help readers spot overlooked breeds."}, "viz-band-read": {"prompt": "Teams A and B recorded mean delivery times across hours. Looking at 10:00 on the plot, choose the correct interpretation of the mean estimates.", "figCaption": "Solid line: Group A; dashed line: Group B; grey vertical line marks 10:00. Shaded bands show 95% confidence intervals for the mean.", "options": ["Team A's line is higher, so Team A's mean estimate is less precise.", "Team B's line is lower, so Team B's mean estimate is more precise.", "Team A's line is higher and Team B's band is wider, so Team B's mean estimate is less precise.", "Team A's narrower band means 95% of individual Team A deliveries fall inside that band."], "hint": "At 10:00, read line height for the estimated mean, and read vertical band width for precision.", "zhCue": "看 10 点那条灰竖线：实线高表示甲平均用时更长；阴影带越宽表示均值估计越不精确（注意置信带针对的是“均值”，不是单笔订单）。", "enAnswer": "C. Team A has the higher mean; Team B has the wider CI band (less precise mean estimate)."}, "viz-pearson-read": {"prompt": "A customer survey heatmap reports Pearson r values with satisfaction: Wait Time is -0.84, and Visit Count is +0.42. Select the correct interpretation.", "options": ["Longer waits tend to go with higher satisfaction; Wait Time has the stronger linear correlation.", "Longer waits tend to go with lower satisfaction; Visit Count has the stronger linear correlation.", "Longer waits tend to go with lower satisfaction; Wait Time has the stronger linear correlation.", "Wait Time has a positive linear correlation with satisfaction, whereas Visit Count has a negative one."], "hint": "Read the sign (+ or -) for direction, then compare absolute distances |r| from 0 for strength.", "zhCue": "Pearson r：负号代表负相关（等越久越不满意）；强弱看离 0 多远（|-0.84| 大于 |0.42|）。", "enAnswer": "C. Longer waits go with lower satisfaction (negative r), and Wait Time has stronger correlation (|0.84| > |0.42|)."}, "l2-cluster-stop": {"prompt": "In one iteration of k-means, 12 observations are assigned to their nearest centroids and 1 observation switches clusters. Choose what to do next and the stopping condition.", "options": ["Stop immediately because only one observation changed cluster.", "Recompute each centroid from its updated cluster members, reassign to nearest centroids, and stop when no points change clusters.", "Increase to k + 1, re-initialize randomly, and stop once a new cluster forms.", "Keep old centroids and stop whenever at least one observation stays in its cluster."], "hint": "Compare this iteration's cluster assignments against the previous iteration; any change requires updating centroids.", "zhCue": "题干：这一轮有 1 个点换了簇，问下一步和停止条件（stop when no points change clusters = 整轮无人换组才停）。", "enAnswer": "B. Update centroids, reassign points, and stop when no points change clusters."}, "l2-cluster-cut": {"prompt": "The dendrogram below shows agglomerative hierarchical clustering for five stations. Cutting horizontally at dissimilarity threshold 3, choose the resulting clusters and their members.", "figCaption": "Dashed horizontal line marks dissimilarity threshold 3.", "options": ["{A, B, C, D, E}", "{A, B}, {C, D, E}", "{A}, {B}, {C, D}, {E}", "{A, B}, {C, D}, {E}"], "hint": "Count how many vertical branches cross the dashed line at height 3, and trace each down to its leaves.", "zhCue": "顺着高度 3 的虚线找交点，有几根竖枝被切断就分几簇，再顺枝往下读出站点字母。", "enAnswer": "D. {A, B}, {C, D}, {E}."}, "l2-cluster-density-read": {"prompt": "An environmental map shows dense regions of closely packed monitoring points separated by sparse scatter. You want to group clusters by regions where points pack densely. Select the most suitable method.", "options": ["K-means clustering", "Linear regression", "DBSCAN", "Supervised classification"], "hint": "Look at the criterion specified in the prompt: grouping by high local point density.", "zhCue": "按点聚集的密度（dense regions）来成簇并把稀疏零散点当噪声，对应哪个算法。", "enAnswer": "C. DBSCAN."}, "l2-itemset-threshold-read": {"prompt": "A shop has 8 transactions, and 7 of them contain both Rice Ball and Tea. The minimum support threshold is 0.875. Select the support of {Rice Ball, Tea} and whether it is frequent.", "options": ["0.700, frequent", "0.875, infrequent", "0.875, frequent", "0.0875, infrequent"], "hint": "Compute 7 / 8 = 0.875 and compare against minimum support >= 0.875.", "zhCue": "支持度 support = 同含项订单数 ÷ 总订单数 = 7/8；达到或等于阈值（≥）就算频繁（frequent）。", "enAnswer": "C. 0.875, frequent."}, "l2-itemset-subsets": {"prompt": "In the same transaction database with minimum support 25%, {Tea, Biscuit, Apple} has support 25% and {Tea, Milk} has support 20%. Select TWO statements that must be true.", "options": ["{Tea, Biscuit} is frequent.", "{Tea, Milk, Biscuit} is frequent.", "{Milk} is infrequent.", "{Tea, Milk, Apple} is infrequent."], "hint": "Check whether each option removes items from a frequent set (support stays >= 25%) or adds items to an infrequent set (support stays <= 20%).", "zhCue": "先验性质（Apriori）：频繁项集的子集必频繁（删项支持度只升不降）；不频繁项集的超集必不频繁（加项支持度只降不升）。单项 {Milk} 不能倒推。", "enAnswer": "A and D."}, "l2-ml-task-labels": {"prompt": "A bus company logs trip records. Select TWO tasks that use supervised learning.", "options": ["Predict the next bus's travel duration in minutes using historical trip features and recorded actual durations.", "Group trips by similarity using only trip duration and passenger count without target labels.", "Predict whether the next bus will be on time using historical trip features and known on-time/late labels.", "Compress multiple trip metrics into fewer coordinates that preserve main variation."], "hint": "Check which options provide historical ground-truth target labels for the model to learn from.", "zhCue": "有监督学习（supervised learning）必须有历史已知目标答案（标签或已知实测值），无论是预测连续数值还是预测分类。", "enAnswer": "A and C (B is clustering; D is PCA dimensionality reduction)."}, "l2-ml-independent-split": {"prompt": "Support has 120 unique labelled emails. The plan allocates 70% to training, 10% to validation, and the rest to testing. The team wants to choose between two candidate models and then report performance on unseen emails. Select the proper workflow.", "options": ["Train on 84 emails, pick the model using 24 emails, and run final evaluation on 12 emails.", "Train on 84 emails, pick the model using 12 emails, and run final evaluation on those same 12 emails.", "Train on 84 emails, pick the model using a separate 12 validation emails, and run final evaluation on the held-out 24 test emails.", "Train on 84 emails, take 12 of those 84 to pick the model, and keep 24 for final evaluation."], "hint": "Find 10% (12) and 70% (84) of 120, keep training/validation/test strictly separate, and use validation to select the model.", "zhCue": "120×70%＝84 训练、120×10%＝12 验证挑模型、剩余 24 封独立测试；三份绝不混用，挑模型用验证集，最终评估用未见测试集。", "enAnswer": "C. Train on 84, validate on 12, test on held-out 24."}, "l2-ml-fit-behavior": {"prompt": "Two spam classifiers use the same training set and an independent test set from the same source. Model A misses obvious general rules and performs poorly on both sets. Model B memorizes random words in the training emails, scoring high on training but poorly on test. Diagnose Model A and Model B.", "options": ["Model A overfits; Model B underfits.", "Model A underfits; Model B overfits.", "Both models underfit.", "Model A fits well; Model B overfits."], "hint": "Compare whether each model learned the main training signal and whether training accuracy holds on unseen test data.", "zhCue": "甲（两头都错）没学进主规律＝欠拟合 underfit；乙（训练准、测试差）背下训练噪声＝过拟合 overfit。", "enAnswer": "B. Model A underfits; Model B overfits."}, "l2-ml-pca-output": {"prompt": "A nursery records seedling height and leaf width (taller seedlings tend to have wider leaves). After PCA keeping only the first principal component (PC1), what does each seedling receive?", "options": ["Keep original height and discard leaf width.", "A cluster ID based on similarity of height and leaf width.", "One new coordinate along the direction of greatest variance, determined jointly by height and leaf width.", "Both original measurements plus one predicted class label."], "hint": "With one principal component kept, each observation is represented by a single projected coordinate built from both original features.", "zhCue": "PCA 降维只保留 PC1 时：每棵苗得到 1 个新坐标，且高度和叶宽共同参与线性投影（不是直接删掉其中一列，也不是聚类号）。", "enAnswer": "C. One new coordinate along maximum variance built from both features."}, "l2-deep-shared-filter": {"prompt": "To detect tiny cracks along glass edges, a CNN applies the exact same filter across different positions of a photo. Name this principle of reusing the same filter weights across locations.", "fieldLabels": ["English term"], "placeholder": "Enter exact English term (e.g., ... sharing)", "hint": "Think of the two-word term describing how different image patches reuse identical filter parameters.", "zhCue": "CNN 用同一个卷积核扫描照片不同位置（共用同一套参数/权重）。注意本题请用英文填两词术语。", "enAnswer": "weight sharing (or parameter sharing)."}, "l2-deep-weighted-output": {"prompt": "Using the three values in the table below, compute the attention weighted output under Weight Set 1, then recompute under Weight Set 2.", "tableHtml": "<div class=\"table-frame\"><table><caption>Both weight sets share the same values<\/caption><thead><tr><th scope=\"col\">Position<\/th><th scope=\"col\">Value<\/th><th scope=\"col\">Weight Set 1<\/th><th scope=\"col\">Weight Set 2<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">A<\/th><td>12<\/td><td>0.50<\/td><td>0.25<\/td><\/tr><tr><th scope=\"row\">B<\/th><td>8<\/td><td>0.25<\/td><td>0.50<\/td><\/tr><tr><th scope=\"row\">C<\/th><td>4<\/td><td>0.25<\/td><td>0.25<\/td><\/tr><\/tbody><\/table><\/div>", "fieldLabels": ["Output under Weight Set 1", "Output under Weight Set 2"], "placeholder": "Enter a number", "hint": "Multiply Value × Weight row by row, then sum all three products for each set.", "zhCue": "注意力加权输出：逐行计算「数值×权重」然后全部相加。第一组与第二组只换了 A 和 B 的权重。", "enAnswer": "Set 1 = 9; Set 2 = 8."}, "l2-linear-prediction": {"prompt": "A delivery model predicts travel time y_hat = 5 + 3*x_1 + 2*x_2 (in minutes), where x_1 is distance (km) and x_2 is parcel count. For an order of 4 km with 2 parcels, compute the predicted delivery time (in minutes).", "fieldLabels": ["Predicted time (minutes)"], "placeholder": "Enter a number", "hint": "Multiply each feature by its weight, then add the intercept/bias 5 once.", "zhCue": "直接代入线性预测公式 y_hat = 5 + 3×4 + 2×2 即可。", "enAnswer": "21 minutes."}, "l2-linear-error-table": {"prompt": "Using the four actual and predicted delivery times below, compute MAE, MSE, and RMSE.", "tableHtml": "<div class=\"table-frame\"><table><caption>Delivery times (minutes)<\/caption><thead><tr><th scope=\"col\">Order<\/th><th scope=\"col\">Actual<\/th><th scope=\"col\">Predicted<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">1<\/th><td>13<\/td><td>15<\/td><\/tr><tr><th scope=\"row\">2<\/th><td>22<\/td><td>18<\/td><\/tr><tr><th scope=\"row\">3<\/th><td>16<\/td><td>12<\/td><\/tr><tr><th scope=\"row\">4<\/th><td>20<\/td><td>20<\/td><\/tr><\/tbody><\/table><\/div>", "fieldLabels": ["MAE (minutes)", "MSE (minutes²)", "RMSE (minutes)"], "placeholder": "Enter a number", "hint": "Compute the four errors (Actual - Predicted: -2, 4, 4, 0), take absolute values for MAE, squares for MSE, and √MSE for RMSE.", "zhCue": "四笔误差先做差（实测-预测：-2, 4, 4, 0）：MAE 取绝对值平均，MSE 取平方平均，RMSE 对 MSE 开平方。", "enAnswer": "MAE = 2.5 min; MSE = 9 min²; RMSE = 3 min."}, "l2-gradient-update": {"prompt": "A delivery-time model updates its weights opposite to the loss gradient, and the team compares different learning rates for step size. Select the training algorithm and the role of the learning rate.", "options": ["Gradient descent; learning rate controls the size of each weight update.", "Gradient descent; learning rate sets the number of training epochs.", "Early stopping; learning rate controls the size of each weight update.", "Early stopping; learning rate picks which batch of data is used."], "hint": "Match moving opposite the gradient to the optimization algorithm, and check what the learning rate multiplies.", "zhCue": "顺着梯度反方向更新权重 = 梯度下降（gradient descent）；学习率（learning rate）控制每次更新走多大步长。", "enAnswer": "A. Gradient descent; learning rate controls update step size."}, "l2-tail-batch": {"prompt": "Another training run has 26 examples with a maximum batch size of 6. Keeping the final smaller tail batch, each batch triggers one weight update. How many updates occur in one epoch?", "fieldLabels": ["Updates per epoch"], "placeholder": "Enter an integer", "hint": "Four full batches use 24 examples; check whether the remaining 2 examples form one extra update.", "zhCue": "总共 26 条样本、每批最多 6 条、保留尾批：24 条分成 4 个满批，余下 2 条单算第 5 批。", "enAnswer": "5 updates per epoch."}, "l2-elastic-objective": {"prompt": "A linear model has training MSE = 2 and two feature weights -1 and 2 (already on training scale). Its Elastic Net objective is J = MSE + λ × [r × L1 + (1 - r) × L2], where L1 = |w1| + |w2| and L2 = w1² + w2². With λ = 1 and r = 0.25, compute J.", "fieldLabels": ["Objective J"], "placeholder": "Number or decimal", "hint": "Compute L1 = |-1| + |2| = 3 and L2 = (-1)² + 2² = 5, blend with r = 0.25 and (1 - r) = 0.75, then add MSE = 2.", "zhCue": "先算 L1 = |-1|+|2|＝3、L2 = (-1)²+2²＝5，按比例 r=0.25 与 1-r=0.75 加权后乘 λ=1，再加上 MSE=2。", "enAnswer": "J = 6.5."}, "l2-logistic-email": {"prompt": "A spam classifier uses suspicious word count x_1 and link count x_2 with weights w_1 = 1, w_2 = 2, and bias b = -3. An email has x_1 = 2 and x_2 = 1. Given σ(-1) = 0.269, σ(0) = 0.500, and σ(1) = 0.731, compute score z = b + w_1*x_1 + w_2*x_2, probability p = σ(z), and predicted class (1 if p >= 0.75 else 0).", "fieldLabels": ["Step 1: Linear score z", "Step 2: Spam probability p", "Step 3: Predicted class (0 or 1)"], "placeholder": "Enter a number", "hint": "Compute z first, look up σ(z) from the given values, then compare p against threshold 0.75.", "zhCue": "先算线性得分 z＝−3+1×2+2×1，再查题给的 σ(z) 得概率 p，最后和阈值 0.75 比较得出 0 或 1。", "enAnswer": "z = 1; p = 0.731; predicted class = 0 (below 0.75 threshold)."}, "l2-early-stopping": {"prompt": "A spam classifier trains for 3 epochs: training loss drops every epoch, while validation loss is 0.54, 0.38, and 0.43. Training halts once validation performance stops improving and keeps the Epoch 2 weights. Name this training rule in English.", "fieldLabels": ["English term"], "placeholder": "Enter exact English term (2 words)", "hint": "Think of the two-word training rule that halts training based on validation loss.", "zhCue": "验证集损失在第 2 轮降到最低后第 3 轮反弹回升，于是提前结束训练并保留第 2 轮权重。请写出该规则的两词英文名称。", "enAnswer": "early stopping."}, "l2-knn-distance": {"prompt": "Classify a target email at (1, 1) using KNN (Euclidean distance, k = 3 majority vote, coordinates = suspicious words, links). Select the 3 nearest neighbors and the predicted class.", "tableHtml": "<div class=\"table-frame\"><table><caption>Four labelled emails<\/caption><thead><tr><th scope=\"col\">Email<\/th><th scope=\"col\">Coordinates<\/th><th scope=\"col\">Actual class<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">D<\/th><td>(5, 1)<\/td><td>Normal<\/td><\/tr><tr><th scope=\"row\">C<\/th><td>(0, 3)<\/td><td>Spam<\/td><\/tr><tr><th scope=\"row\">A<\/th><td>(1, 0)<\/td><td>Normal<\/td><\/tr><tr><th scope=\"row\">B<\/th><td>(3, 1)<\/td><td>Spam<\/td><\/tr><\/tbody><\/table><\/div>", "options": ["A, B, D (Normal)", "B, C, D (Spam)", "A, B, C (Spam)", "A, C, D (Normal)"], "hint": "Compare squared Euclidean distances from (1, 1) to each email first, then count votes among the closest k = 3.", "zhCue": "待判点 (1, 1)：先算到 D、C、A、B 的距离平方 (Δx)²+(Δy)² 找最近的 3 封，再按这 3 封里少数服从多数投票。", "enAnswer": "C. Neighbors A, B, C predict Spam (2 Spam, 1 Normal)."}, "l2-tree-gini": {"prompt": "In a classification tree, Node A has 6 Class A and 2 Class B cases, while Node B has 4 Class A and 4 Class B cases. Compute Node A's Class A proportion p_A, Node A's Gini impurity, and Node B's Gini impurity (using Gini = 1 - sum of squared class proportions).", "fieldLabels": ["Node A: Class A proportion p_A", "Node A: Gini impurity", "Node B: Gini impurity"], "placeholder": "Decimal or fraction", "hint": "Sum total cases inside each node separately (8 in A, 8 in B), square the two class proportions, and subtract from 1.", "zhCue": "基尼不纯度 Gini = 1 - (p_A² + p_B²)，分母是各自结点内的总样本数（甲 6+2=8，乙 4+4=8）。", "enAnswer": "p_A = 0.75; Gini(A) = 0.375; Gini(B) = 0.5."}, "l2-supervised-families": {"prompt": "Each model below learns from labelled training data. Select ALL correct statements about model families and tasks.", "options": ["Using Naive Bayes to classify emails as normal or spam is traditional supervised classification.", "Coding email classes as 0 and 1 turns logistic regression spam detection into numeric regression.", "Using an SVM on labelled photos to predict cat vs. dog is traditional supervised classification.", "A decision tree leaf outputting a predicted house price represents a regression task."], "hint": "Check whether the target output is a discrete category (even when coded 0/1) or a continuous numeric quantity.", "zhCue": "区分分类与回归看输出本质：0/1 编码依然代表类别（分类），房价是连续数值（回归）；朴素贝叶斯和 SVM 都属传统有监督学习。", "enAnswer": "A, C, and D."}}</script><div class="quick-jump-modal" id="quick-jump-modal" role="dialog" aria-modal="true" aria-labelledby="qj-title" hidden><div class="qj-dialog"><div class="qj-head"><h2 id="qj-title">快速跳转（章 / 考点 / 模拟题）</h2><button type="button" class="qj-close" id="qj-close" aria-label="关闭快速跳转">关闭</button></div><input type="search" id="qj-input" class="qj-input" placeholder="输入关键词：如 A12、DBSCAN、Q1、梯度、回归..." aria-label="搜索章节、考点或模拟题" autocomplete="off"><p class="qj-hint">快捷键 <code>/</code> 或 <code>Ctrl+K</code> 打开，<code>↑↓</code> 选择，<code>Enter</code> 跳转</p><div id="qj-list" class="qj-list" role="listbox"></div></div></div><script>function setupEnglishMock(numeric, normalizedTerm) {
   const view = document.getElementById('english-mock');
   const paper = view.querySelector('#mock-paper');
   const summary = view.querySelector('#mock-result');
@@ -12786,6 +13034,53 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
     return step.querySelector('h4[id]')?.id || step.querySelector('form.question[id]')?.id || step.closest('.reading-chapter')?.id;
   }
 
+  let cuePayloadCache = null;
+  let activePriorityFilter = 'all';
+  const tierShort = { high: '重', mid: '常', light: '速' };
+  const tierNames = { high: '必考重头', mid: '常规必拿', light: '轻考速扫' };
+
+  function getCuePayload() {
+    if (cuePayloadCache) return cuePayloadCache;
+    const el = document.getElementById('cdt502-cue-data');
+    if (!el) return null;
+    try { cuePayloadCache = JSON.parse(el.textContent); } catch { return null; }
+    return cuePayloadCache;
+  }
+
+  function applyPriorityFilter(filter) {
+    const next = (filter === 'high' || filter === 'core') ? filter : 'all';
+    activePriorityFilter = next;
+    const payload = getCuePayload();
+    const chaptersMeta = payload?.chapters || {};
+    let visibleCount = 0;
+    for (const ch of studyChapters) {
+      const tier = ch.dataset.examTier || chaptersMeta[ch.id]?.tier || 'mid';
+      const show = next === 'all' || (next === 'high' ? tier === 'high' : tier !== 'light');
+      ch.hidden = !show;
+      if (show) visibleCount++;
+      const navLink = document.querySelector(`.rail nav a[data-nav="${ch.id}"]`);
+      if (navLink) navLink.dataset.filteredOut = show ? 'false' : 'true';
+    }
+    for (const btn of document.querySelectorAll('.priority-filter-bar [data-priority-filter]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.priorityFilter === next));
+    }
+    const note = document.getElementById('priority-filter-note');
+    if (note) {
+      note.hidden = next === 'all';
+      const msg = note.querySelector('span');
+      if (msg) {
+        msg.textContent = next === 'high'
+          ? `当前只看「必考重头」${visibleCount} 章（已略过 8 章常规与轻考；点目录隐藏章会自动恢复全览）`
+          : `当前显示「必考 + 常规」${visibleCount} 章（已略过 3 章轻考；点目录隐藏章会自动恢复全览）`;
+      }
+    }
+    for (const chip of document.querySelectorAll('#guide-chapter-grid .guide-ch-chip')) {
+      const tier = chip.dataset.examTier || 'mid';
+      const show = next === 'all' || (next === 'high' ? tier === 'high' : tier !== 'light');
+      chip.dataset.filteredOut = show ? 'false' : 'true';
+    }
+  }
+
   function goToHash(shouldScroll = true) {
     let target;
     try {
@@ -12795,6 +13090,8 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       main.focus({ preventScroll: true });
       return;
     }
+    const targetChapter = target?.closest('.reading-chapter');
+    if (targetChapter?.hidden) applyPriorityFilter('all');
     const view = target?.closest('[data-view]') || views[0];
     const extra = target?.closest('.extra-practice');
     if (extra) extra.open = true;
@@ -13068,10 +13365,22 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
         const state = chWrong ? 'wrong' : (chDone === chForms.length && chForms.length ? 'done' : (chDone ? 'doing' : 'idle'));
         if (navLink) navLink.dataset.state = state;
 
+        const chMeta = getCuePayload()?.chapters?.[chapter.id];
         const chip = document.createElement('a');
         chip.className = 'guide-ch-chip';
         chip.href = '#' + chapter.id;
         chip.dataset.state = state;
+        if (chMeta) {
+          chip.dataset.examTier = chMeta.tier;
+          const show = activePriorityFilter === 'all' || (activePriorityFilter === 'high' ? chMeta.tier === 'high' : chMeta.tier !== 'light');
+          chip.dataset.filteredOut = show ? 'false' : 'true';
+          const tierEl = document.createElement('em');
+          tierEl.className = 'chip-tier';
+          tierEl.dataset.tier = chMeta.tier;
+          tierEl.textContent = tierShort[chMeta.tier] || '常';
+          tierEl.title = (chMeta.tierLabel || '') + ' · ' + (chMeta.timeHint || '');
+          chip.append(tierEl);
+        }
         const num = document.createElement('b');
         num.textContent = String(idx + 1).padStart(2, '0');
         const label = document.createElement('span');
@@ -13578,11 +13887,15 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       }
       return;
     }
+    if (button.dataset.priorityFilter) {
+      applyPriorityFilter(button.dataset.priorityFilter);
+      return;
+    }
     if (button.dataset.miniToggle !== undefined) {
       const pack = button.closest('.mini-practice');
       const collapsed = pack.classList.toggle('mini-collapsed');
       button.setAttribute('aria-expanded', String(!collapsed));
-      button.textContent = collapsed ? '本节巩固小练（选做 · 6 小时模式默认折叠，答错自动展开）' : '收起本节巩固小练';
+      button.textContent = collapsed ? '选做巩固小练（随堂答对可直接跳过 · 答错自动展开）' : '收起本节巩固小练';
       return;
     }
     if (button.dataset.setMode) {
@@ -13600,7 +13913,7 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       for (const el of document.querySelectorAll('#mixed [data-express="extra"]')) {
         el.style.display = showAllMixed ? 'block' : '';
       }
-      button.textContent = showAllMixed ? '仅保留 16 题高频陷阱（6 小时模式）' : '展开全部 52 题混合自测';
+      button.textContent = showAllMixed ? '仅保留 16 题高频陷阱（6 小时主线）' : '展开其余 36 题扩展练习（非必做，时间紧跳过）';
       renderOverview();
       return;
     }
@@ -13631,34 +13944,47 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
     });
   }
   function mountProfessorCuesAndSlides() {
-    const cueEl = document.getElementById('cdt502-cue-data');
-    if (!cueEl) return;
-    let payload;
-    try { payload = JSON.parse(cueEl.textContent); } catch { return; }
-    const steps = payload?.steps || {};
-    const decks = payload?.decks || {};
-    const slidesBase = (payload?.slidesBase || 'slides').replace(/\/+$/, '');
+    const payload = getCuePayload();
+    if (!payload) return;
+    const steps = payload.steps || {};
+    const decks = payload.decks || {};
+    const slidesBase = (payload.slidesBase || 'slides').replace(/\/+$/, '');
     for (const step of document.querySelectorAll('#study .learning-step[data-check]')) {
       const checkId = step.dataset.check;
       const entry = steps[checkId];
       const explain = step.querySelector(':scope > .explain');
       if (!entry || !explain || explain.querySelector('.prof-cue')) continue;
 
+      const tier = entry.tier || 'mid';
       const cueBox = document.createElement('div');
       cueBox.className = 'prof-cue';
+      cueBox.dataset.tier = tier;
       const head = document.createElement('div');
       head.className = 'prof-cue-head';
+      const tierBadge = document.createElement('span');
+      tierBadge.className = 'tier-badge';
+      tierBadge.dataset.tier = tier;
+      tierBadge.textContent = tierNames[tier] || '常规必拿';
       const tag = document.createElement('span');
       tag.className = 'prof-cue-tag';
-      tag.textContent = '透题录音实证';
+      tag.textContent = '透题实证';
       const srcSpan = document.createElement('span');
       srcSpan.className = 'prof-cue-source';
       srcSpan.textContent = entry.source || '';
-      head.append(tag, srcSpan);
+      head.append(tierBadge, tag, srcSpan);
       const body = document.createElement('p');
       body.textContent = entry.cue || '';
       cueBox.append(head, body);
-      explain.append(cueBox);
+
+      if (entry.skip) {
+        const skipLine = document.createElement('p');
+        skipLine.className = 'prof-skip';
+        const strong = document.createElement('strong');
+        strong.textContent = '不考 / 别深究：';
+        skipLine.append(strong, entry.skip);
+        cueBox.append(skipLine);
+      }
+      explain.prepend(cueBox);
 
       const slides = Array.isArray(entry.slides) ? entry.slides : [];
       if (!slides.length) continue;
@@ -13666,7 +13992,11 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       drawer.className = 'ppt-drawer no-print';
       const summary = document.createElement('summary');
       const pageLabels = slides.map(([, , pg]) => '第 ' + pg + ' 页').join(' / ');
-      summary.textContent = '对应课件 PPT（共 ' + slides.length + ' 页：' + pageLabels + ' · 点击展开原页截图）';
+      summary.append('原课件 PPT 核对（共 ' + slides.length + ' 页：' + pageLabels + '）');
+      const optPill = document.createElement('span');
+      optPill.className = 'opt-pill';
+      optPill.textContent = '选看 · 已懂跳过';
+      summary.append(optPill);
       drawer.append(summary);
 
       const grid = document.createElement('div');
@@ -13701,6 +14031,150 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       }
       drawer.append(grid);
       explain.append(drawer);
+    }
+  }
+
+  function mountPriorityAndChapterGuidance() {
+    const payload = getCuePayload();
+    if (!payload) return;
+    const chaptersMeta = payload.chapters || {};
+    const skipMaster = Array.isArray(payload.skipMaster) ? payload.skipMaster : [];
+
+    for (const ch of studyChapters) {
+      const meta = chaptersMeta[ch.id];
+      if (!meta) continue;
+      ch.dataset.examTier = meta.tier;
+      const head = ch.querySelector(':scope > .chapter-head');
+      if (head && !head.querySelector('.chapter-scope-banner')) {
+        const banner = document.createElement('div');
+        banner.className = 'chapter-scope-banner';
+        banner.dataset.tier = meta.tier;
+
+        const top = document.createElement('div');
+        top.className = 'scope-top';
+        const badge = document.createElement('span');
+        badge.className = 'tier-badge';
+        badge.dataset.tier = meta.tier;
+        badge.textContent = meta.tierLabel || tierNames[meta.tier];
+        const tHint = document.createElement('span');
+        tHint.className = 'scope-time';
+        tHint.textContent = meta.timeHint || '';
+        top.append(badge, tHint);
+
+        const focusP = document.createElement('p');
+        focusP.className = 'scope-focus';
+        const fStrong = document.createElement('strong');
+        fStrong.textContent = '透题重点：';
+        focusP.append(fStrong, meta.focus || '');
+
+        const skipP = document.createElement('p');
+        skipP.className = 'scope-skip';
+        const sStrong = document.createElement('strong');
+        sStrong.textContent = '本章明确不考（直接跳过）：';
+        skipP.append(sStrong, meta.skip || '');
+
+        banner.append(top, focusP, skipP);
+        const modeBar = head.querySelector('.chapter-mode-bar');
+        if (modeBar) head.insertBefore(banner, modeBar);
+        else head.append(banner);
+      }
+
+      const navLink = document.querySelector(`.rail nav a[data-nav="${ch.id}"]`);
+      if (navLink && !navLink.querySelector('.toc-tier')) {
+        const em = document.createElement('em');
+        em.className = 'toc-tier';
+        em.dataset.tier = meta.tier;
+        em.textContent = tierShort[meta.tier] || '常';
+        em.title = (meta.tierLabel || '') + ' · ' + (meta.timeHint || '');
+        const countEl = navLink.querySelector('small[data-count]');
+        if (countEl) navLink.insertBefore(em, countEl);
+        else navLink.append(em);
+      }
+    }
+
+    for (const summary of document.querySelectorAll('#study .origin-note > summary')) {
+      if (summary.querySelector('.opt-pill')) continue;
+      const pill = document.createElement('span');
+      pill.className = 'opt-pill';
+      pill.textContent = '选读 · 已懂跳过';
+      summary.append(pill);
+    }
+
+    for (const h4 of document.querySelectorAll('#study [data-express-term="1"] > h4')) {
+      if (h4.querySelector('.term-req-pill')) continue;
+      const pill = document.createElement('span');
+      pill.className = 'term-req-pill';
+      pill.textContent = '必练 · Part C 英文拼写';
+      h4.append(pill);
+    }
+
+    const cockpit = document.getElementById('study-cockpit');
+    const nextCard = document.getElementById('guide-next-card');
+    if (cockpit && nextCard && !cockpit.querySelector('.priority-filter-bar')) {
+      const filterWrap = document.createElement('div');
+      filterWrap.className = 'priority-filter-wrap no-print';
+
+      const bar = document.createElement('div');
+      bar.className = 'priority-filter-bar';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', '按透题重点筛选章节');
+      const btns = [
+        ['all', '全部 16 章（默认顺序顺读）'],
+        ['high', '只看「必考重头」8 章（大题高分核心）'],
+        ['core', '「必考 + 常规」13 章（跳过 3 章轻考）'],
+      ];
+      for (const [val, txt] of btns) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'priority-filter-btn';
+        b.dataset.priorityFilter = val;
+        b.setAttribute('aria-pressed', String(val === 'all'));
+        b.textContent = txt;
+        bar.append(b);
+      }
+
+      const note = document.createElement('div');
+      note.id = 'priority-filter-note';
+      note.className = 'priority-filter-note';
+      note.hidden = true;
+      const noteText = document.createElement('span');
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'priority-reset-btn';
+      resetBtn.dataset.priorityFilter = 'all';
+      resetBtn.textContent = '切回全部 16 章';
+      note.append(noteText, resetBtn);
+
+      filterWrap.append(bar, note);
+
+      if (skipMaster.length) {
+        const skipDrawer = document.createElement('details');
+        skipDrawer.className = 'skip-master-drawer no-print';
+        const skipSum = document.createElement('summary');
+        skipSum.textContent = '两次透题明确不考清单（30+ 项避坑，看到直接跳过别浪费时间）';
+        skipDrawer.append(skipSum);
+
+        const skipGrid = document.createElement('div');
+        skipGrid.className = 'skip-master-grid';
+        for (const grp of skipMaster) {
+          const card = document.createElement('section');
+          card.className = 'skip-master-card';
+          const h4 = document.createElement('h4');
+          h4.textContent = grp.group || '';
+          const ul = document.createElement('ul');
+          for (const item of grp.items || []) {
+            const li = document.createElement('li');
+            li.textContent = item;
+            ul.append(li);
+          }
+          card.append(h4, ul);
+          skipGrid.append(card);
+        }
+        skipDrawer.append(skipGrid);
+        filterWrap.append(skipDrawer);
+      }
+
+      nextCard.insertAdjacentElement('afterend', filterWrap);
     }
   }
 
@@ -13876,10 +14350,13 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
     }
     for (const btn of document.querySelectorAll('[data-chapter-mode-toggle]')) {
       const on = nextMode === '12h';
+      const isLight = btn.closest('.reading-chapter')?.dataset.examTier === 'light';
       btn.setAttribute('aria-pressed', String(on));
       btn.textContent = on
         ? '已开恶补详讲（含全部拆步与多轮小练） · 切回 6 小时冲刺主线'
-        : '本章卡住了 · 切到恶补详讲（展开慢步拆解与多轮小练）';
+        : isLight
+          ? '本章属轻考速扫（看懂核心即走 · 仅真卡壳再开恶补详讲）'
+          : '本章卡住了 · 切到恶补详讲（展开慢步拆解与多轮小练）';
     }
     for (const guide of document.querySelectorAll('[data-pace-guide]')) {
       guide.hidden = guide.dataset.paceGuide !== nextMode;
@@ -14081,6 +14558,7 @@ aria-label="客流热力图。甲站 9 时浅色、12 时深色。乙站 9 时�
       head.append(bar);
     }
   }
+  mountPriorityAndChapterGuidance();
   applyStudyMode(initialMode());
   addEventListener('hashchange', () => goToHash());
   goToHash(Boolean(location.hash));
