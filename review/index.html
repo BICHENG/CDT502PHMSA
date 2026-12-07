@@ -523,15 +523,26 @@ body:not([data-enhanced]) :is(.check, .self-check, .normal-switches, .power-tool
   font-size: .88rem;
   line-height: 1.5;
 }
-.mnemonic {
+.key-rule {
   margin: .3rem 0 .65rem;
   padding: .5rem .75rem;
-  border-left: 4px solid #d97706;
-  background: #fff9eb;
+  border-left: 4px solid #2b59c3;
+  background: #f4f7fd;
   border-radius: 6px;
   font-size: .95rem;
   line-height: 1.55;
   color: #162238;
+}
+.key-rule strong { color: #1b3d8f; }
+.mnemonic {
+  margin: -.35rem 0 .65rem;
+  padding: .34rem .72rem;
+  border-left: 3px solid #d97706;
+  background: #fffbf2;
+  border-radius: 0 6px 6px 0;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: #4a3518;
 }
 .mnemonic strong { color: #9a4a04; }
 body[data-study-mode="12h"] .express-bridge,
@@ -947,10 +958,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="chapter-lead">这一节学三件事：怎么区分定性和定量数据、大数据的 5 个特征怎么认，以及数据表遇到越界值和重复编号怎么核查处理。</p></header>
 <div class="chapter-body"><section class="topic" id="data-kind" aria-labelledby="data-kind-title">
 <h3 id="data-kind-title">定性数据和定量数据</h3><div class="learning-step" data-check="data-code" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>能加减算差值是<strong>定量数据</strong>；只用来分类或当编号的，全算<strong>定性数据</strong>。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>数值大小和差值有实际意义（可做测量或计数运算）的是<strong>定量数据</strong>；仅用于分类或编号标识的是<strong>定性数据</strong>。</p>
 <p>比如通勤表里用 01 代表地铁、02 代表巴士，这些数字不能拿来相减，属于<strong>定性数据<span class="exam-term" lang="en">（qualitative data）</span></strong>。</p>
 <p>车费一栏记实付金额，30 港元比 20 港元多 10 港元，相减有实际意义，属于<strong>定量数据<span class="exam-term" lang="en">（quantitative data）</span></strong>。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>能加减算差值是<strong>定量数据</strong>；只用来分类或当编号的，全算<strong>定性数据</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>数值大小和差值有实际意义的是<strong>定量数据</strong>；仅用于分类或编号标识的是<strong>定性数据</strong>。</p>
 <p>比如通勤表里 01 代表地铁、02 代表巴士，编号只是类别代号，不能拿来加减，这一列属<strong>定性数据<span class="exam-term" lang="en">（qualitative data）</span></strong>。</p>
 <p>车费这列记录每人实付金额。30 港元比 20 港元多 10 港元，相减有明确的大小意义，属于<strong>定量数据<span class="exam-term" lang="en">（quantitative data）</span></strong>。</p>
 </div></div>
@@ -1114,7 +1125,8 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </form></template></section></section><section class="topic" id="five-v" aria-labelledby="five-v-title">
 <h3 id="five-v-title">大数据的五个特征</h3><div class="learning-step" data-check="data-big" data-express="extra">
 <div class="explain">
-<p class="mnemonic"><strong>口诀：</strong>五字记 <strong>big data（5V）</strong>：量（存不下）、速（传太快）、样（格式杂）、真（别记错）、值（能赚钱或省时）。</p>
+<p class="key-rule"><strong>要点：</strong>描述大数据看 5 个核心维度（<strong>big data 5V</strong>）：规模、速度、多样性、可信度与价值。</p>
+<p class="mnemonic"><strong>助记：</strong>量、速、样、真、值（Volume、Velocity、Variety、Veracity、Value）。</p>
 <p><strong>大数据<span class="exam-term" lang="en">（big data）</span></strong>是普通工具存不下或来不及处理的数据（如全网每笔地铁刷卡明细）。</p>
 <ul class="reading-list five-v-list" data-source-pages="l1:21–22">
 <li><strong>规模<span class="exam-term" lang="en">（Volume）</span></strong>指数据的总量，例如全网一年积存几亿条刷卡记录。</li>
@@ -1131,7 +1143,8 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 全港市民一年里每次乘地铁的费用明细</p><p class="reason">A 每乘一次记一条，覆盖全港一整年。B 每个站一年只留 12 条汇总，D 一共抽 1,000 笔，C 每名同学只占一条。比较的是记录有多少条，财富金额本身很大也只占一条。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-five-v" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>五字记 <strong>big data（5V）</strong>：量（存不下）、速（传太快）、样（格式杂）、真（别记错）、值（能赚钱或省时）。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>描述大数据常看 5 个核心维度（<strong>big data 5V</strong>）：规模、速度、多样性、可信度与价值。</p>
+<p class="mnemonic"><strong>助记：</strong>量、速、样、真、值（Volume、Velocity、Variety、Veracity、Value）。</p>
 <ul class="reading-list" data-source-pages="l1:21–22">
 <li><strong>规模<span class="exam-term" lang="en">（Volume）</span></strong>：数据总量太大，普通工具存不下，如全网一年几亿条地铁刷卡记录。</li>
 <li><strong>速度<span class="exam-term" lang="en">（Velocity）</span></strong>：到达与入库太快，如新刷卡明细要在 1 秒内处理。</li>
@@ -1264,11 +1277,11 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">D. 可信度</p><p class="reason">这句话的重点是记录的准确性，对应可信度。</p></div></details>
 </form></template></section></section><section class="topic" id="data-quality" aria-labelledby="data-quality-title">
 <h3 id="data-quality-title">数据质量与记录核查</h3><div class="learning-step" data-check="l2-data-verify" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>核查数据只抓两类错：<strong>越界<span class="exam-term" lang="en">（out of range）</span></strong>和<strong>重号<span class="exam-term" lang="en">（duplicate ID）</span></strong>；先查原始记录，能改就改，没法确认就标缺失或去重，最后记日志。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>核查数据重点抓两类错误：<strong>越界<span class="exam-term" lang="en">（out of range）</span></strong>和<strong>重号<span class="exam-term" lang="en">（duplicate ID）</span></strong>；先查原始记录，能改就改，没法确认就标缺失或去重，最后记日志。</p>
 <p>遇到超出合理量表的值（如 −3% 或 108%），回查原表；两条记录共用同一 <strong>unique ID</strong>，回查确认是否重复导入。</p>
 <p>英文越界句：<strong lang="en">The readings are out of range. Check the original records; correct them if confirmed, otherwise mark them as missing.</strong></p>
 <p>英文重号句：<strong lang="en">Two rows share the same ID. Check the original records; keep only one row if duplicate, or correct the ID if different.</strong></p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>查表只抓两类错：<strong>越界<span class="exam-term" lang="en">（out of range）</span></strong>和<strong>重号<span class="exam-term" lang="en">（duplicate ID）</span></strong>；先查原始记录，能改就改，没法确认就标缺失或去重，最后记日志。</p>
+<p class="key-rule"><strong>要点：</strong>查表重点抓两类错误：<strong>越界<span class="exam-term" lang="en">（out of range）</span></strong>和<strong>重号<span class="exam-term" lang="en">（duplicate ID）</span></strong>；先查原始记录，能确认就修正，无法确认就标缺失或去重，最后记日志。</p>
 <p>酒店请住客每人填一份 1 至 5 分的问卷，每份配唯一<strong>答卷编号<span class="exam-term" lang="en">（response ID）</span></strong>，统计前必须核对分数是否超界、每份答卷是否只计一次。</p>
 </div></div><div class="worked"><h4>满意度评分和答卷编号</h4><p>整理问卷时发现一条 0 分，还有两行都用了编号 R18。</p><ol><li>0 分超出 1 至 5 的范围。找到原问卷或录入记录，能确认本来填的是 4 分，就改回 4 分。找不到有效原值，就按调查规则标为缺失，计算有效评分时不计这条。</li><li>编号 R18 出现两次。对照原始答卷和导入记录。若是同一份答卷导入了两次，保留一份。若是两份答卷共用了编号，先查明身份并纠正编号。</li><li>记录每处修改和理由，再按清理后的有效答卷数统计各分数的比例。</li></ol></div>
 <form class="question" id="l2-data-verify" data-kind="single" data-part="A" data-topic="data-quality" data-guided data-grading="{&quot;expected&quot;: [1]}" aria-labelledby="l2-data-verify-prompt" novalidate>
@@ -1431,12 +1444,12 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. 三位顾客平均等了 7 分钟</p><p class="reason">两个 7 分钟的含义不同。一笔是直接观察到的等候时间，另一笔是 (4＋7＋10)÷3 的结果。</p></div></details>
 </form></div><div class="learning-step" data-check="stats-describe" data-express="core">
-<h4 id="guide-stats-describe">描述统计与推断统计</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>单条实测叫<strong>数据</strong>，算出的均值等叫<strong>统计量</strong>；只总结手里这批人是<strong>描述统计</strong>，拿这批人猜全线全体是<strong>推断统计</strong>。</p>
+<h4 id="guide-stats-describe">描述统计与推断统计</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>单条实测叫<strong>数据</strong>，算出的均值等叫<strong>统计量</strong>；只总结手里这批人是<strong>描述统计</strong>，拿这批人推断全线全体是<strong>推断统计</strong>。</p>
 <p>全体想了解的对象叫<strong>总体<span class="exam-term" lang="en">（population）</span></strong>，抽出来的部分叫<strong>样本<span class="exam-term" lang="en">（sample）</span></strong>。例如只报告受访 50 位乘客等了 8 分钟或画成图，属<strong>描述统计<span class="exam-term" lang="en">（descriptive statistics）</span></strong>。</p>
 <p>据此估计全线乘客平均等 6 至 10 分钟（给出<strong>置信区间 confidence interval</strong>、做<strong>统计检验 hypothesis testing</strong> 或<strong>回归 regression</strong>），属<strong>推断统计<span class="exam-term" lang="en">（inferential statistics）</span></strong>。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>只总结手里抽到的这批人是<strong>描述统计</strong>，拿这批人去猜全体是<strong>推断统计</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>只总结手里这批样本是<strong>描述统计</strong>，根据这批样本去推断全体是<strong>推断统计</strong>。</p>
 <p>假设抽访 50 位乘客：实际受访的 50 人是<strong>样本<span class="exam-term" lang="en">（sample）</span></strong>，想了解的全线乘客是<strong>总体<span class="exam-term" lang="en">（population）</span></strong>。</p>
-<p>报告这 50 人平均等 8 分钟或画成图，属<strong>描述统计<span class="exam-term" lang="en">（descriptive statistics）</span></strong>；据此估计全线乘客平均约等 6 至 10 分钟，就把结论推到了总体，属<strong>推断统计<span class="exam-term" lang="en">（inferential statistics）</span></strong>。</p>
+<p>报告这 50 人平均等 8 分钟或画成图，属<strong>描述统计<span class="exam-term" lang="en">（descriptive statistics）</span></strong>；据此估计全线乘客平均约等 6 至 10 分钟，属<strong>推断统计<span class="exam-term" lang="en">（inferential statistics）</span></strong>。</p>
 </div></div>
 <form class="question" id="stats-describe" data-kind="single" data-part="A" data-topic="describe-infer" data-guided data-grading="{&quot;expected&quot;: [0]}" aria-labelledby="stats-describe-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q02</span><span class="section-letter">A</span><span>单选</span><span class="q-mark"></span></div>
@@ -1565,7 +1578,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </form></template></section></section><section class="topic" id="chart-types" aria-labelledby="chart-types-title">
 <h3 id="chart-types-title">四种统计图</h3><div class="learning-step" data-check="flow-chart-purpose" data-express="core">
 <div class="explain">
-<p class="mnemonic"><strong>口诀：</strong>读图先看轴和格子，按想回答的问题挑图：看区间笔数用直方图，看两数联动用散点图，看交叉热度用热力图，看五分位分布用箱线图。</p>
+<p class="key-rule"><strong>要点：</strong>读图先看轴与格子，按问题选图：看区间笔数用直方图，看两数联动用散点图，看交叉热度用热力图，看分位分布用箱线图。</p>
 <p>以餐馆 10 笔周末账单为例，按下面四种问题选图：</p>
 <div class="chart-gallery-learn">
 <div class="diagram chart-gallery chart-gallery--learn">
@@ -1770,9 +1783,11 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 热力图</p><p class="reason">热力图让行列交叉的数用颜色表示。</p></div></details>
 </form></template></section></section><section class="topic" id="summary-measures" aria-labelledby="summary-measures-title">
 <h3 id="summary-measures-title">集中趋势、离散程度和位置</h3><div class="learning-step" data-check="stats-mode" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>平均水平看 <strong>mean</strong>，怕极端大值拉偏选 <strong>median</strong>，出现最多是 <strong>mode</strong>（记 most 对 mode）；看数据有多分散用 <strong>measures of dispersion</strong>。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>描述平均水平常用 <strong>mean</strong>，怕极端大值拉偏选 <strong>median</strong>，出现次数最多是 <strong>mode</strong>；描述离散程度用 <strong>measures of dispersion</strong>。</p>
+<p class="mnemonic"><strong>助记：</strong>众数记同音词 most 对 mode；均数算平均，中位看居中。</p>
 <p>描述分布看三方面：<strong>集中趋势<span class="exam-term" lang="en">（central tendency）</span></strong>看典型水平，<strong>离散程度<span class="exam-term" lang="en">（dispersion）</span></strong>看波动大小（方差、标准差、四分位距），<strong>位置<span class="exam-term" lang="en">（position）</span></strong>看排第几。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>平均水平看 <strong>mean</strong>，怕极端值拉偏选 <strong>median</strong>，出现最多是 <strong>mode</strong>（记 most 对 mode）；看数据有多分散用 <strong>measures of dispersion</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>平均水平常用 <strong>mean</strong>，怕极端值拉偏选 <strong>median</strong>，出现次数最多是 <strong>mode</strong>；看分散程度用 <strong>measures of dispersion</strong>。</p>
+<p class="mnemonic"><strong>助记：</strong>众数记同音词 most 对 mode；均数算平均，中位看居中。</p>
 <p><strong>描述统计量</strong>概括三件事：<strong>集中趋势<span class="exam-term" lang="en">（central tendency）</span></strong>看典型水平，<strong>离散程度<span class="exam-term" lang="en">（dispersion）</span></strong>看散不散，<strong>位置<span class="exam-term" lang="en">（position）</span></strong>看一条记录排第几。</p>
 </div></div><div class="worked"><p>四个人的车费依次为 25、10、10、15 元。</p><ol><li>均值<span class="exam-term" lang="en">（mean）</span>是总和除以个数，(25＋10＋10＋15)÷4＝15 元。</li><li>众数<span class="exam-term" lang="en">（mode）</span>是出现最多的值，这里是 10 元（记法：出现最多 most → mode）。</li><li>排序后是 10、10、15、25 元。中间有两项，中位数<span class="exam-term" lang="en">（median）</span>是 (10＋15)÷2＝12.5 元。若把最高的 25 元改成 250 元，总和增大所以均值会升高，但排中间的两项仍是 10 和 15，中位数不变。15 元从左数排第三，这是它在这组数据中的位置。</li></ol></div>
 <form class="question" id="stats-mode" data-kind="number" data-part="C" data-topic="summary-measures" data-guided data-grading="{&quot;fields&quot;: [{&quot;expected&quot;: 7, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;decimals&quot;: null}]}" aria-labelledby="stats-mode-prompt" novalidate>
@@ -1783,7 +1798,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">7 分钟</p><p class="reason">7 出现两次，其他数各出现一次，所以众数是 7。</p></div></details>
 </form></div><div class="learning-step" data-check="stats-spread" data-express="extra">
 <div class="explain">
-<p>均值相同的两组数据也可能分散程度不同。上例的车费均值是 15 元，有人花 10 元，也有人花 25 元。若另一组是 14、14、16、16 元，均值仍是 15 元，但每笔都离 15 元很近。第一组车费更分散。衡量数据有多分散，用<strong>离散程度指标<span class="exam-term" lang="en">（measures of dispersion）</span></strong>。前一步的三个中心指标对应英文是：均值 <strong>mean</strong>、中位数 <strong>median</strong>、众数 <strong>mode</strong>（可按英文词 most 对应 <strong>mode</strong> 记忆）。</p>
+<p>均值相同的两组数据也可能分散程度不同。上例的车费均值是 15 元，有人花 10 元，也有人花 25 元。若另一组是 14、14、16、16 元，均值仍是 15 元，但每笔都离 15 元很近。第一组车费更分散。衡量数据有多分散，用<strong>离散程度指标<span class="exam-term" lang="en">（measures of dispersion）</span></strong>。前一步的三个中心指标对应英文是：均值 <strong>mean</strong>、中位数 <strong>median</strong>、众数 <strong>mode</strong>。</p>
 <p>老师还用班上的成绩举例。下图把分数按从左到右、从低到高排列。先找到右侧 80 分以上的集中区，再看少数低分离它有多远。</p>
 <figure class="diagram lesson-plot grade-spread">
 <svg viewBox="0 0 390 100" role="img" aria-label="录音中的成绩位置示意。少数低分在横轴左侧，多数成绩在右侧的 80 分以上，两处相隔较远。">
@@ -1938,7 +1953,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </form></template></section></section><section class="topic" id="boxplot-read" aria-labelledby="boxplot-read-title">
 <h3 id="boxplot-read-title">百分位、四分位和箱线图读数</h3><div class="learning-step" data-check="stats-box" data-express="core">
 <div class="explain">
-<p class="mnemonic"><strong>口诀：</strong>箱线图五条线从小到大是 <strong>最小值、Q1（25%）、中位数 Q2（50%）、Q3（75%）、最大值</strong>；中间箱体包着一半人（50%）。</p>
+<p class="key-rule"><strong>要点：</strong>箱线图五条线从小到大是 <strong>最小值、Q1（25%）、中位数 Q2（50%）、Q3（75%）、最大值</strong>；中间箱体包含中间 50% 样本。</p>
 <p>以 200 人成绩为例，第 80 <strong>百分位数<span class="exam-term" lang="en">（percentile）</span></strong>是 83 分，意思是约 80% 的人不超过 83 分。</p>
 <p>第 25、50、75 百分位数把数据切四段（每段约 50 人），叫做<strong>四分位数<span class="exam-term" lang="en">（quartile）</span></strong>。</p>
 <p>Q1 是下四分位数（lower quartile 或 first quartile），Q2 是中位数<span class="exam-term" lang="en">（median）</span>，Q3 是上四分位数<span class="exam-term" lang="en">（upper quartile）</span>。</p>
@@ -2143,13 +2158,13 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="chapter-lead">这一节分清古典、经验、主观三种概率的依据，再把随机试验、样本空间和事件这几个基础概念立住。</p></header>
 <div class="chapter-body"><section class="topic" id="probability-types" aria-labelledby="probability-types-title">
 <h3 id="probability-types-title">主观概率、古典概率和经验概率</h3><div class="learning-step" data-check="flow-prob-source" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>凭个人判断是<strong>主观<span class="exam-term" lang="en">（subjective）</span></strong>，按等可能总数算是<strong>古典<span class="exam-term" lang="en">（classical）</span></strong>，拿历史实测算比例是<strong>经验<span class="exam-term" lang="en">（empirical）</span></strong>；硬币骰子每次独立，前面结果不影响下一次。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>凭个人判断是<strong>主观<span class="exam-term" lang="en">（subjective）</span></strong>，按等可能总数算是<strong>古典<span class="exam-term" lang="en">（classical）</span></strong>，拿历史实测算比例是<strong>经验<span class="exam-term" lang="en">（empirical）</span></strong>；独立重复试验前后互不影响。</p>
 <ul class="reading-list">
 <li><strong>古典概率</strong>：所有结果等可能，如 4 张同质券抽中 1 张是 1/4（与经验概率合称客观概率）。</li>
 <li><strong>经验概率</strong>：看以往实测频率，如 20 次抽奖中 3 次为 3/20。</li>
 <li><strong>主观概率</strong>：凭<strong>个人判断（<em lang="en">personal judgement</em>）</strong>估计，比如摊主听介绍估五成。</li>
 </ul></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>凭个人判断是<strong>主观</strong>，按等可能总数算是<strong>古典</strong>，拿历史实测算比例是<strong>经验</strong>（古典和经验合称客观概率）。</p>
+<p class="key-rule"><strong>要点：</strong>凭个人判断是<strong>主观</strong>，按等可能总数算是<strong>古典</strong>，拿历史实测算比例是<strong>经验</strong>（后两者合称客观概率）。</p>
 <p><strong>概率</strong>用 0 到 1 表示可能大小（0 不可能，1 一定发生，五成可写 50% 或 1/2），按依据分三类：</p>
 <dl class="decision-list">
 <dt>主观概率<span class="exam-term" lang="en">（subjective probability）</span></dt><dd>听摊主介绍，凭自己的个人判断<span class="exam-term" lang="en">（personal judgement）</span>估计有五成机会。</dd>
@@ -2291,10 +2306,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 主观概率</p><p class="reason">依据是个人判断，属于主观概率。</p></div></details>
 </form></template></section></section><section class="topic" id="outcome-event" aria-labelledby="outcome-event-title">
 <h3 id="outcome-event-title">结果、事件和样本空间</h3><div class="learning-step" data-check="prob-event" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>动手做一次叫<strong>随机试验</strong>，掷出的具体点数叫<strong>结果</strong>，所有可能集合是<strong>样本空间</strong>，挑出符合题意的子集叫<strong>事件</strong>；记住 <em lang="en">at least 5</em> 包含 5。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>做一次试验叫<strong>随机试验</strong>，出现的结果叫<strong>outcome</strong>，全部可能结果集合是<strong>样本空间</strong>，符合条件的结果子集叫<strong>事件</strong>；注意 <em lang="en">at least 5</em> 包含 5。</p>
 <p>掷一次公平骰子是<strong>随机试验<span class="exam-term" lang="en">（random experiment）</span></strong>，掷出 4 是<strong>结果<span class="exam-term" lang="en">（outcome）</span></strong>，全部 {1, 2, 3, 4, 5, 6} 是<strong>样本空间<span class="exam-term" lang="en">（sample space）</span></strong>。</p>
 <p>把「点数至少为 5」记为<strong>事件<span class="exam-term" lang="en">（event）</span></strong> A，即 {5, 6}，六面等可能，因此 P(A)＝2÷6。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>做一次是<strong>随机试验</strong>，掷出一点是<strong>结果</strong>，全集是<strong>样本空间</strong>，符合条件的是<strong>事件</strong>；记住 <em lang="en">at least 5</em> 包含 5。</p>
+<p class="key-rule"><strong>要点：</strong>做一次试验是<strong>随机试验</strong>，出现的结果是 <strong>outcome</strong>，全集是<strong>样本空间</strong>，符合条件的子集是<strong>事件</strong>；<em lang="en">at least 5</em> 包含 5。</p>
 <p>掷一次骰子是<strong>随机试验<span class="exam-term" lang="en">（random experiment）</span></strong>，掷出 4 是一个<strong>结果<span class="exam-term" lang="en">（outcome）</span></strong>，六个点数 {1, 2, 3, 4, 5, 6} 是<strong>样本空间<span class="exam-term" lang="en">（sample space）</span></strong>。</p>
 <p>「点数至少为 5」记为<strong>事件<span class="exam-term" lang="en">（event）</span></strong> A，包含 5 和 6 即 {5, 6}，六面等可能，所以 P(A)＝2÷6。</p>
 </div></div>
@@ -2459,12 +2474,14 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </form><div class="after-practice">
 <p>抽签中的已知条件会限制还可以抽到哪些券。例如 6 张券中有 2 张奖券，已知第一张是奖券且没有放回，抽第二张时就只从剩下的 5 张里选。只剩 1 张奖券，第二张中奖的概率是 1÷5。</p>
 </div></div><div class="learning-step" data-check="flow-condition-two-ways" data-express="core">
-<h4 id="guide-flow-condition-two-ways">条件概率和联合概率的换算</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>做题先盯分母：写「已知 A（<em lang="en">given A</em>）」分母缩成 A，写「A 且 B（<em lang="en">A and B</em>）」分母看全体，问 P(A|B) 分母换 B，问 not A 分母用 总数−A。</p>
+<h4 id="guide-flow-condition-two-ways">条件概率和联合概率的换算</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>写「已知 A（<em lang="en">given A</em>）」时分母缩为 A，即 <strong>P(B|A)＝P(A∩B)÷P(A)</strong>（P(A)＞0），写「已知非 A（<em lang="en">given not A</em>）」分母为「总数−A」；写「A 且 B」时分母看全体。</p>
+<p class="mnemonic"><strong>助记：</strong>已知谁，分母就是谁；写“且”才看全体。</p>
 <p>100 天里 40 天下雨（其中 30 天带伞），60 个晴天里 20 天带伞（共 50 天带伞）。</p>
 <p><strong>条件概率 P(B | A)＝P(A∩B)÷P(A)</strong>＝30÷40＝0.75；反问已知带伞下雨 <strong>P(A | B)</strong>＝30÷50＝0.60。</p>
 <p>问「未下雨<span class="exam-term" lang="en">（not A）</span>」带伞率，分母用 100−40＝60 得 20÷60；<strong>联合概率 P(A and B)＝P(A)×P(B | A)</strong>＝30÷100＝0.30。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>写「已知 A<span class="exam-term" lang="en">（given A）</span>」分母缩成 A；写「A 且 B<span class="exam-term" lang="en">（A and B）</span>」分母看全体；P(B|A)＝P(A∩B)÷P(A)，P(A∩B)＝P(A)×P(B|A)。</p>
-<p>设 A 表示下雨，B 表示带伞。「已知下雨，求带伞」记作 P(B | A)（竖线右边 A 缩小分母到雨天）；「下雨且带伞」记作 P(A∩B)。</p>
+<p class="key-rule"><strong>要点：</strong>写「已知 A<span class="exam-term" lang="en">（given A）</span>」时分母缩为 A（P(B|A)＝P(A∩B)÷P(A)，P(A)＞0）；写「A 且 B」时分母看全体。</p>
+<p class="mnemonic"><strong>助记：</strong>已知谁，分母就是谁；写“且”才看全体。</p>
+<p>设 A 为下雨、B 为带伞。「已知下雨求带伞」记 P(B | A)（条件把分母缩到 A），「同时发生」记 P(A∩B)。</p>
 <dl class="decision-list">
 <dt>已知雨天的带伞率</dt><dd>全部的 40% 下雨，雨天里 75% 带伞。两层相乘，联合概率 40%×75%＝30%。写作 P(A∩B)＝P(A)×P(B | A)。</dd>
 <dt>已知全体的联合概率</dt><dd>全部的 30% 同时下雨和带伞，40% 下雨。只在雨天范围内算，用 30%÷40%＝75%。写成 P(B | A)＝P(A∩B)÷P(A)。P(A) 作分母，必须大于 0。</dd>
@@ -2478,7 +2495,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">甲 18%，乙 40%。</p><p class="reason">甲从全体取打开再取下单，两层相乘为 30%×60%＝18%。乙只看打开页面的人，20÷50＝40%。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-event-complement" data-express="extra">
 <h4 id="guide-flow-event-complement">以事件未发生为条件</h4><div class="explain">
-<p>把条件从下雨改成没下雨，分母也换成所有没下雨的日子。100 天里有 40 天下雨，剩下的 60 天是分母。若 100 天中共有 50 天带伞，其中 30 天下了雨，扣掉这 30 天就剩 20 天没下雨也带了伞。没下雨时的带伞概率是 20÷60。</p>
+<p>条件改成没下雨时，分母换成未下雨的 100−40＝60 天。共 50 天带伞，扣去雨天带伞的 30 天剩 20 天，故没下雨时的带伞概率是 20÷60。</p>
 </div>
 <form class="question" id="flow-event-complement" data-kind="steps" data-part="D" data-topic="conditional" data-guided data-grading="{&quot;fields&quot;: [{&quot;expected&quot;: 60, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;tip&quot;: &quot;用全部 100 人减掉 40 位用券者。&quot;, &quot;decimals&quot;: null}, {&quot;expected&quot;: 20, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;tip&quot;: &quot;35 位续费者中有 15 位用券，减去这 15 位。&quot;, &quot;decimals&quot;: null}, {&quot;expected&quot;: 0.3333333333333333, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: true, &quot;tip&quot;: &quot;用续费人数除以未用券的总人数。除不尽就写分数。&quot;, &quot;decimals&quot;: null}]}" aria-labelledby="flow-event-complement-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q03</span><span class="section-letter">D</span><span>分步计算</span><span class="q-mark"></span></div>
@@ -2653,13 +2670,13 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">同时发生的概率为 10/100，已知借纸书时的概率为 10/40。</p><p class="reason">两次分子都是 10。要求同时发生，分母用全体 100；已知「借纸书」后，分母用组内的 40。</p></div></details>
 </form></template></section></section><section class="topic" id="independence" aria-labelledby="independence-title">
 <h3 id="independence-title">独立事件的概率乘法</h3><div class="learning-step" data-check="event-independent" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>判独立只比两数：加上条件 A 后 B 的概率变没变；满足 <strong>P(B | A)＝P(B)</strong> 就独立，独立时联合概率直接相乘 <strong>P(A)×P(B)</strong>。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>判独立看条件概率是否改变原概率：满足 <strong>P(B | A)＝P(B)</strong> 就独立，此时联合概率可以直接相乘得 <strong>P(A)×P(B)</strong>。</p>
 <p>全体带伞率 50%，已知下雨后带伞率升到 75%，条件改变了概率，所以下雨和带伞不独立。</p>
 <p>投硬币前后互不影响，两次都正面的概率是 1/2×1/2＝1/4；若只给各自概率，必须先确认是否独立或给出一项条件概率才能乘。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>判独立只比两数：加上条件 A 后 B 的概率变没变；<strong>P(B | A)＝P(B)</strong> 就独立，独立时联合概率直接相乘 <strong>P(A)×P(B)</strong>。</p>
-<p>例如已知第一次掷硬币是正面，第二次出正面的概率仍是 1/2，和没条件时一样，因此独立。</p>
+<p class="key-rule"><strong>要点：</strong>判独立看条件概率是否改变原概率：<strong>P(B | A)＝P(B)</strong> 即独立，独立时联合概率直接相乘 <strong>P(A)×P(B)</strong>。</p>
+<p>例如首次抛硬币正面后，第二次正面的概率仍为 1/2，因此独立。</p>
 <p>带伞的例子里，全体带伞率是 50%，只看雨天却是 75%。条件一加上，概率就变了，所以下雨和带伞不独立。若题目只给了联合概率，可以先用 P(A∩B)÷P(A) 算出条件概率，再与 P(B) 比较。</p>
-<p>事件独立时，联合概率里的 P(B | A) 直接就是 P(B)，所以 P(A∩B)＝P(A)×P(B)（例如两次抛硬币都是正面的概率为 1/2×1/2＝1/4）。只知道两件事各自的概率时，必须确认是否独立或给出其中一项条件概率，才能算联合概率。</p>
+<p>事件独立时，联合概率里的 P(B | A) 直接就是 P(B)，所以 P(A∩B)＝P(A)×P(B)（如连抛两次正面为 1/2×1/2＝1/4）。只知各自概率时，须先确认独立或给出条件概率才可乘。</p>
 </div></div>
 <form class="question" id="event-independent" data-kind="number" data-part="D" data-topic="independence" data-guided data-grading="{&quot;fields&quot;: [{&quot;expected&quot;: 0.24, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: true, &quot;decimals&quot;: null}]}" aria-labelledby="event-independent-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q05</span><span class="section-letter">D</span><span>计算</span><span>· 变体</span><span class="q-mark"></span></div>
@@ -2845,7 +2862,8 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 其他可能人数分别对应的概率</p><p class="reason">设 X 是这一小时的到达人数。报告给出了 P(X＝2)，完整分布还需 P(X＝0)、P(X＝1) 等其他可能取值各自的概率。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-three-models" data-express="core">
-<h4 id="guide-flow-three-models">二项、泊松和指数分布</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>小数测量是<strong>连续</strong>、整数计数是<strong>离散</strong>，分布表全概率和为 <strong>1</strong>。单次成败用伯努利，定次成功用二项，定时计数用泊松，等下一次用指数，等宽等高用均匀。</p>
+<h4 id="guide-flow-three-models">二项、泊松和指数分布</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>只能逐点取值（常见为计数）是<strong>离散分布</strong>，区间内任意实数均可取的是<strong>连续分布</strong>，全概率总和为 <strong>1</strong>。按试验结构选伯努利、二项、泊松、指数或均匀分布。</p>
+<p class="mnemonic"><strong>助记：</strong>单次伯努利，定次二项，定时泊松，等次指数，等宽均匀。</p>
 <ul class="reading-list">
 <li><strong>伯努利 Bern(p)</strong>：单次试验成功记 1、失败记 0。</li>
 <li><strong>二项 B(n, p)</strong>：固定 n 次独立试验且成功率相同，数总成功次数。</li>
@@ -2853,8 +2871,8 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <li><strong>指数 Exp(λ)</strong>：按恒定速率等到下一次发生的连续等待时长。</li>
 <li><strong>均匀 U[a, b]</strong>：结果等可能落入固定区间 [a, b] 内。</li>
 </ul></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>定次数数成功用<strong>二项</strong>，定时长数到达用<strong>泊松</strong>，量等下一次时长用<strong>指数</strong>。</p>
-<p>二项要求每次独立且成功率相同；泊松与指数要求平均到达速率恒定、不重叠时段计数独立。</p>
+<p class="key-rule"><strong>要点：</strong>定次数数成功用<strong>二项</strong>，定时长数到达用<strong>泊松</strong>，等待下一次到达用<strong>指数</strong>（前两者离散计数，后者连续计时）。</p>
+<p class="mnemonic"><strong>助记：</strong>单次伯努利，定次二项，定时泊松，等次指数，等宽均匀。</p>
 <div class="table-frame model-compare">
 <table aria-label="快递自提点的三种记录">
 <thead><tr><th scope="col">已知条件</th><th scope="col">记录什么</th><th scope="col">分布</th></tr></thead>
@@ -3028,10 +3046,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">指数分布</p><p class="reason">从现在等到下一次到达，数值是等待时长，用指数分布。</p></div></details>
 </form></template></section></section><section class="topic" id="model-bernoulli" aria-labelledby="model-bernoulli-title">
 <h3 id="model-bernoulli-title">伯努利分布</h3><div class="learning-step" data-check="bern-moments" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>单次试验记 1 的概率是 <strong>p</strong>、记 0 是 <strong>1−p</strong>；伯努利期望就是 <strong>p</strong>，方差就是 <strong>p×(1−p)</strong>。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>单次试验记 1 的概率是 <strong>p</strong>、记 0 是 <strong>1−p</strong>；伯努利分布期望是 <strong>E(X)＝p</strong>，方差是 <strong>Var(X)＝p×(1−p)</strong>。</p>
 <p>例如坏灯泡记 X＝1（概率 p＝0.8）、好灯泡记 X＝0（概率 0.2），则长期平均 E(X)＝0.8，方差 Var(X)＝0.8×0.2＝0.16。</p>
 <p>如果次次成功（p＝1），结果完全不波动，方差为 0。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>成功记 1（概率 p）、失败记 0（概率 1−p）；期望 <strong>E(X)＝p</strong>，方差 <strong>Var(X)＝p×(1−p)</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>成功记 1（概率 p）、失败记 0（概率 1−p）；期望 <strong>E(X)＝p</strong>，方差 <strong>Var(X)＝p×(1−p)</strong>。</p>
 <p>X 服从<strong>伯努利分布<span class="exam-term" lang="en">（Bernoulli distribution）</span></strong>。若成功率 0.8，E(X)＝0.8，Var(X)＝0.8×0.2＝0.16；若次次成功（p＝1），方差为 0。</p>
 <aside class="model-formula" aria-label="伯努利分布公式">
 <p><strong>伯努利分布</strong><span>p 是 X 取 1 的概率</span></p><div><span class="math">P(X=1)=p，P(X=0)=1−p</span><span class="math">E(X) = p</span><span class="math">Var(X) = p×(1−p)</span></div></aside>
@@ -3210,11 +3228,11 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">0.2916</p><p class="reason">设 X 为不合格件数。指定一件不合格、其余三件合格，由各件独立可得概率 0.1×0.9³。恰好 1 件不合格时，每种结果对应一个位置。把 C(4,1)＝4 种位置的概率相加，得 P(X＝1)＝4×0.1×0.9³＝0.2916。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-binom-three" data-express="core">
-<h4 id="guide-flow-binom-three">用组合数计算二项概率</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>二项分布固定 n 次独立试验、成功率为 p：恰好 k 次等于 <strong>C(n,k)×p<sup>k</sup>×(1−p)<sup>n−k</sup></strong>，期望 <strong>np</strong>，方差 <strong>np(1−p)</strong>；记住 <strong>3!＝3×2×1＝6</strong>，0!＝1。</p>
+<h4 id="guide-flow-binom-three">用组合数计算二项概率</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>二项分布固定 n 次独立试验、成功率为 p：恰好 k 次等于 <strong>C(n,k)×p<sup>k</sup>×(1−p)<sup>n−k</sup></strong>，期望 <strong>np</strong>，方差 <strong>np(1−p)</strong>；计算注意 <strong>3!＝6</strong>，0!＝1。</p>
 <p>组合数 <strong>C(n,k)＝n!÷[k!×(n−k)!]</strong>。例如 n＝4 笔订单（延误率 0.3）里挑 2 笔：C(4,2)＝(4×3)÷(2×1)＝6 种。</p>
 <p>每组 2 延误 2 准时概率 0.3²×0.7²，合计 6×0.09×0.49＝0.2646。</p><aside class="model-formula" aria-label="二项分布公式">
 <p><strong>二项分布</strong><span>n 是试验次数，k 是成功次数，p 是一次成功的概率</span></p><div><span class="math">P(X=k)=<wbr>C(n,k)<wbr>×p<sup>k</sup><wbr>×(1−p)<sup>n−k</sup></span></div></aside></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>恰好 k 次等于 <strong>C(n,k)×p<sup>k</sup>×(1−p)<sup>n−k</sup></strong>；记住阶乘 <strong>3!＝3×2×1＝6</strong>，0!＝1。</p>
+<p class="key-rule"><strong>要点：</strong>二项分布恰好 k 次概率为 <strong>C(n,k)×p<sup>k</sup>×(1−p)<sup>n−k</sup></strong>；计算阶乘注意 <strong>3!＝6</strong>，0!＝1。</p>
 <p>5 件独立包裹（每件延误率 0.2）中算恰好 3 件延误，先数「5 选 3」有几组：</p>
 <dl class="decision-list">
 <dt>每组内的排法</dt><dd>选定 3 件有 3×2×1＝6 种写法。</dd>
@@ -3405,10 +3423,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. 9</p><p class="reason">每分钟平均到达 6÷20＝0.3 人。λ 要对应题目指定的 30 分钟，所以 λ＝0.3×30＝9。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-poisson-exact-two" data-express="core">
-<h4 id="guide-flow-poisson-exact-two">泊松计数的概率</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>算泊松先把速率与时长换算成<strong>同一时间单位</strong>再相乘得 λ（期望、方差都是 λ）。恰好 k 次用 <strong>e<sup>−λ</sup>×λ<sup>k</sup>÷k!</strong>，问「至多 <em lang="en">at most</em> t 等到」用 <strong>1−e<sup>−λ</sup></strong>。</p>
+<h4 id="guide-flow-poisson-exact-two">泊松计数的概率</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>先将速率与时长统一时间单位再相乘得 λ（期望与方差均为 λ）。恰好 k 次用 <strong>e<sup>−λ</sup>×λ<sup>k</sup>÷k!</strong>，区间内至少来 1 次（等价于首个到达等待至多 t）用 <strong>1−P(0)＝1−e<sup>−λ</sup></strong>。</p>
 <p>例如每小时报修 5 次，0.4 小时内平均 λ＝5×0.4＝2 次；0.4 小时内至少出现 1 次（等待至多 0.4 小时）为 1−e<sup>−2</sup>≈0.8647。</p><aside class="model-formula" aria-label="泊松分布公式">
 <p><strong>泊松分布</strong><span>λ 是该时段内的平均次数，k 是题目所问的次数</span></p><div><span class="math">P(X=k)=<wbr>e<sup>−λ</sup><wbr>×λ<sup>k</sup>/k!</span><span class="math">E(X) = λ</span><span class="math">Var(X) = λ</span></div></aside></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>速率与时长先统一时间单位相乘得 λ（期望方差都等于 λ）；恰好 k 次用 <strong>e<sup>−λ</sup>×λ<sup>k</sup>÷k!</strong>；问「至多 at most t」直接用 <strong>1−e<sup>−λ</sup></strong>。</p>
+<p class="key-rule"><strong>要点：</strong>速率与时长先统一时间单位相乘得 λ（期望、方差均为 λ）；恰好 k 次用 <strong>e<sup>−λ</sup>×λ<sup>k</sup>÷k!</strong>；这段内至少来 1 次用 <strong>1−P(0)＝1−e<sup>−λ</sup></strong>。</p>
 <p>每小时平均报修 9 次时，20 分钟（1/3 小时）的 λ＝9×1/3＝3（题面会给 e<sup>−λ</sup> 数值）。</p>
 <dl class="decision-list">
 <dt>0 次</dt><dd>P(X＝0)＝e<sup>−3</sup>≈0.0498。</dd>
@@ -3580,10 +3598,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">0.1464</p><p class="reason">恰好两次，用整段 λ 的平方除以 2，再乘 e 的 −λ 次方。4²÷2×0.0183＝0.1464。</p></div></details>
 </form></template></section></section><section class="topic" id="model-uniform" aria-labelledby="model-uniform-title">
 <h3 id="model-uniform-title">连续均匀分布</h3><div class="learning-step" data-check="uniform-area" data-express="core">
-<h4 id="guide-uniform-area">均匀分布的区间概率</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>均匀分布 U[a, b] 是面积为 1 的长方形，宽 <strong>b−a</strong>、高 <strong>1÷(b−a)</strong>。区间概率等于重叠宽度乘高度，单点概率为 0；期望在正中 <strong>(a＋b)÷2</strong>，方差 <strong>(b−a)²÷12</strong>。</p>
+<h4 id="guide-uniform-area">均匀分布的区间概率</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>均匀分布 U[a, b] 密度曲线呈长方形，宽 <strong>b−a</strong>、高 <strong>1÷(b−a)</strong>。区间概率等于重叠宽度乘高度，单点概率为 0；期望为 <strong>(a＋b)÷2</strong>，方差为 <strong>(b−a)²÷12</strong>。</p>
 <p>等车在 [2, 8] 均匀分布：矩形高 1÷(8−2)＝1/6（区间外密度 f(x)＝0）。问 1 至 5 分钟的概率，有效重叠只有 2 至 5（宽 3），面积 3×1/6＝1/2。</p>
 <p>把区间整体左右平移时，宽度 b−a 不变，因此方差不变。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>把 U[a, b] 想成长方形（宽 b−a，高 1÷(b−a)），区间概率＝重叠宽度 × 高度，单点概率为 0。</p>
+<p class="key-rule"><strong>要点：</strong>均匀分布 U[a, b] 密度呈长方形（宽 b−a，高 1÷(b−a)），区间概率＝重叠宽度 × 高度，连续点概率为 0。</p>
 <p>等车用时在 2 至 8 分钟间均匀分布（<strong>continuous uniform distribution</strong>），<strong>概率密度函数<span class="exam-term" lang="en">（probability density function）</span></strong> f 给矩形高 1÷(8−2)＝1/6（区间外为 0）。</p>
 <p>求等车 1 至 5 分钟的概率：矩形只覆盖 2 至 5 分钟，宽 5−2＝3，面积 3×1/6＝1/2。单点恰好 5 分钟宽为 0，概率为 0。</p>
 <figure class="diagram lesson-plot" data-source-pages="p2:23">
@@ -3842,10 +3860,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. 乙的曲线较宽，短于 20 秒的概率是 50%。</p><p class="reason">乙的标准差较大，用时更分散，曲线也更宽。20 秒是乙曲线的对称中心，中心左边占总面积的一半，所以概率是 50%。</p></div></details>
 </form></div><div class="learning-step" data-check="norm-params" data-express="core">
-<h4 id="guide-norm-params">均值、方差和标准差</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>见到 <strong>N(μ, σ²)</strong> 先盯第二项：它是<strong>方差</strong>，动笔前先开根号得标准差 σ。均值 μ 只平移曲线，σ 越大峰越矮越宽，单点概率永远为 0。</p>
+<h4 id="guide-norm-params">均值、方差和标准差</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>见到 <strong>N(μ, σ²)</strong> 先确认第二项是<strong>方差</strong>，动笔计算前先开平方得标准差 σ。均值 μ 平移曲线，σ 越大峰越矮越宽，连续变量单点概率为 0。</p>
 <p>课程记号 <span class="math">N(mean, variance)</span> 写着均值在前、方差在后。如 X ∼ N(20, 16) 的均值是 20，方差是 16，标准差是 √16＝4。</p>
 <p>正态曲线以均值为中心左右对称，总面积为 1；均值处密度高度最高为 <strong>1÷[σ√(2π)]</strong>。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>见到 <strong>N(μ, σ²)</strong> 先盯第二项：它是<strong>方差</strong>，算题前必须先开平方得标准差 σ。</p>
+<p class="key-rule"><strong>要点：</strong>见到 <strong>N(μ, σ²)</strong> 先确认第二项是<strong>方差</strong>，算题前必须先开平方得标准差 σ。</p>
 <p>课程记号 <strong>N(mean, variance)</strong> 均值在前、方差在后。X ∼ N(20, 16) 表示均值 20、方差 16、标准差 √16＝4。</p>
 </div></div>
 <form class="question" id="norm-params" data-kind="single" data-part="A" data-topic="normal-parameters" data-guided data-grading="{&quot;expected&quot;: [1]}" aria-labelledby="norm-params-prompt" novalidate>
@@ -4059,8 +4077,9 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">标准差 3 毫米，三个概率约 99.7%、49.85%、0.15%。</p><p class="reason">3×3＝9，因此标准差 3 毫米。55 和 73 都离均值 9 毫米，也就是 3 个标准差。中间约 99.7%，从均值到右端约 49.85%，右尾约 50%−49.85%＝0.15%。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-normal-intervals" data-express="core">
-<h4 id="guide-flow-normal-intervals">同侧与跨均值的区间</h4><div class="explain"><div class="express-bridge"><p class="mnemonic"><strong>口诀：</strong>68–95–99.7 对应 ±1σ、±2σ、±3σ。求 below 往左全涂，求 above 往右全涂；同侧大减小，跨均值两半相加。</p><p>例如均值 10 秒、标准差 2 秒：68% 的一半是 34%，低于 μ＋1σ（12 秒）就是左半 50%＋34%＝<strong>84%</strong>。</p></div>
-<p class="mnemonic"><strong>口诀：</strong>同侧两段用大减小，跨均值把左右两段相加。</p>
+<h4 id="guide-flow-normal-intervals">同侧与跨均值的区间</h4><div class="explain"><div class="express-bridge"><p class="key-rule"><strong>要点：</strong>经验法则 68%、95%、99.7% 分别对应均值左右 1、2、3 个标准差；单侧问“低于<span class="exam-term" lang="en">（below）</span>”取分界点左侧全部面积，问“超过<span class="exam-term" lang="en">（above）</span>”取右侧全部面积。</p><p>例如均值 10 秒、标准差 2 秒：68% 的一半是 34%，低于 μ＋1σ（12 秒）就是左半 50%＋34%＝<strong>84%</strong>。</p></div>
+<p class="key-rule"><strong>要点：</strong>两端都在均值同一侧时用较长段减多出段；两端分居均值两侧时把左右两段面积相加。</p>
+<p class="mnemonic"><strong>助记：</strong>一二三格记 68、95、99.7；同侧大减小，跨中两半加。</p>
 <p>以一台校准用时服从 N(10, 4) 的机器为例（均值 10 秒，标准差 √4＝2 秒，横轴每格 2 秒）。两端都在均值同一侧时，用较长一段减掉多出的那段；两端分在均值两侧时，把左右两段加起来。</p>
 <figure class="diagram lesson-plot" data-source-pages="p2:31,32,36">
 <svg viewBox="0 0 420 145" role="img" aria-label="以 10 秒为中心，每格 2 秒的钟形曲线。蓝色是 10 至 12 秒。橙色是 12 至 14 秒。">
@@ -4345,7 +4364,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">2</p><p class="reason">N(70,9) 的第二项是方差，标准差为 √9＝3。Z＝(76−70)÷3＝2，表示高于均值两个标准差。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-z-reverse" data-express="core">
-<h4 id="guide-flow-z-reverse">由 Z 值还原原值</h4><div class="explain"><div class="express-bridge"><p class="mnemonic"><strong>口诀：</strong>正算 <strong>z＝(x−μ)÷σ</strong>，反推 <strong>x＝μ＋z×σ</strong>；见 N(μ, σ²) 先把第二项开平方。正 Z 高于均值，负 Z 低于均值，跨组先算 Z 再比大小。</p><p>英文常考：<em lang="en">above the mean</em>（高于均值）与 <em lang="en">below the mean</em>（低于均值）。</p></div>
+<h4 id="guide-flow-z-reverse">由 Z 值还原原值</h4><div class="explain"><div class="express-bridge"><p class="key-rule"><strong>要点：</strong>正算 <strong>z＝(x−μ)÷σ</strong>，反推 <strong>x＝μ＋z×σ</strong>；见 N(μ, σ²) 先把第二项开平方。正 Z 高于均值，负 Z 低于均值，跨组先算 Z 再比大小。</p><p class="mnemonic"><strong>助记：</strong>算 Z 减均除标差，反推均值加 Z 倍标差。</p><p>英文常考：<em lang="en">above the mean</em>（高于均值）与 <em lang="en">below the mean</em>（低于均值）。</p></div>
 <p>已知 Z 值时，先乘标准差，换回原单位里的带符号差值，再加均值。所得原值 <span class="math">x＝均值 μ＋z×标准差 σ</span>。</p>
 </div><div class="worked"><p><span data-source-pages="p2:49">班里平均身高是 170 厘米，标准差是 10 厘米。一位同学的身高 z＝−2。</span></p><ol><li>用 −2×10＝−20 厘米，得到他与全班平均身高的差。</li><li>从均值出发加上这个差，170＋(−20)＝150 厘米。他比全班平均身高矮 20 厘米。</li></ol></div>
 <form class="question" id="flow-z-reverse" data-kind="steps" data-part="D" data-topic="zscore-calc" data-guided data-grading="{&quot;fields&quot;: [{&quot;expected&quot;: -9, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;tip&quot;: &quot;用 −1.5 乘标准差 6。&quot;, &quot;decimals&quot;: null}, {&quot;expected&quot;: 35, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;tip&quot;: &quot;把 −9 毫米加到均值 44 毫米上。&quot;, &quot;decimals&quot;: null}]}" aria-labelledby="flow-z-reverse-prompt" novalidate>
@@ -4365,7 +4384,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 甲 −1、乙 −2.5。甲的相对位置较高。</p><p class="reason">甲的 z＝(68−72)÷4＝−1，乙的 z＝(75−80)÷2＝−2.5。−1 大于 −2.5，甲只比本班均分低 1 个标准差，所以相对位置较高。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-z-standard-normal" data-express="core">
-<h4 id="guide-flow-z-standard-normal">正态变量的标准化</h4><div class="explain"><div class="express-bridge"><p class="mnemonic"><strong>口诀：</strong>把一组原值全换成 Z 值叫<strong>标准化<span class="exam-term" lang="en">（standardization）</span></strong>，换完均值变 0、标准差和方差都变 1，记作<strong>标准正态分布 N(0,1)</strong>。</p></div>
+<h4 id="guide-flow-z-standard-normal">正态变量的标准化</h4><div class="explain"><div class="express-bridge"><p class="key-rule"><strong>要点：</strong>把一组原值全换成 Z 值叫<strong>标准化<span class="exam-term" lang="en">（standardization）</span></strong>，换完均值变 0、标准差和方差都变 1，记作<strong>标准正态分布 N(0,1)</strong>。</p></div>
 <p>把一组数据的每个原值都换成 Z 值，叫<strong>标准化<span class="exam-term" lang="en">（standardization）</span></strong>。校准用时服从 N(20,9)，均值是 20 秒，标准差是 √9＝3 秒。17 秒的 z＝(17−20)÷3＝−1，20 秒的 z＝(20−20)÷3＝0，23 秒的 z＝(23−20)÷3＝＋1。</p>
 <div class="table-frame z-scale"><table aria-label="原值和 Z 值刻度">
 <tbody><tr><th scope="row">用时（秒）</th><td>14</td><td>17</td><td>20</td><td>23</td><td>26</td></tr>
@@ -4553,7 +4572,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p>记从开始观察到下一台车到达的时长为 X。在这些条件下，X 服从<strong>指数分布<span class="exam-term" lang="en">（exponential distribution）</span></strong>。一次次等车的平均时长叫期望，记作 E(X)。</p>
 <p class="math">E(X)＝1÷λ＝1÷3＝1/3 小时＝20 分钟</p>
 <p>每小时有 60 分钟，所以 1/3 小时是 60÷3＝20 分钟。把同样的等待观察做很多次，每次的时长可以不同，平均起来约等 20 分钟。</p>
-<div class="express-bridge"><p class="mnemonic"><strong>口诀：</strong>平均等待时间 <strong>E(X)＝1÷λ</strong>，方差 <strong>Var(X)＝(1÷λ)²＝E(X)²</strong>。已知平均等 20 分钟反求速率，先把分钟除以 60 得 1/3 小时，再取倒数 λ＝3。</p></div></div>
+<div class="express-bridge"><p class="key-rule"><strong>要点：</strong>平均等待时间 <strong>E(X)＝1÷λ</strong>，方差 <strong>Var(X)＝(1÷λ)²＝E(X)²</strong>。已知平均等 20 分钟反求速率，先把分钟除以 60 得 1/3 小时，再取倒数 λ＝3。</p></div></div>
 <form class="question" id="flow-exp-mean" data-kind="number" data-part="D" data-topic="exponential-wait" data-guided data-grading="{&quot;fields&quot;: [{&quot;expected&quot;: 12, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;decimals&quot;: null}]}" aria-labelledby="flow-exp-mean-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q01</span><span class="section-letter">D</span><span>计算</span><span class="q-mark"></span></div>
 <div class="prompt" id="flow-exp-mean-prompt"><p>卸货区另一个时段每小时平均到 5 台车，等下一台的时长服从指数分布。填平均等待的分钟数。</p></div><div class="inputs"><label class="numeric-field" for="flow-exp-mean-answer"><span>你的答案</span><input type="text" inputmode="text" id="flow-exp-mean-answer" name="answer" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="80" placeholder="数字或分数" data-field="0"><span class="field-note" hidden></span></label></div>
@@ -4768,7 +4787,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">约 0.3935</p><p class="reason">10 分钟是 1/6 小时，λt＝3×(1/6)＝0.5。「10 分钟内」是等候时间不超过 1/6 小时，所以用累积分布函数。F(1/6)＝1−e<sup>−0.5</sup>≈1−0.606531≈0.3935。</p></div></details>
 </form></div><div class="learning-step" data-check="flow-exp-interval" data-express="core">
-<h4 id="guide-flow-exp-interval">等待时长落在区间内的概率</h4><div class="explain"><div class="express-bridge"><p class="mnemonic"><strong>口诀：</strong>速率 λ 和时间 t 必须先对齐同一单位。等满 t 还没来<span class="exam-term" lang="en">（at least t）</span>用 <strong>e<sup>−λt</sup></strong>，t 之内等到<span class="exam-term" lang="en">（at most t）</span>用 <strong>1−e<sup>−λt</sup></strong>，时刻密度高度用 <strong>λ×e<sup>−λt</sup></strong>。</p></div>
+<h4 id="guide-flow-exp-interval">等待时长落在区间内的概率</h4><div class="explain"><div class="express-bridge"><p class="key-rule"><strong>要点：</strong>速率 λ 和时间 t 必须先对齐同一单位。等满 t 还没来<span class="exam-term" lang="en">（at least t）</span>用 <strong>e<sup>−λt</sup></strong>，t 之内等到<span class="exam-term" lang="en">（at most t）</span>用 <strong>1−e<sup>−λt</sup></strong>，时刻密度高度用 <strong>λ×e<sup>−λt</sup></strong>。</p><p class="mnemonic"><strong>助记：</strong>等满还没来用 e<sup>−λt</sup>，之内已等到用 1 减它。</p></div>
 <p>要算等了 10 至 20 分钟才来车的概率，从 20 分钟内到车的概率中扣掉前 10 分钟内到车的概率。两个时限都从同一次等待的起点算。</p>
 <p class="math">P(10＜X≤20)＝F(20)−F(10)，时长以分钟计</p>
 <p>卸货区每小时平均到 3 台。10 分钟是 1/6 小时，λt＝3×(1/6)＝0.5。20 分钟是 1/3 小时，λt＝3×(1/3)＝1。给定 e<sup>−0.5</sup>≈0.606531、e<sup>−1</sup>≈0.367879，两次都用 1 减去对应的超时概率。</p>
@@ -5013,13 +5032,13 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 总体是全体本科生。、C. 样本是实际抽到的 120 人。</p><p class="reason">总体是学校想了解的全体本科生。120 人是样本，4 小时是把这 120 人的每周通勤时间加总后除以 120 得出的样本统计量。总体参数是全体本科生真实的每周平均值。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-sampling-design-steps" data-express="core">
-<h4 id="guide-l2-sampling-design-steps">目标总体与抽样设计</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>总体指标叫<strong>总体参数</strong>，样本算出叫<strong>样本统计量</strong>；抽样五步按顺序走：定总体和单位、建<strong>去重</strong>抽样框、选抽法、定样本量、收数据。</p>
+<h4 id="guide-l2-sampling-design-steps">目标总体与抽样设计</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>全体指标叫<strong>总体参数</strong>，样本指标叫<strong>样本统计量</strong>；抽样设计依次走五步：定总体与分析单位、建<strong>去重</strong>抽样框、选抽样法、定样本量、收数据。</p>
 <ol class="reading-list" data-source-pages="sampling:11–15">
 <li>确定<strong>目标总体<span class="exam-term" lang="en">（target population）</span></strong>，并规定每条<strong>分析单位<span class="exam-term" lang="en">（unit of analysis）</span></strong>。</li>
 <li>用真实名单建<strong>抽样框<span class="exam-term" lang="en">（sampling frame）</span></strong>：同一对象多次出现只留一次，防重防漏。</li>
 <li>选定<strong>抽样方法<span class="exam-term" lang="en">（sampling method）</span></strong>与<strong>样本量<span class="exam-term" lang="en">（sample size）</span></strong>，再向入选对象收集数据。</li>
 </ol></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>抽样五步顺口记：定总体、建<strong>去重</strong>抽样框、选抽法、定样本量、收数据。</p>
+<p class="key-rule"><strong>要点：</strong>抽样设计按五步推进：定目标总体与分析单位、建<strong>去重</strong>抽样框、选抽样法、定样本量、收数据。</p>
 <p data-source-pages="sampling:11–15">学校把午餐调查限在本学期在食堂吃过午饭的学生，每步都围绕他们：</p>
 <ol class="reading-list" data-source-pages="sampling:11–15">
 <li><strong>确定目标总体</strong><span class="exam-term" lang="en">（target population）</span>。把本学期在食堂吃过午饭的全体学生纳入，结论只适用于这些人。每名学生算一个<strong>分析单位</strong><span class="exam-term" lang="en">（unit of analysis）</span>。</li>
@@ -5226,12 +5245,14 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 分层随机、简单随机、整群随机</p><p class="reason">甲覆盖每个院系，在各层内抽学生，是分层随机。乙直接从全校名单等机会抽个体，是简单随机。丙抽中的是整个班，只有被抽中的班参加调查，是整群随机。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-sampling-interval" data-express="core">
-<h4 id="guide-l2-sampling-interval">系统抽样的间隔与入样顺序</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>总名单直抽是<strong>简单随机</strong>，每层里各抽几人是<strong>分层<span class="exam-term" lang="en">（stratified）</span></strong>，先抽几群抽中全查是<strong>整群<span class="exam-term" lang="en">（cluster）</span></strong>，按间隔 <strong>step＝N÷n</strong> 隔几个抽一个是<strong>系统抽样</strong>。</p>
+<h4 id="guide-l2-sampling-interval">系统抽样的间隔与入样顺序</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>四种概率抽样各适用不同结构：总名单直抽（<strong>简单随机</strong>）、各层抽几人（<strong>分层 stratified</strong>）、抽几群全查（<strong>整群 cluster</strong>）、按间隔 <strong>step＝N÷n</strong> 隔取（<strong>系统抽样</strong>）。</p>
+<p class="mnemonic"><strong>助记：</strong>全名直抽是简单，层内各抽是分层，抽群全查是整群，等距顺数是系统。</p>
 <ul class="reading-list">
 <li>判断某编号能否入样：先看 <strong>id ≥ 起点</strong>，再看 <strong>(id − 起点) 能否被 step 整除</strong>；注意防止名单周期重复带偏结果。</li>
 <li>记住英文对应：<em lang="en">stratified</em> 按层抽个人，<em lang="en">cluster</em> 抽整群。</li>
 </ul></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>系统抽样先算间隔 <strong>step＝总人数 ÷ 抽样数</strong>，再从随机起点每次加 step 往下数。</p>
+<p class="key-rule"><strong>要点：</strong>系统抽样先算间隔 <strong>step＝总人数 ÷ 抽样数</strong>，再从随机起点每次加 step 往下抽取。</p>
+<p class="mnemonic"><strong>助记：</strong>全名直抽是简单，层内各抽是分层，抽群全查是整群，等距顺数是系统。</p>
 <p data-source-pages="sampling:22">如果除出来是整数，就拿它当相邻两个入样编号的差。</p>
 </div></div><div class="worked"><h4>名单上第四个入样编号</h4><p><span data-source-pages="sampling:22">课件的名单编号 1 至 10,000，计划抽 500 人。求抽样间隔，再从随机抽到的 7 号开始，找第四个入样编号。</span></p><ol><li>10,000÷500＝20，相邻两个入样编号差 20。先在 1 至 20 里抽一次，抽到的 7 号就是第一个。</li><li>沿名单加 20。第 1 个是 7，第 2 个是 27，第 3 个是 47，第 4 个是 67。</li><li>从第 1 个走到第 4 个只走三步，所以也可以直接算 7＋3×20＝67。</li></ol></div>
 <form class="question" id="l2-sampling-interval" data-kind="steps" data-part="D" data-topic="random-sampling" data-guided data-grading="{&quot;fields&quot;: [{&quot;expected&quot;: 14, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;tip&quot;: &quot;用名单里的 840 件除以计划抽检的 60 件。&quot;, &quot;decimals&quot;: null}, {&quot;expected&quot;: 51, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;tip&quot;: &quot;9 号算第一件。到第 4 件要加三次间隔。&quot;, &quot;decimals&quot;: null}]}" aria-labelledby="l2-sampling-interval-prompt" novalidate>
@@ -5480,10 +5501,12 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. 甲是雪球抽样，样本可能集中在几个相熟的圈子。、D. 乙是目的抽样，研究员偏好的经历可能在样本中过多。</p><p class="reason">甲的名单靠已有受访者转介而扩大，容易聚集在相同的人际网络。乙靠研究员挑选能说明研究问题的对象，名单会受研究员判断影响。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-sampling-quota-count" data-express="core">
-<h4 id="guide-l2-sampling-quota-count">按总体比例计算配额</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>抓身边人叫<strong>便利</strong>，公开任填易偏极端（<em lang="en">strong views</em>）叫<strong>自愿</strong>，熟人转介叫<strong>雪球</strong>，专家钦点叫<strong>目的</strong>；分格定名额再随便凑满叫<strong>配额<span class="exam-term" lang="en">（quota sampling）</span></strong>。</p>
+<h4 id="guide-l2-sampling-quota-count">按总体比例计算配额</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>非概率抽样有<strong>便利</strong>、<strong>自愿</strong>（易偏极端 <em lang="en">strong views</em>）、<strong>雪球</strong>、<strong>目的</strong>与<strong>配额<span class="exam-term" lang="en">（quota sampling）</span></strong>；配额抽样按比例定各组名额再非随机凑满。</p>
+<p class="mnemonic"><strong>助记：</strong>分层层内随机抽，配额格内凑满数。</p>
 <p>区分分层与配额：组内按名单随机抽是<strong>分层随机抽样</strong>；组内就近找人凑齐是<strong>配额抽样</strong>（不是随机）。</p>
 <p>配额算式：<strong>组配额 ＝ 该组人数 ÷ 总人数 × 目标样本量</strong>，算出小数四舍五入（≥0.5 进 1）。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>配额<span class="exam-term" lang="en">（quota sampling）</span>按各组占全体的比例定名额：<strong>组配额 ＝ 组人数 ÷ 总人数 × 目标样本量</strong>（四舍五入），组内就近凑满。</p>
+<p class="key-rule"><strong>要点：</strong>配额<span class="exam-term" lang="en">（quota sampling）</span>按各组占全体比例定名额：<strong>组配额 ＝ 组人数 ÷ 总人数 × 目标样本量</strong>（四舍五入），再在组内非随机凑满。</p>
+<p class="mnemonic"><strong>助记：</strong>分层层内随机抽，配额格内凑满数。</p>
 <p data-source-pages="sampling:29–32">课堂按控制变量<span class="exam-term" lang="en">（control variables）</span>年龄和性别把全市 14,244 人分格，共抽 200 人：例如 16–17 岁男 50÷14,244×200≈0.70 取 1 人；25–44 岁男 3,089÷14,244×200≈43.37 取 43 人。</p>
 <table class="table-frame" data-source-pages="sampling:30–32">
 <caption>课堂配额表节选（人数 → 名额）</caption>
@@ -5503,7 +5526,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">18 人</p><p class="reason">分子是东区 18–29 岁的 360 人，分母是全市登记志愿者 2,400 人。360÷2,400＝15%，用目标样本 120 人乘 15%，得到 18 人。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-sampling-quota-versus-strata" data-express="extra">
 <h4 id="guide-l2-sampling-quota-versus-strata">组内招募与组内随机抽取</h4><div class="explain">
-<p data-source-pages="sampling:20,29–32">配额和分层都能让每组有人，区别在<strong>组内怎么抽</strong>。沿用上面的 43 个名额：访员在街上就近凑齐 43 名 25–44 岁男性是<strong>配额抽样</strong>（容易多问到闲逛的人）；手里有完整分组合名单并随机抽 43 人则是<strong>分层随机抽样</strong>。</p>
+<p data-source-pages="sampling:20,29–32">配额与分层都让每组有人，区别在<strong>组内怎么选</strong>：街上就近凑齐 43 名 25–44 岁男性是<strong>配额抽样</strong>；按分组完整名单随机抽 43 人是<strong>分层随机抽样</strong>。</p>
 </div>
 <form class="question" id="l2-sampling-quota-versus-strata" data-kind="single" data-part="A" data-topic="nonprob-sampling" data-guided data-grading="{&quot;expected&quot;: [2]}" aria-labelledby="l2-sampling-quota-versus-strata-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q10</span><span class="section-letter">A</span><span>单选</span><span>· 变体</span><span class="q-mark"></span></div>
@@ -5732,7 +5755,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 每轮把 10 笔时长加总后除以 10 得到的值</p><p class="reason">每轮的 10 笔时长只产生一个样本均值。把各轮均值放到横轴上按区间计数，得到均值的直方图。每笔时长单独入图会画成个体时长的分布。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-sampling-clt-conditions" data-express="core">
-<h4 id="guide-l2-sampling-clt-conditions">中心极限定理</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>只要每批样本量够大（常见 <strong>n≥30</strong>）、随机且独立同分布（<strong>i.i.d.</strong>）、总体方差有限且非零，不管原总体歪不歪，各批<strong>样本均值<span class="exam-term" lang="en">（sample mean）</span></strong>的分布都近似正态，这叫<strong>中心极限定理<span class="exam-term" lang="en">（central limit theorem）</span></strong>。</p>
+<h4 id="guide-l2-sampling-clt-conditions">中心极限定理</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>当每批样本量够大（常见 <strong>n≥30</strong>）、抽样随机且独立同分布（<strong>i.i.d.</strong>）、总体方差有限且非零时，不论原总体是否偏斜，各批<strong>样本均值<span class="exam-term" lang="en">（sample mean）</span></strong>近似服从正态分布，即<strong>中心极限定理<span class="exam-term" lang="en">（CLT）</span></strong>。</p>
 <p>注意是把每次抽样的均值画一起才呈钟形，单条原始记录仍然遵循原本的偏斜分布。</p></div><div class="full-only">
 <p data-source-pages="sampling:41,43,45,47">比较单人的排队时间与多批样本的平均时间：</p>
 <figure class="diagram lesson-plot" style="max-width:420px" data-source-pages="sampling:45">
@@ -5752,12 +5775,12 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </svg>
 <figcaption>单人分布偏斜时，大样本组均值的分布仍趋于中间高、两边对称的钟形。</figcaption>
 </figure>
-<p class="mnemonic"><strong>口诀：</strong>不管原总体歪不歪，只要每批样本量够大（<strong>n≥30</strong>）、随机且独立同分布（<strong>i.i.d.</strong>）、总体方差有限非零，各批<strong>样本均值<span class="exam-term" lang="en">（sample mean）</span></strong>就近似正态，这叫<strong>中心极限定理<span class="exam-term" lang="en">（central limit theorem）</span></strong>。</p>
-<p data-source-pages="sampling:47 q4:7–8">满足以下三个条件时，中心极限定理成立：</p>
+<p class="key-rule"><strong>要点：</strong>只要样本量够大（<strong>n≥30</strong>）、随机且独立同分布（<strong>i.i.d.</strong>）、总体方差有限非零，各批<strong>样本均值<span class="exam-term" lang="en">（sample mean）</span></strong>近似正态，即<strong>中心极限定理<span class="exam-term" lang="en">（central limit theorem）</span></strong>。</p>
+<p data-source-pages="sampling:47 q4:7–8">中心极限定理成立的三个条件：</p>
 <ul data-source-pages="sampling:47 q4:7–8">
-<li><strong>样本量 n 足够大</strong>（常见经验 ≥30，偏斜总体需要更大；n 看每批有几笔）。</li>
+<li><strong>样本量 n 足够大</strong>（常见 ≥30，偏斜总体需更大；n 为每批样本数）。</li>
 <li><strong>随机抽取且独立同分布</strong><span class="exam-term" lang="en">（independent and identically distributed，i.i.d.）</span>。</li>
-<li><strong>总体方差有限且非零</strong>（finite, non-zero variance，不全相等也不无限分散）。</li>
+<li><strong>总体方差有限且非零</strong><span class="exam-term" lang="en">（finite, non-zero variance）</span>。</li>
 </ul>
 <p data-source-audio="Lingnan University 7 03:14–04:14">英文填空问近似正态的对象时填 <strong>sample mean</strong>；问定理名称时填 <strong>central limit theorem</strong>。</p>
 </div></div>
@@ -5961,11 +5984,11 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 两组柱共用基线，可以如实比较相对变化<span class="exam-term" lang="en">（Truth）</span>。、C. 每月并排放两根柱，便于比较产品<span class="exam-term" lang="en">（Clarity）</span>。、D. 标题点出只有产品 A 在第四季度大幅增长，回应主管的用途<span class="exam-term" lang="en">（Purpose）</span>。、E. 各月标记对齐，柱组留出间距，便于扫读<span class="exam-term" lang="en">（Beauty）</span>。</p><p class="reason">共用基线支持相对比较，按月并列让主要关系清楚，标题回应增长来源，整齐的标记和间距便于读图。数据量多并不自动改善这些方面。</p></div></details>
 </form></div><div class="learning-step" data-check="viz-dog-story-goal" data-express="core">
-<h4 id="guide-viz-dog-story-goal">McCandless 可视化框架</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>好图看四点：<strong>如实 Truth</strong>（共用零基线）、<strong>清楚 Clarity</strong>（并排对比）、<strong>用途 Purpose</strong>（<strong>信息标题</strong>点出结论）、<strong>美观 Beauty</strong>（不挡字）。</p>
+<h4 id="guide-viz-dog-story-goal">McCandless 可视化框架</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>评估或画好统计图看四条：<strong>如实 Truth</strong>（共用零基线）、<strong>清楚 Clarity</strong>（并排对比）、<strong>用途 Purpose</strong>（<strong>信息标题</strong>点出结论）、<strong>美观 Beauty</strong>（不挡字）。</p>
 <figure class="diagram lesson-plot" data-source-pages="viz:14–18, dogs:1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 204" role="img" aria-label="四种犬的象限位置。斗牛犬位于左上，贵宾犬位于右上，阿富汗猎犬位于左下，边境梗位于右下。" font-size="14" font-weight="400" fill="#162238"><rect x="41" y="32" width="257" height="139" fill="#f0f4fa"/><path d="M41 28V171H305 M37 35l4-7 4 7 M298 167l7 4-7 4" fill="none" stroke="#63728a"/><path d="M168 32v139 M41 102h257" fill="none" stroke="#8896a9" stroke-dasharray="4 4"/><g fill="#257568"><circle cx="58" cy="59" r="8"/><circle cx="260" cy="50" r="8"/></g><circle cx="115" cy="132" r="10" fill="#465a93"/><circle cx="279" cy="120" r="6" fill="#9c6327"/><g fill="currentColor" font-size="14"><text x="33" y="20">公众人气</text><text x="234" y="193">作者综合分</text><text x="72" y="63">斗牛犬</text><text x="248" y="55" text-anchor="end">贵宾犬</text><text x="51" y="158">阿富汗猎犬</text><text x="272" y="143" text-anchor="end">边境梗</text></g></svg></figure>
 <p>用 <strong>McCandless 四要素</strong>答题时图上对应着写：<strong>信息<span class="exam-term" lang="en">（Information）</span></strong>是人气与综合分两列数据；<strong>视觉形式<span class="exam-term" lang="en">（Visual form）</span></strong>是坐标位置与虚线象限。</p>
 <p><strong>故事<span class="exam-term" lang="en">（Story）</span></strong>是右下角出现高分低人气，<strong>目标<span class="exam-term" lang="en">（Goal）</span></strong>是用信息标题（<em lang="en">informative title</em>）帮读者挑出被忽视的好犬种。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>McCandless 四要素按图对号：数据本身是 <strong>Information</strong>，坐标或颜色写法是 <strong>Visual form</strong>，图表点出的矛盾是 <strong>Story</strong>，帮人做决定是 <strong>Goal</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>McCandless 四要素按图对号：数据本身是 <strong>Information</strong>，坐标或颜色写法是 <strong>Visual form</strong>，图表点出的矛盾是 <strong>Story</strong>，帮人做决定是 <strong>Goal</strong>。</p>
 <p>下面把犬种的公众人气和综合得分画成点群，用两条虚线划出四个<strong>象限</strong>（右上两项都高，左下都低）：</p>
 <figure class="diagram lesson-plot" data-source-pages="viz:14–18, dogs:1">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 204" role="img" aria-label="四种犬的象限位置。斗牛犬位于左上，贵宾犬位于右上，阿富汗猎犬位于左下，边境梗位于右下。" font-size="14" font-weight="400" fill="#162238">
@@ -6221,10 +6244,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 15 美元时乙高，甲升得更多。</p><p class="reason">15 美元处，乙线比甲线高。从 15 到 35 美元，甲线原来更低，后来超过乙线，在这同一段里升得更多。</p></div></details>
 </form></div><div class="learning-step" data-check="viz-band-read" data-express="core">
-<h4 id="guide-viz-band-read">均值线与置信区间</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>折线旁阴影是<strong>组均值的 95% 置信区间</strong>，反映均值估计准不准（<em lang="en">uncertainty in the estimated mean</em>），绝不是单个样本范围，阴影越宽越不准；比高低看线高，比快慢看<strong>斜率<span class="exam-term" lang="en">（has a larger slope）</span></strong>。</p>
+<h4 id="guide-viz-band-read">均值线与置信区间</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>折线旁阴影是<strong>组均值的 95% 置信区间</strong>，表示均值估计的精确度（<em lang="en">uncertainty in the estimated mean</em>），不是单个样本范围，阴影越宽越不准；比高低看线位，比增速看<strong>斜率<span class="exam-term" lang="en">（slope）</span></strong>。</p>
 <p><strong>散点图<span class="exam-term" lang="en">（scatter plot）</span></strong>里点往右上走叫正关联（<em lang="en">positive association</em>），往右下走叫负关联；信息标题要说出两个变量与总体趋势。</p>
 <figure class="diagram lesson-plot" data-source-pages="vizlab:31–32, vizfull:105–106"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 213" role="img" aria-label="提示事件和刺激事件的平均信号随时间变化。阴影围住各自的均值线，虚线标出时间点 6。" font-size="14" font-weight="400" fill="#162238"><path d="M42 164.0H303 M42 123.33H303 M42 82.67H303 M42 42.0H303" stroke="#d7e0e8" fill="none"/><path d="M42 42V164H303 M42.0 164v4 M85.5 164v4 M129.0 164v4 M172.5 164v4 M216.0 164v4 M259.5 164v4 M303.0 164v4" stroke="#63728a" fill="none"/><text x="9" y="19">平均信号</text><g text-anchor="end"><text x="36" y="169.0">-0.2</text><text x="36" y="128.32999999999998">0</text><text x="36" y="87.67">0.2</text><text x="36" y="47.0">0.4</text></g><g text-anchor="middle"><text x="42.0" y="183">0</text><text x="85.5" y="183">3</text><text x="129.0" y="183">6</text><text x="172.5" y="183">9</text><text x="216.0" y="183">12</text><text x="259.5" y="183">15</text><text x="303.0" y="183">18</text><text x="173" y="204">时间点</text></g><polygon points="42.0,125.37 56.5,126.38 71.0,123.13 85.5,113.98 100.0,103.81 114.5,102.59 129.0,109.51 143.5,120.28 158.0,128.21 172.5,131.06 187.0,130.86 201.5,128.42 216.0,125.98 230.5,124.15 245.0,122.52 259.5,122.11 274.0,122.52 288.5,122.72 303.0,122.52 303.0,129.03 288.5,127.81 274.0,127.2 259.5,126.79 245.0,127.6 230.5,129.43 216.0,132.48 201.5,136.75 187.0,139.19 172.5,140.01 158.0,137.77 143.5,129.84 129.0,120.49 114.5,114.79 100.0,116.42 85.5,123.54 71.0,129.64 56.5,131.87 42.0,130.65" fill="#116e68" opacity=".23"/><polygon points="42.0,125.16 56.5,128.01 71.0,122.11 85.5,102.59 100.0,77.18 114.5,57.86 129.0,53.39 143.5,65.59 158.0,87.34 172.5,109.91 187.0,126.59 201.5,136.75 216.0,139.4 230.5,138.58 245.0,136.14 259.5,133.5 274.0,131.67 288.5,131.26 303.0,131.67 303.0,137.57 288.5,137.57 274.0,138.99 259.5,141.23 245.0,144.89 230.5,148.95 216.0,150.78 201.5,148.95 187.0,141.02 172.5,128.62 158.0,110.93 143.5,90.39 129.0,76.57 114.5,78.4 100.0,96.9 85.5,118.45 71.0,132.08 56.5,134.72 42.0,131.06" fill="#a24f17" opacity=".23"/><path d="M129.0 42V164" stroke="#8996a7" stroke-dasharray="3 3"/><polyline points="42.0,128.01 56.5,129.03 71.0,126.38 85.5,118.86 100.0,110.93 114.5,109.3 129.0,115.4 143.5,124.96 158.0,132.48 172.5,135.33 187.0,134.52 201.5,132.08 216.0,129.23 230.5,126.79 245.0,125.16 259.5,124.55 274.0,124.96 288.5,125.37 303.0,125.77" fill="none" stroke="#116e68" stroke-width="2.3"/><path d="M129.0 120.49V109.51" stroke="#116e68" stroke-width="3"/><polyline points="42.0,128.42 56.5,131.47 71.0,127.4 85.5,110.93 100.0,87.34 114.5,69.04 129.0,65.79 143.5,78.4 158.0,99.14 172.5,119.47 187.0,134.11 201.5,142.24 216.0,144.48 230.5,143.46 245.0,140.41 259.5,137.16 274.0,135.13 288.5,134.31 303.0,134.52" fill="none" stroke="#a24f17" stroke-width="2.3" stroke-dasharray="5 3"/><path d="M129.0 76.57V53.39" stroke="#a24f17" stroke-width="3"/><path d="M100 14h16" stroke="#116e68" stroke-width="2.3"/><text x="121" y="19">提示 cue</text><path d="M204 14h16" stroke="#a24f17" stroke-width="2.3" stroke-dasharray="5 3"/><text x="225" y="19">刺激 stim</text></svg><figcaption>时间点 6 上刺激组均值线更高，阴影也更宽（均值估计更不精确）。</figcaption></figure></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>折线旁阴影是<strong>组均值的 95% 置信区间</strong>，代表均值估计准不准（<strong>uncertainty in the estimated mean</strong>），不是单个样本范围，阴影越宽越不精确。</p>
+<p class="key-rule"><strong>要点：</strong>折线旁阴影是<strong>组均值的 95% 置信区间</strong>，代表均值估计精确度（<strong>uncertainty in the estimated mean</strong>），不是单个样本范围，阴影越宽越不精确。</p>
 <p>实验按提示<span class="exam-term" lang="en">（cue）</span>和刺激<span class="exam-term" lang="en">（stim）</span>两组求各时点均值，连成下面的<strong>折线图<span class="exam-term" lang="en">（line chart）</span></strong>：</p>
 <figure class="diagram lesson-plot" data-source-pages="vizlab:31–32, vizfull:105–106">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 213" role="img" aria-label="提示事件和刺激事件的平均信号随时间变化。阴影围住各自的均值线，虚线标出时间点 6。" font-size="14" font-weight="400" fill="#162238">
@@ -6429,10 +6452,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 甲图的区间更宽，方便看大致分布。乙图的区间更窄，方便看局部起伏。</p><p class="reason">甲每 5 分钟一档，能把相邻的记录合起来看总体。乙每 1 分钟一档，便于看哪几个相邻小区间的柱突出。16 到不足 17 分钟包含 16.2、16.5 分钟等时长。</p></div></details>
 </form></div><div class="learning-step" data-check="viz-pearson-read" data-express="core">
-<h4 id="guide-viz-pearson-read">相关热力图与皮尔逊系数</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>直方图宽箱看大势、窄箱看细节、查单条看原表。热力图年年重复高峰叫<strong>季节性<span class="exam-term" lang="en">（seasonality）</span></strong>，相关系数 <strong>r</strong> 看正负定方向、比绝对值定强弱。</p>
+<h4 id="guide-viz-pearson-read">相关热力图与皮尔逊系数</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>直方图宽箱看大势、窄箱看细节、查单条看原表。热力图年年重复高峰叫<strong>季节性<span class="exam-term" lang="en">（seasonality）</span></strong>，相关系数 <strong>r</strong> 看正负定方向、比绝对值定强弱。</p>
 <p>直方图按数值区间统计柱高，组距宽了叫宽箱（<em lang="en">bin width</em>），窄了容易看局部起伏。</p>
 <p>相关热力图里 r 在 −1 到 +1 之间（无单位），例如 0.87 比 −0.58 离 0 更远，说明线性相关更强。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>相关系数 <strong>r</strong> 在 −1 到 +1 之间：正负看方向，离 0 越远相关越强。</p>
+<p class="key-rule"><strong>要点：</strong>相关系数 <strong>r</strong> 在 −1 到 +1 之间：正负看方向，离 0 越远相关越强。</p>
 <p>两两比较四项企鹅测量的<strong>皮尔逊相关系数<span class="exam-term" lang="en">（Pearson correlation coefficient，r）</span></strong>，填成<strong>相关热力图<span class="exam-term" lang="en">（correlation heatmap）</span></strong>：</p>
 <figure class="diagram lesson-plot" data-source-pages="vizlab:52–54">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 189" role="img" aria-label="企鹅的四项测量相关矩阵。框出鳍长与喙深的负 0.58，以及鳍长与体重的正 0.87。" font-size="14" font-weight="400" fill="#162238">
@@ -6442,7 +6465,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <rect x="229" y="168" width="16" height="12" fill="#a63d49"/><text x="250" y="179">正</text>
 </svg>
 <figcaption>格内数字是无单位的 Pearson r。读鳍长一行的两个标框，分别对应喙深和体重。</figcaption></figure>
-<p><strong>正负看方向，离 0 远近看强弱。</strong>鳍长与喙深 r＝−0.58（负相关），鳍长与体重 r＝＋0.87（正相关）；0.87 比 0.58 离 0 更远，后一对线性相关更强。对角线自比均为 1。</p>
+<p>鳍长与喙深 r＝−0.58（负相关），鳍长与体重 r＝＋0.87（正相关）；0.87 比 0.58 离 0 更远，后一对线性相关更强。对角线自比均为 1。</p>
 </div></div>
 <form class="question" id="viz-pearson-read" data-kind="single" data-part="A" data-topic="viz-aggregates" data-guided data-grading="{&quot;expected&quot;: [2]}" aria-labelledby="viz-pearson-read-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q07</span><span class="section-letter">A</span><span>单选</span><span class="q-mark"></span></div>
@@ -6710,10 +6733,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">质心是 (4, 3)，坐标单位为米。</p><p class="reason">x 坐标为 (2＋4＋6)÷3＝4，y 坐标为 (1＋4＋4)÷3＝3。两次都除以当前簇的点数 3。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-cluster-stop" data-express="core">
-<h4 id="guide-l2-cluster-stop">最近质心分配与收敛</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>k-means 四步走：先定簇数 <strong>k</strong> 并随机初分，再算各簇 <strong>x、y 平均质心</strong>，把点放进最近质心（只比平方和 Δx²＋Δy²），整轮没人换组即停止。</p>
+<h4 id="guide-l2-cluster-stop">最近质心分配与收敛</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>k-means 算法四步：先定簇数 <strong>k</strong> 并随机初分，再求各簇 <strong>x、y 平均质心</strong>，把点分入最近质心（排序比平方和 Δx²＋Δy² 等价），整轮无人换组即停止。</p>
 <p>定 k 看四招：领域知识、看散点分团、肘部法曲线拐点、轮廓系数得分峰值。</p>
 <p>英文核心表达：<em lang="en">Put each point in the group with the nearest centre.</em> 停止条件：<strong lang="en">Stop when no point changes group.</strong></p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>k-means 每轮循环两步：算各簇 x、y 均值当新质心，把点分配给最近质心<span class="exam-term" lang="en">（Put each point in the group with the nearest centre）</span>；<strong>整轮无人换组即停止<span class="exam-term" lang="en">（Stop when no point changes group）</span></strong>。</p>
+<p class="key-rule"><strong>要点：</strong>k-means 每轮循环两步：算各簇 x、y 均值当新质心，把点分配给最近质心<span class="exam-term" lang="en">（Put each point in the group with the nearest centre）</span>；<strong>整轮无人换组即停止<span class="exam-term" lang="en">（Stop when no point changes group）</span></strong>。</p>
 <p data-source-pages="mining:8–9">一轮<span class="exam-term" lang="en">（one round）</span>即全部点按最近质心重新分簇，有变动就更新质心再跑下一轮。</p>
 <figure class="diagram lesson-plot" data-source-pages="mining:7–9">
 <svg viewBox="0 0 320 144" role="img" font-size="15" fill="#162238"
@@ -6934,7 +6957,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 纵轴表示两组在合并时的不相似程度。合并线越低，接起来的两组越相似。</p><p class="reason">底部编号说明每个观测是谁。两条竖枝接上的高度，表示这些组在合并时的差异有多大。线越低，参与合并的两组越相似。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-cluster-cut" data-express="core">
-<h4 id="guide-l2-cluster-cut">树状图切割</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>层次聚类从下往上合并，横线越低<strong>不相似度</strong>越小、越相似；在目标高度画一刀横线（<em lang="en">dashed line</em>），切穿几条竖枝就分几簇。</p>
+<h4 id="guide-l2-cluster-cut">树状图切割</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>层次聚类从下往上逐对合并，横线高度越低表示<strong>不相似度</strong>越小、越相似；在目标高度画横线（<em lang="en">dashed line</em>），切穿几条竖枝就分成几簇。</p>
 <figure class="diagram lesson-plot" data-source-pages="mining:25–26">
 <svg viewBox="0 0 320 243" role="img" aria-label="七只基金的层次聚类树。树底从左到右为 p6、p4、p2、p7、p5、p3、p1。高度 4 的虚线穿过三条竖支，高度 5 的虚线穿过两条。">
   <path class="plot-axis" d="M32 29V186H303 M28 30h4 M28 56h4 M28 82h4 M28 108h4 M28 134h4 M28 160h4 M28 186h4"/>
@@ -6956,7 +6979,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <figcaption>切线 4 穿过三条竖枝（3 簇），切线 5 穿过两条（2 簇）。</figcaption>
 </figure>
 <p>切线 4 分出 {p6, p4, p2}、{p7}、{p5, p3, p1} 共 3 簇。先建树再切线适合中小数据集，区别于 k-means 提前定 k。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>从下往上合并，横线越低越相似；在给定高度画一条虚线，切穿几条竖枝就分几簇。</p>
+<p class="key-rule"><strong>要点：</strong>从下往上逐对合并，横线高度越低表示<strong>不相似度</strong>越小；在给定高度画横线，切穿几条竖枝就分几簇。</p>
 <p>沿纵轴指定高度向右画虚线（<strong>cut at height 4</strong>，<strong>dashed line</strong>），再顺着每条被切中的竖枝往下找到叶结点成员。</p>
 
 <figure class="diagram lesson-plot" data-source-pages="mining:25–26">
@@ -7181,7 +7204,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">C. PQ 一组，RS 一组</p><p class="reason">沿组内分支看底部叶子，PQ 一组，RS 一组。</p></div></details>
 </form></template></section></section><section class="topic" id="cluster-density" aria-labelledby="cluster-density-title">
 <h3 id="cluster-density-title">DBSCAN 密度聚类</h3><div class="learning-step" data-check="l2-cluster-density-read" data-express="core">
-<div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>不看距离中心，只把点挤得密的片区找出来分成组（<strong>基于密度的聚类 density-based clustering</strong>），这个方法英文简称就是 <strong>DBSCAN</strong>。</p>
+<div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>不预设质心也不看圆心距离，只把点密集聚集的片区识别为簇（<strong>基于密度的聚类 density-based clustering</strong>），典型算法英文简称 <strong>DBSCAN</strong>。</p>
 <figure class="diagram lesson-plot" style="max-width:380px">
 <svg viewBox="0 0 320 142" role="img" aria-label="定位点在图左和图右各聚成一片。两片密集区域之间没有成团的点。">
 <path d="M29 109Q41 44 86 40Q107 40 121 58" fill="none" stroke="#d8e6f7" stroke-width="19" stroke-linecap="round"/>
@@ -7193,7 +7216,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <figcaption>图里按点最密集的两片区域直接分出两组。</figcaption>
 </figure>
 <p>英文答题按 DB 和 SCAN 两段记拼写，连起来就是 <strong>DBSCAN</strong>。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>按点挤得密的片区找簇叫<strong>基于密度的聚类<span class="exam-term" lang="en">（density-based clustering）</span></strong>，方法英文简称记 <strong>DBSCAN</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>不看距离质心，按点密集区域划分簇叫<strong>基于密度的聚类<span class="exam-term" lang="en">（density-based clustering）</span></strong>，方法英文简称 <strong>DBSCAN</strong>。</p>
 <p data-source-recording="A 52:44–53:10">散点图上，有些地方的点挤得近，有些地方的点分得开。<strong>DBSCAN</strong> 把点聚得密的区域找出来分成组。</p>
 <figure class="diagram lesson-plot" style="max-width:380px">
 <svg viewBox="0 0 320 142" role="img" aria-label="定位点在图左和图右各聚成一片。两片密集区域之间没有成团的点。">
@@ -7385,10 +7408,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">同时买两样的有 2 笔，支持度为 2/8＝25%。</p><p class="reason">第 2 和第 5 笔同时含咖啡和面包。第 5 笔买了两杯咖啡，还买了牛奶，这仍是一笔符合条件的订单。2 笔除以表里全部 8 笔，支持度为 0.25。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-itemset-threshold-read" data-express="core">
-<h4 id="guide-l2-itemset-threshold-read">最低支持度与频繁项集</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong><strong>支持度 support ＝ 同时买齐全部商品的订单数 ÷ 总订单数</strong>。只要 <strong>≥ 最低支持度（相等也算）</strong>就是<strong>频繁项集<span class="exam-term" lang="en">（frequent itemset）</span></strong>，分母是 8 时分子分母同乘 125。</p>
+<h4 id="guide-l2-itemset-threshold-read">最低支持度与频繁项集</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong><strong>支持度 support ＝ 同时含该项集全部商品的订单数 ÷ 总订单数</strong>。只要 <strong>≥ 最低支持度（含相等）</strong>就是<strong>频繁项集<span class="exam-term" lang="en">（frequent itemset）</span></strong>，分母 8 可同乘 125。</p>
 <p>每笔订单是一条<strong>交易<span class="exam-term" lang="en">（transaction）</span></strong>，商品组合是<strong>项集<span class="exam-term" lang="en">（itemset）</span></strong>。如支持度 0.20 在阈值 0.20 时频繁，在 0.30 时不频繁。</p>
 <p>英文写法：<em lang="en">Count the orders that contain all items. Divide by the total number of orders.</em></p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>支持度 ≥ 最低支持度（相等也算）</strong>就叫<strong>频繁项集</strong>；分母是 8 时分子分母同乘 125 化三位小数。</p>
+<p class="key-rule"><strong>要点：</strong><strong>支持度 ≥ 最低支持度（含相等）</strong>就是<strong>频繁项集</strong>；分母为 8 时分子分母同乘 125 可化为三位小数。</p>
 <p>比如某组合支持度是 0.20：阈值定在 0.10 或 0.20 时算频繁（刚好相等也算），阈值定在 0.30 或 0.40 时就不频繁。</p>
 <p><strong>分数化小数技巧</strong>：分母 8 乘 125 得 1000（如 8 笔里 5 笔命中即 5/8＝625/1000＝0.625＝62.5%）。英文表述：<strong>The support is 0.20. It meets the minimum support, so the itemset is frequent.</strong></p>
 </div></div>
@@ -7577,16 +7600,18 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. Apriori、D. FP-Growth</p><p class="reason">Apriori 和 FP-Growth 都用来找频繁项集。k-means 和凝聚式层次聚类用来给观测分组。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-itemset-subsets" data-express="core">
-<h4 id="guide-l2-itemset-subsets">增减一项后的支持度</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>同批订单同阈值记两条铁律：<strong>频繁的删一项必频繁</strong>（子集必频繁）；<strong>不频繁的加一项必不频繁</strong>（超集必不频繁）。快速算法记 <strong>Apriori</strong> 和 <strong>FP-Growth</strong>。</p>
+<h4 id="guide-l2-itemset-subsets">增减一项后的支持度</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>同一批订单和同一阈值下有反单调性：<strong>频繁项集的所有非空子集必频繁</strong>，<strong>非频繁项集的所有超集必非频繁</strong>。代表算法为 <strong>Apriori</strong> 和 <strong>FP-Growth</strong>。</p>
+<p class="mnemonic"><strong>助记：</strong>频繁删项必频繁，不频繁加项必不频繁。</p>
 <ul class="reading-list" data-source-pages="mining:31,39–40">
 <li><strong>删项（子集 subset）</strong>：去掉一项只会保持或增加命中笔数（<em lang="en">Every subset of a frequent itemset is frequent.</em>），如 0.30 阈值下 {印度, 地中海, 东方} 去掉东方升到 0.40 仍频繁。</li>
 <li><strong>加项（超集 superset）</strong>：多加一项只会保持或减少命中笔数（<strong>Adding an item cannot increase support.</strong>），因此非频繁项集的超集必非频繁。</li>
 </ul></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>同批订单同阈值下：<strong>频繁的删一项必频繁（子集必频繁）</strong>，<strong>不频繁的加一项必不频繁（超集必不频繁）</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>同批订单同阈值下满足反单调性：<strong>频繁项集的子集必频繁</strong>，<strong>非频繁项集的超集必非频繁</strong>。</p>
+<p class="mnemonic"><strong>助记：</strong>频繁删项必频繁，不频繁加项必不频繁。</p>
 <p data-source-pages="mining:31,39–40"><strong>支持度反单调性</strong>由两条互逆规则组成：</p>
 <ul>
-<li><strong>删项（子集 subset）</strong>：去掉一项只会保持或增加命中笔数。<strong>频繁项集的子集必频繁<span class="exam-term" lang="en">（Every subset of a frequent itemset is frequent.）</span></strong>。如 0.30 阈值下 {印度, 地中海, 东方} 支持度 0.30，去掉东方后升至 0.40，依然频繁。</li>
-<li><strong>加项（超集 superset）</strong>：多加一项只会保持或减少命中笔数（<strong>Adding an item cannot increase support.</strong>）。<strong>非频繁项集的超集必非频繁</strong>（如 0.20 的 {印度, 快餐} 加上东方仍 ≤0.20，还是不频繁）。</li>
+<li><strong>删项（子集 subset）</strong>：去掉一项只会保持或增加命中笔数（<em lang="en">Every subset of a frequent itemset is frequent.</em>）。如 0.30 阈值下 {印度, 地中海, 东方} 支持度 0.30，去掉东方升至 0.40 仍频繁。</li>
+<li><strong>加项（超集 superset）</strong>：多加一项只会保持或减少命中笔数（<strong>Adding an item cannot increase support.</strong>），故非频繁项集的超集必非频繁（如 0.20 的 {印度, 快餐} 加东方仍 ≤0.20）。</li>
 </ul>
 </div></div>
 <form class="question" id="l2-itemset-subsets" data-kind="multiple" data-part="B" data-topic="itemset-patterns" data-guided data-grading="{&quot;expected&quot;: [0, 3]}" aria-labelledby="l2-itemset-subsets-prompt" novalidate>
@@ -7721,14 +7746,14 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="chapter-lead">这一节搭机器学习总框架：先按有没有标签分清四大任务，再搞明白训练、验证、测试集怎么分，以及混淆矩阵、PCA 和深度学习的基本概念。</p></header>
 <div class="chapter-body"><section class="topic" id="ml-task-types" aria-labelledby="ml-task-types-title">
 <h3 id="ml-task-types-title">监督学习与无监督学习任务</h3><div class="learning-step" data-check="l2-ml-task-labels" data-express="core">
-<h4 id="guide-l2-ml-task-labels">目标标签与任务输出</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>先看历史数据有没有答案（<strong>标签 label</strong>）：有标签算数字是<strong>回归</strong>、分种类含 0 和 1 是<strong>分类</strong>；无标签找分组是<strong>聚类</strong>、压坐标是<strong>降维 PCA</strong>。</p>
+<h4 id="guide-l2-ml-task-labels">目标标签与任务输出</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>先看历史数据有无答案（<strong>标签 label</strong>）：有标签预测连续数值是<strong>回归</strong>、预测类别（含 0 和 1）是<strong>分类</strong>；无标签找分组是<strong>聚类</strong>、降维是 <strong>PCA</strong>。</p>
 <ul class="reading-list">
 <li><strong>监督回归</strong>：线性回归、决策树回归。<strong lang="en">Supervised regression uses known values as labels and predicts a number.</strong></li>
 <li>检验回归写：<strong lang="en">Check the prediction against the actual value on new records.</strong></li>
 <li><strong>监督分类</strong>：逻辑回归、KNN、决策树分类，英文写 <strong lang="en">Compare the predicted class with the true class.</strong></li>
 <li><strong>聚类与降维<span class="exam-term" lang="en">（PCA）</span></strong>：无标签。聚类检验写 <strong lang="en">Check whether records in each cluster have similar features.</strong></li>
 </ul></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>先看旧数据有没有答案（<strong>标签 label</strong>）：有标签算数字是<strong>回归</strong>、分种类含 0 和 1 是<strong>分类</strong>；无标签找分组是<strong>聚类</strong>、压坐标是<strong>降维 PCA</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>先看历史数据有无答案（<strong>标签 label</strong>）：有标签预测数值是<strong>回归</strong>、预测类别（含 0 和 1）是<strong>分类</strong>；无标签找分组是<strong>聚类</strong>、降维是 <strong>PCA</strong>。</p>
 <p data-source-audio="A 17:09–18:27">按有无标签和输出结果对照四类任务：</p>
 <div class="table-frame">
 <table style="table-layout:fixed" data-source-pages="ml1:10,17,21,71" data-source-audio="A 14:34–16:34,17:09–18:27">
@@ -7942,14 +7967,16 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">词频是 code 2 次、prize 0 次。灰度图有 35 个亮度值。</p><p class="reason">这条消息出现两个 code，prize 一次也没出现，按指定顺序写成 (2, 0)。图像共有 5×7＝35 个像素，每个像素给一个值。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-ml-independent-split" data-express="core">
-<h4 id="guide-l2-ml-independent-split">训练集、验证集与测试集</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>输入是<strong>特征 X</strong>、答案是<strong>标签 y</strong>。<strong>训练集</strong>学参数、<strong>验证集</strong>挑超参数、<strong>测试集</strong>锁死防泄漏。混淆矩阵好人判坏是<strong>误报 FP</strong>，坏人放跑是<strong>漏报 FN</strong>，<strong>准确率＝对角线和 ÷ 总数</strong>。</p>
+<h4 id="guide-l2-ml-independent-split">训练集、验证集与测试集</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>输入是<strong>特征 X</strong>、答案是<strong>标签 y</strong>，三集严格隔离。混淆矩阵实际阴性 0 判成阳性 1 是<strong>误报 FP</strong>，实际阳性 1 漏判阴性 0 是<strong>漏报 FN</strong>，<strong>准确率＝对角线和 ÷ 总数</strong>。</p>
+<p class="mnemonic"><strong>助记：</strong>训练学参数，验证挑超参，测试最后考。</p>
 <p>特征包含数值、词频与灰度图像像素（<strong>行数×列数 pixel</strong>）。</p>
 <ul class="reading-list">
 <li><strong>训练集<span class="exam-term" lang="en">（training set）</span></strong>：用来拟合权重等参数。</li>
 <li><strong>验证集<span class="exam-term" lang="en">（validation set）</span></strong>：用来比设置与挑<strong>超参数<span class="exam-term" lang="en">（hyperparameter）</span></strong>。</li>
 <li><strong>测试集<span class="exam-term" lang="en">（held-out test set）</span></strong>：全程隔离防<strong>信息泄漏<span class="exam-term" lang="en">（data leakage）</span></strong>，最后客观报告结果。</li>
 </ul></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>训练集</strong>学权重参数，<strong>验证集</strong>挑超参数和模型，<strong>测试集</strong>锁死防泄漏只最后考一次。</p>
+<p class="key-rule"><strong>要点：</strong>三份数据各司其职并严格隔离防泄漏。</p>
+<p class="mnemonic"><strong>助记：</strong>训练学参数，验证挑超参，测试最后考。</p>
 <p>留出测试的那份样本绝不能混进训练（防<strong>信息泄漏 data leakage</strong>），挑<strong>超参数<span class="exam-term" lang="en">（hyperparameter）</span></strong>也只看验证集：</p>
 <ol class="reading-list" data-source-pages="ml1:43–46;ml2:10" data-source-audio="A 18:51–20:17">
 <li><strong>训练集<span class="exam-term" lang="en">（training set）</span></strong>：用来拟合权重等参数。</li>
@@ -7990,7 +8017,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">误报 7 封，漏报 5 封，准确率 88%。</p><p class="reason">实际正常却报诈骗有 7 封。实际诈骗却放过有 5 封。判对的两格是 58 和 30 封，共有 88 封判对。四格共 100 封，准确率是 88/100＝88%。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-ml-fit-behavior" data-express="core">
-<h4 id="guide-l2-ml-fit-behavior">泛化、欠拟合与过拟合</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong><strong>欠拟合</strong>太粗糙，训练测试分都低。<strong>过拟合</strong>死记噪声，训练 98% 但验证猛跌 72%，选模型永远看<strong>验证集表现更好</strong>（准确率更高或 <em lang="en">error rate</em> 更低）的那个。</p>
+<h4 id="guide-l2-ml-fit-behavior">泛化、欠拟合与过拟合</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong><strong>欠拟合</strong>对规律拟合过粗，训练与验证表现都差；<strong>过拟合</strong>死记训练噪声，训练高而验证明显下跌。选模型始终看<strong>验证集表现更好</strong>的那个。</p>
 <figure class="diagram lesson-plot" data-source-pages="ml2:11">
 <svg viewBox="0 0 320 128" role="img" aria-label="三图使用相同训练点。欠拟合的直线漏掉拱形，合适拟合保留拱形，过拟合的线跟随局部波动。" style="max-width: 480px; margin-inline: auto">
 <defs><g id="l2-ml-fit-points-6h" fill="#624277"><circle cx="15" cy="78" r="2.8"/><circle cx="25" cy="57" r="2.8"/><circle cx="35" cy="50" r="2.8"/><circle cx="45" cy="38" r="2.8"/><circle cx="55" cy="49" r="2.8"/><circle cx="65" cy="51" r="2.8"/><circle cx="75" cy="69" r="2.8"/><circle cx="85" cy="75" r="2.8"/><circle cx="92" cy="91" r="2.8"/></g></defs>
@@ -8001,7 +8028,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </svg>
 <figcaption>模型新数据上仍管用叫泛化<span class="exam-term" lang="en">（generalization）</span>。</figcaption>
 </figure></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>欠拟合</strong>太粗糙，训练测试分都低；<strong>过拟合</strong>死记噪声，训练 98% 但验证猛跌 72%；选模型永远看<strong>验证集表现更好</strong>的那个。</p>
+<p class="key-rule"><strong>要点：</strong><strong>欠拟合</strong>拟合不足，训练与验证准确率都低；<strong>过拟合</strong>记忆噪声，训练高而验证显著下跌；选模型看<strong>验证集表现更好</strong>的那个。</p>
 <p>学到的规律在新数据仍有效叫<strong>泛化<span class="exam-term" lang="en">（generalization）</span></strong>，下图对比同一批点下的三种拟合线。</p>
 <figure class="diagram lesson-plot" data-source-pages="ml2:11">
 <svg viewBox="0 0 320 128" role="img" aria-label="三图使用相同训练点。欠拟合的直线漏掉拱形，合适拟合保留拱形，过拟合的线跟随局部波动。" style="max-width: 480px; margin-inline: auto">
@@ -8200,10 +8227,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 甲用 K 均值，得到 3 组及质心。乙用凝聚式层次聚类，得到树状图。</p><p class="reason">K 均值按给定的 K 分组并给出质心。凝聚式层次聚类把合并过程记成树，切割高度决定怎样读出各组。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-ml-pca-output" data-express="core">
-<h4 id="guide-l2-ml-pca-output">主成分分析与降维输出</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>三种无监督输出要分清：<strong>K-means</strong> 出组员和质心，<strong>层次聚类</strong>出树状图，<strong>PCA</strong> 把多列特征垂直投影成少数互相垂直（<strong>正交 orthogonal</strong>）的新坐标。</p>
+<h4 id="guide-l2-ml-pca-output">主成分分析与降维输出</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>三种无监督输出各有不同：<strong>K-means</strong> 输出簇分配与质心，<strong>层次聚类</strong>输出树状图，<strong>PCA</strong> 把多列原特征投影为少数互相垂直（<strong>正交 orthogonal</strong>）的主成分。</p>
 <p>第一主成分拉得最开、投影方差最大，第二主成分和它成 90 度（相关系数为 0），用更少新坐标留住原数据主要变化。</p>
 <p>PCA 英文核心句：<strong lang="en">A principal-component score is a new coordinate obtained from the original measurements.</strong></p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>PCA</strong> 把多列原特征垂直投影成少数互相垂直（<strong>正交 orthogonal</strong>）的新坐标，用更少维数留住主要变化。</p>
+<p class="key-rule"><strong>要点：</strong><strong>PCA</strong> 把多列原特征投影成少数互相垂直（<strong>正交 orthogonal</strong>）的新坐标，用更少维数留住主要变化。</p>
 <p><strong>主成分分析<span class="exam-term" lang="en">（PCA）</span></strong>属于<strong>降维</strong>，下面看从两个原始尺寸压成一个主成分坐标的例子。</p>
 <figure class="diagram lesson-plot" data-source-pages="ml1:2,71">
 <svg viewBox="0 0 320 218" role="img" aria-label="横轴为包裹长度，纵轴为包裹宽度，单位都是厘米。五个实心点用各自的长和宽定位，分别沿垂直于主方向的虚线落到蓝色空心点。" style="max-width: 420px; margin-inline: auto">
@@ -8405,9 +8432,9 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. 保留训练好的权重，分别将两张图片送入网络得到预测。</p><p class="reason">普通推理使用训练好的固定权重<span class="exam-term" lang="en">（fixed weights）</span>。输入照片变了，预测可以随之改变。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-deep-shared-filter" data-express="core">
-<h4 id="guide-l2-deep-shared-filter">卷积滤镜的权重共享</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>训练好去预测叫<strong>推理<span class="exam-term" lang="en">（inference）</span></strong>，此时权重锁死不动（<em lang="en">fixed weights</em>）。整图给一类是<strong>图像分类</strong>，逐像素画图靠<strong>像素遮罩<span class="exam-term" lang="en">（mask）</span></strong>是<strong>图像分割</strong>，CNN 同一滤镜滑全图叫<strong>权重共享</strong>。</p>
+<h4 id="guide-l2-deep-shared-filter">卷积滤镜的权重共享</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>模型部署后做预测叫<strong>推理<span class="exam-term" lang="en">（inference）</span></strong>，此时权重固定不变（<em lang="en">fixed weights</em>）。整图分一类是<strong>图像分类</strong>，逐像素划出目标掩码（<strong>mask</strong>）是<strong>图像分割</strong>，CNN 同滤镜滑全图叫<strong>权重共享</strong>。</p>
 <p>在卷积神经网络里，找局部裂纹或边缘的同一个滤镜<span class="exam-term" lang="en">（filter）</span>，在不同区域复用同一组参数（<em lang="en">same filter weights</em>）。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>同一个局部滤镜滑遍全图复用同一组参数，叫<strong>权重共享<span class="exam-term" lang="en">（weight sharing）</span></strong>。</p>
+<p class="key-rule"><strong>要点：</strong>同一个局部滤镜滑遍全图复用同一组参数，叫<strong>权重共享<span class="exam-term" lang="en">（weight sharing）</span></strong>。</p>
 <p data-source-questions="39,79"><strong>卷积神经网络<span class="exam-term" lang="en">（CNN）</span></strong>让找裂纹的<strong>滤镜<span class="exam-term" lang="en">（filter）</span></strong>在不同位置读取像素并共用同一组权重。</p>
 <figure class="lesson-plot"><div class="table-frame"><table>
 <caption>同一滤镜扫两区域</caption>
@@ -8446,10 +8473,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看范答与得分点</summary><div class="solution-card"><p class="answer-line">Chipped 描述花瓶。词序说明 the vase 是主语，beside the keys 交代花瓶的位置。表示 chipped 时，注意力可以让与它更相关的 the vase 提供更多信息，帮助模型在这句里把 chipped 与花瓶联系起来。</p><p class="reason">给出花瓶。用句子的主语和位置短语说明词序。说明注意力按当前句子的相关程度给不同位置分配不同权重。<br><span lang="en">The vase is the subject. The phrase “beside the keys” tells us its location. Attention can give more weight to relevant information about the vase when representing “chipped”.</span></p><div class="self-check"><button type="button" data-mark-written="correct">符合得分点</button><button type="button" data-mark-written="wrong">需要重练</button></div></div></details>
 </form></div><div class="learning-step" data-check="l2-deep-weighted-output" data-express="core">
-<h4 id="guide-l2-deep-weighted-output">用给定权重算注意力输出</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>英文词序定主语，<strong>注意力<span class="exam-term" lang="en">（attention）</span></strong>给关联词更高权重，逐行算「数值 × 权重」相加；文生图靠<strong>扩散模型从噪声去噪</strong>，续写文本靠<strong>自回归把新词接回末尾</strong>。</p>
+<h4 id="guide-l2-deep-weighted-output">用给定权重算注意力输出</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>英文词序帮助定主语，<strong>注意力<span class="exam-term" lang="en">（attention）</span></strong>按关联权重计算「数值 × 权重」加权和；文生图靠<strong>扩散模型从噪声逐步去噪</strong>，文本生成靠<strong>自回归把新词接回上下文末尾</strong>。</p>
 <p>如 <span lang="en">The helmet beside the gloves was cracked</span> 中，主语是头盔，计算裂纹时重点看向头盔。</p>
 <p>文生图写 <em lang="en">start from noise and gradually denoise</em>；自回归写 <em lang="en">Append the selected token to the context before predicting the next one</em>。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>注意力输出就是逐行算「数值 × 权重」再相加（同组权重总和为 1）。</p>
+<p class="key-rule"><strong>要点：</strong>注意力输出就是逐行计算「数值 × 权重」再相加（同组权重总和为 1）。</p>
 <p>下面对照两组权重算结果。</p>
 <figure class="lesson-plot" data-source-questions="92"><div class="table-frame"><table>
 <caption>注意力权重算例</caption>
@@ -8706,10 +8733,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="chapter-lead">这一节走完线性回归全流程：用公式算预测值、用 MAE/MSE/RMSE 算误差、用梯度下降和批次更新权重，再用正则化防过拟合。</p></header>
 <div class="chapter-body"><section class="topic" id="linear-prediction" aria-labelledby="linear-prediction-title">
 <h3 id="linear-prediction-title">线性回归的加权预测</h3><div class="learning-step" data-check="l2-linear-prediction" data-express="core">
-<h4 id="guide-l2-linear-prediction">按距离和包裹数预测配送时间</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>线性回归公式 <strong>ŷ＝偏置＋Σ(权重×特征)</strong>：没特征时的常数项是<strong>偏置<span class="exam-term" lang="en">（bias）</span></strong>或<strong>截距<span class="exam-term" lang="en">（intercept）</span></strong>，某特征每加 1 单位，预测值就变对应权重。</p>
+<h4 id="guide-l2-linear-prediction">按距离和包裹数预测配送时间</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>线性回归公式为 <strong>ŷ＝偏置＋Σ(权重×特征)</strong>：所有特征取 0 时的基准预测是<strong>偏置<span class="exam-term" lang="en">（bias）</span></strong>或<strong>截距<span class="exam-term" lang="en">（intercept）</span></strong>，某特征每加 1 单位，预测值变化对应权重。</p>
 <p data-source-pages="ml2:15,18" data-source-audio="A 25:20–27:13">例如 <span class="math">ŷ＝4＋2×x₁＋3×x₂</span>，4 是偏置、2 和 3 是权重。代入 x₁＝3 km、x₂＝1 件得 4＋6＋3＝13 分钟。</p>
 <p>单特征回归线若权重为负（如车重预测油耗），x 每多 1 单位，预测值就减少对应数值。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>线性回归 <strong>ŷ＝偏置＋Σ(权重×特征)</strong>：常数项叫<strong>偏置<span class="exam-term" lang="en">（bias）</span></strong>或<strong>截距<span class="exam-term" lang="en">（intercept）</span></strong>，某特征加 1 预测就变对应权重。</p>
+<p class="key-rule"><strong>要点：</strong>线性回归公式 <strong>ŷ＝偏置＋Σ(权重×特征)</strong>：常数项是<strong>偏置<span class="exam-term" lang="en">（bias）</span></strong>或<strong>截距<span class="exam-term" lang="en">（intercept）</span></strong>，某特征每加 1 单位，预测变化对应权重。</p>
 <p data-source-pages="ml2:15,18" data-source-audio="A 25:20–27:13">在 <span class="math">ŷ＝4＋2×x₁＋3×x₂</span> 里，2 和 3 是<strong>权重<span class="exam-term" lang="en">（weight）</span></strong>，4 分钟是偏置（截距），ŷ 是预测值、y 是实测值（<em lang="en">predicted time</em>）。</p>
 <p>代入 x₁＝3 公里、x₂＝1 件得 4＋6＋3＝13 分钟；包裹数每多 1 件，预测送达时间就多 3 分钟。</p>
 </div></div>
@@ -8898,10 +8925,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">intercept</p><p class="reason">固定起算常数项 15 叫偏置<span class="exam-term" lang="en">（bias）</span>或截距<span class="exam-term" lang="en">（intercept）</span>。</p></div></details>
 </form></template></section></section><section class="topic" id="linear-loss" aria-labelledby="linear-loss-title">
 <h3 id="linear-loss-title">回归损失与误差指标</h3><div class="learning-step" data-check="l2-linear-error-table" data-express="core">
-<h4 id="guide-l2-linear-error-table">用四笔配送记录计算误差指标</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>先每行算「实测 − 预测」：<strong>MAE</strong> 直接取绝对值平均不怕少数大错，<strong>MSE</strong> 先平方会放大远偏样本，<strong>RMSE</strong> 对 MSE 开根号既留住排序又换回原单位。</p>
+<h4 id="guide-l2-linear-error-table">用四笔配送记录计算误差指标</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>先逐行计算残差「实测 − 预测」：<strong>MAE</strong> 取绝对值平均，<strong>MSE</strong> 先平方会放大较大误差，<strong>RMSE</strong> 对 MSE 开平方，既惩罚大错又保留原单位。</p>
 <div class="table-frame"><table><caption>实测与预测（分钟）</caption><thead><tr><th scope="col">单</th><th scope="col">实测</th><th scope="col">预测</th><th scope="col">差</th></tr></thead><tbody><tr><th scope="row">1</th><td>7</td><td>13</td><td>−6</td></tr><tr><th scope="row">2</th><td>24</td><td>16</td><td>8</td></tr><tr><th scope="row">3</th><td>16</td><td>16</td><td>0</td></tr><tr><th scope="row">4</th><td>20</td><td>20</td><td>0</td></tr></tbody></table></div>
 <p>上表四笔差算得：MAE＝(|−6|＋8)÷4＝3.5 分钟，MSE＝(36＋64)÷4＝25 <span class="measure-square">分钟²</span>，RMSE＝√25＝5 分钟。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>MAE</strong> 取绝对值平均，<strong>MSE</strong> 先平方再平均，<strong>RMSE</strong> 对 MSE 开根号换回原单位。</p>
+<p class="key-rule"><strong>要点：</strong><strong>MAE</strong> 取绝对值平均，<strong>MSE</strong> 先平方再平均，<strong>RMSE</strong> 对 MSE 开根号换回原单位。</p>
 <p>先逐行算「实测（<em lang="en">actual / observed</em>）减去预测（<em lang="en">predicted</em>）」（在<strong>验证集 <em lang="en">validation set</em></strong> 上评估）：</p>
 <div class="table-frame"><table>
 <caption>实测与预测（分钟）</caption>
@@ -8927,7 +8954,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">MAE＝2.5 分钟，MSE＝9 <span class="measure-square">分钟²</span>，RMSE＝3 分钟。</p><p class="reason">四笔的实测减预测依次为 −2、4、4、0 分钟。L1 损失为 2＋4＋4＋0＝10，除以 4 得 MAE＝2.5。L2 损失为 4＋16＋16＋0＝36，除以 4 得 MSE＝9。因为 3×3＝9，RMSE 为 3 分钟。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-linear-loss-interpretation" data-express="extra">
 <h4 id="guide-l2-linear-loss-interpretation">比较大误差的影响和模型排序</h4><div class="explain">
-<p data-source-pages="ml2:22–24"><strong>A<span class="exam-term" lang="en">（absolute）</span></strong>直接按绝对值算大小，不会被个别大误差拉偏；<strong>S<span class="exam-term" lang="en">（squared）</span></strong>先把误差平方，误差从 2 翻到 4 时 MAE 只翻倍，MSE 却从 4 飙到 16。所以不想让少数极大误差主导评估时，优先选 MAE。</p>
+<p data-source-pages="ml2:22–24"><strong>A<span class="exam-term" lang="en">（absolute）</span></strong>按绝对值算，不易被个别大错拉偏；<strong>S<span class="exam-term" lang="en">（squared）</span></strong>先平方，误差从 2 翻到 4 时 MAE 翻倍而 MSE 增至 4 倍（4 到 16）。不希望大错主导评估时选 MAE。</p>
 <p>RMSE 是对 MSE 开平方，因此保留了 MSE 的模型高低排序（例如 MSE 为 4 和 9 时，RMSE 为 2 和 3），同时把单位换回原来的分钟。</p>
 
 <figure class="diagram lesson-plot" data-source-pages="ml2:23–24">
@@ -9119,11 +9146,13 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">新权重分别为 8 和 7。</p><p class="reason">6−0.5×(−4)＝6＋2＝8，6−0.25×(−4)＝6＋1＝7。两步都向权重增大的方向走，学习率 0.5 的那一步走得更远。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-gradient-update" data-express="core">
-<h4 id="guide-l2-gradient-update">从损失曲线判断学习率</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>梯度下降往梯度反方向走：<strong>新权重＝旧权重−学习率×梯度</strong>（负梯度变大、正梯度变小）。曲线降太慢是学习率太小，反复跳高是学习率太大。</p>
+<h4 id="guide-l2-gradient-update">从损失曲线判断学习率</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>梯度下降沿梯度反方向更新参数：<strong>新权重＝旧权重−学习率×梯度</strong>。损失曲线下降过慢通常是学习率太小，反复剧烈震荡或反升是学习率太大。</p>
+<p class="mnemonic"><strong>助记：</strong>新等于旧减步长乘梯度，梯度正往小调，梯度负往大调。</p>
 <p>核心句：<strong lang="en">Gradient descent updates weights in the direction opposite to the gradient.</strong></p>
 <p>曲线判断句：<strong lang="en">Check whether the learning rate is too high. Each step may be too large.</strong></p>
 <figure class="diagram lesson-plot" data-source-pages="ml2:27"><svg viewBox="0 0 320 143" role="img" aria-label="三图横轴是更新次数，纵轴是训练损失。从左到右，步长小时损失缓慢下降，步长适中迅速下降，步长过大损失反而上升。"><path class="plot-axis" d="M13 14V105H103M116 14V105H206M219 14V105H309"/><path d="M16 52C34 74 68 91 100 94M119 52L128 88L140 96L204 97" fill="none" stroke="#2455ae" stroke-width="2.6"/><path d="M222 52C249 49 281 34 304 17" fill="none" stroke="#a33b29" stroke-width="2.6"/><g fill="currentColor" text-anchor="middle" font-size="16"><text x="58" y="129">步长小</text><text x="161" y="129">步长适中</text><text x="264" y="129">步长过大</text></g></svg><figcaption>右图损失反升，说明步子迈太大（学习率过大）。</figcaption></figure></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>下降太慢是学习率太小，反复跳高或损失反升是学习率太大。</p>
+<p class="key-rule"><strong>要点：</strong>损失下降太慢通常是学习率太小；反复震荡跳高或损失反升通常是学习率太大。</p>
+<p class="mnemonic"><strong>助记：</strong>新等于旧减步长乘梯度，梯度正往小调，梯度负往大调。</p>
 <p data-source-pages="ml2:27,30"><strong>学习率<span class="exam-term" lang="en">（learning rate）</span></strong>控制<strong>步长（<em lang="en">step size</em>）</strong>（下降慢写 <em lang="en">the loss goes down slowly</em>，反复跳高写 <em lang="en">keeps jumping up</em>）：<strong lang="en">Check whether the learning rate is too high. Each step may be too large.</strong></p>
 
 <figure class="diagram lesson-plot" data-source-pages="ml2:27">
@@ -9153,10 +9182,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">每轮 6 次，全程 18 次。</p><p class="reason">每轮用 240÷40＝6 批处理全部照片，每批更新一次。训练三轮，一共更新 6×3＝18 次。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-tail-batch" data-express="core">
-<h4 id="guide-l2-tail-batch">每轮保留尾批时的更新次数</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>把全部数据扫一遍叫 1 个 <strong>epoch</strong>，每批条数是 <strong>batch size</strong>，总更新次数＝<strong>每轮批数 × 轮数</strong>。写明保留尾批（<em lang="en">keep the final small batch</em>）时，余数单独算 1 批。</p>
+<h4 id="guide-l2-tail-batch">每轮保留尾批时的更新次数</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>扫完整个训练集 1 遍是 1 个 <strong>epoch</strong>，每批样本数是 <strong>batch size</strong>，总更新次数＝<strong>每轮批数 × 轮数</strong>。若保留不足整批的尾批，余数单算 1 批。</p>
 <p data-source-pages="l2-photo:61" data-source-audio="D 10:05–12:27">1,200 条每批 100 条分 12 批，5 轮共 60 次（<em lang="en">12 updates per epoch and 60 updates in total</em>）。</p>
 <p>若 22 条每批最多 5 条并保留尾批，有 4 个满批（20 条）加 1 个尾批（2 条），每轮共 5 次。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>写明<strong>保留尾批<span class="exam-term" lang="en">（keep the final small batch）</span></strong>时，除以批大小余下的零头也要单独算 1 批、更新 1 次。</p>
+<p class="key-rule"><strong>要点：</strong>写明<strong>保留尾批<span class="exam-term" lang="en">（keep the final small batch）</span></strong>时，余下的少量样本单独算 1 批、更新 1 次。</p>
 <p data-source-pages="l2-photo:61" data-source-audio="D 10:05–12:27">例如 22 条数据每批最多 5 条，有 4 个满批（20 条）加 1 个尾批（2 条），每轮共更新 5 次。</p>
 </div></div>
 <form class="question" id="l2-tail-batch" data-kind="number" data-part="C" data-topic="ml-training" data-guided data-grading="{&quot;fields&quot;: [{&quot;expected&quot;: 5, &quot;tolerance&quot;: 1e-12, &quot;probability&quot;: false, &quot;decimals&quot;: null}]}" aria-labelledby="l2-tail-batch-prompt" novalidate>
@@ -9377,10 +9406,12 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">B. Ridge，8</p><p class="reason">训练目标额外加入权重平方和，对应 Ridge。两项平方和为 (−3)²＋1²＝10，所以 J＝3＋0.5×10＝8。题给惩罚项只含两个权重。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-elastic-objective" data-express="core">
-<h4 id="guide-l2-elastic-objective">套索回归的 L1 惩罚和弹性网络的混合比例</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>防过拟合目标 <strong>J＝MSE＋λ×惩罚<span class="exam-term" lang="en">（penalty）</span></strong>，λ 是超参数且偏置不挨罚。<strong>岭回归 Ridge</strong> 加 L2 平方和，<strong>套索 Lasso</strong> 加 L1 绝对值和能把权重压成 0，<strong>弹性网络 Elastic Net</strong> 按 r 混两者。</p>
+<h4 id="guide-l2-elastic-objective">套索回归的 L1 惩罚和弹性网络的混合比例</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>正则化目标 <strong>J＝MSE＋λ×惩罚项</strong>，λ 由人工设定且偏置不计入惩罚；<strong>弹性网络<span class="exam-term" lang="en">（Elastic Net）</span></strong>按比例 r 混合 L1 与 L2。</p>
+<p class="mnemonic"><strong>助记：</strong>Ridge 用 L2 平方和，Lasso 用 L1 绝对值可压零。</p>
 <p data-source-pages="ml2:33–35" data-source-audio="A 36:22–38:02">设 MSE＝4、权重 −2 和 1、λ＝0.5，则 L1＝2＋1＝3，L2＝2²＋1²＝5（<em lang="en">sum of squared weights</em>）。</p>
 <p>算得岭回归 J＝4＋0.5×5＝6.5，套索 J＝4＋0.5×3＝5.5；若 r＝0.4 混弹性网络，惩罚 0.4×3＋0.6×5＝4.2，J＝6.1。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>Ridge</strong> 加 L2 平方和，<strong>Lasso</strong> 加 L1 绝对值和（可压权重成 0），<strong>Elastic Net</strong> 按比例 r 混 L1、(1−r) 混 L2，偏置都不计入惩罚。</p>
+<p class="key-rule"><strong>要点：</strong><strong>Elastic Net</strong> 按比例 r 混 L1、(1−r) 混 L2；正则化惩罚项中偏置不计入惩罚。</p>
+<p class="mnemonic"><strong>助记：</strong>Ridge 用 L2 平方和，Lasso 用 L1 绝对值可压零。</p>
 <p data-source-pages="ml2:33–35" data-source-audio="A 36:22–38:02">同样按 MSE＝4、权重 −2 和 1、λ＝0.5 计算：<strong>套索回归<span class="exam-term" lang="en">（Lasso）</span></strong>用 L1 绝对值和（<em lang="en">sum of absolute weight values</em>）2＋1＝3，算得 J＝4＋0.5×3＝5.5。</p>
 <p><strong>弹性网络<span class="exam-term" lang="en">（Elastic Net）</span></strong>按比例混合 L1 和 L2（<em lang="en">sum of squared weights</em>）：若 r＝0.4，惩罚为 0.4×3＋0.6×5＝4.2，算得 J＝4＋0.5×4.2＝6.1。</p>
 </div></div>
@@ -9546,12 +9577,12 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="chapter-lead">逻辑回归专门做二分类。这一节走通「算线性得分 z、用 Sigmoid 转成概率 p、按阈值判类」三步，再看懂早停怎么挑轮数。</p></header>
 <div class="chapter-body"><section class="topic" id="logistic-score" aria-labelledby="logistic-score-title">
 <h3 id="logistic-score-title">逻辑回归的得分、概率与类别</h3><div class="learning-step" data-check="l2-logistic-email" data-express="core">
-<h4 id="guide-l2-logistic-email">垃圾邮件的得分、概率与类别</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>二元逻辑回归三步走：① 算得分 <strong>z＝偏置＋Σ(权重×特征)</strong>，② Sigmoid 转概率 <strong>p＝1÷(1＋e<sup>−z</sup>)</strong>（z＝0 对应 0.5 是边界），③ <strong>p ≥ 阈值</strong>判 1、低于判 0。</p>
+<h4 id="guide-l2-logistic-email">垃圾邮件的得分、概率与类别</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>二元逻辑回归分三步：① 算得分 <strong>z＝偏置＋Σ(权重×特征)</strong>，② 经 Sigmoid 转成概率 <strong>p＝1÷(1＋e<sup>−z</sup>)</strong>（z＝0 时 p＝0.5），③ <strong>p ≥ 阈值</strong>判 1、低于判 0。</p>
 <p>第 42 页邮件偏置 −2、可疑词 2（权重 0.8）、链接 1（权重 1.2）：得 z＝−2＋1.6＋1.2＝0.8，p＝1÷(1＋0.449)≈0.690。</p>
 <div class="table-frame"><table data-source-pages="ml2:42"><caption>第 42 页邮件输入与权重</caption><thead><tr><th scope="col">特征</th><th scope="col">值</th><th scope="col">权重</th><th scope="col">乘积</th></tr></thead><tbody><tr><th scope="row">可疑词 x₁</th><td>2</td><td>0.8</td><td>1.6</td></tr><tr><th scope="row">链接 x₂</th><td>1</td><td>1.2</td><td>1.2</td></tr></tbody></table></div>
 <figure class="diagram lesson-plot" data-source-pages="ml2:39–40"><svg viewBox="0 0 320 210" role="img" aria-label="线性得分沿横轴从负到正，纵轴的类别 1 概率随之从接近 0 上升到接近 1。虚线标出 z 为 0 时 p 为 0.5。"><path class="plot-axis" d="M50 28V163H283"/><path d="M50 95.5H165V163" fill="none" stroke="#718198" stroke-dasharray="4 3"/><polyline points="57.0,160.57 70.5,159.04 84.0,156.60 97.5,152.76 111.0,146.91 124.5,138.37 138.0,126.69 151.5,112.03 165.0,95.50 178.5,78.97 192.0,64.31 205.5,52.63 219.0,44.09 232.5,38.24 246.0,34.40 259.5,31.96 273.0,30.43" fill="none" stroke="#2455ae" stroke-width="3"/><circle cx="165" cy="95.5" r="4.5" fill="#2455ae"/><g fill="currentColor" font-size="16"><text x="50" y="19">类别 1 的概率 p</text><text x="43" y="33" text-anchor="end">1</text><text x="43" y="100" text-anchor="end">0.5</text><text x="43" y="167" text-anchor="end">0</text><text x="111" y="184" text-anchor="middle">−2</text><text x="165" y="184" text-anchor="middle">0</text><text x="219" y="184" text-anchor="middle">2</text><text x="280" y="203" text-anchor="end">线性得分 z</text></g></svg></figure>
 <div class="table-frame"><table data-source-pages="ml2:40"><caption>Sigmoid 查值表</caption><thead><tr><th scope="col">得分 z</th><th scope="col">概率 p</th></tr></thead><tbody><tr><th scope="row">−2</th><td>0.119</td></tr><tr><th scope="row">−1</th><td>0.269</td></tr><tr><th scope="row">0</th><td>0.500</td></tr><tr><th scope="row">1</th><td>0.731</td></tr><tr><th scope="row">2</th><td>0.881</td></tr></tbody></table></div></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>逻辑回归三步走：① 算得分 <strong>z＝偏置＋Σ(权重×特征)</strong>；② Sigmoid 转概率（z＝0 得 0.5）；③ <strong>p ≥ 阈值</strong>判 1，低于判 0。</p>
+<p class="key-rule"><strong>要点：</strong>逻辑回归三步：① 算得分 <strong>z＝偏置＋Σ(权重×特征)</strong>；② Sigmoid 转概率（z＝0 得 0.5）；③ <strong>p ≥ 阈值</strong>判 1，低于判 0。</p>
 <p data-source-pages="ml2:39–44" data-source-audio="A 38:02–40:54"><strong>二元逻辑回归<span class="exam-term" lang="en">（binary logistic regression）</span></strong>把垃圾邮件记为 1、正常记为 0。用第 42 页邮件走完三步：</p>
 <p><strong>第一步，算线性得分<span class="exam-term" lang="en">（linear score）</span>z。</strong>每项特征乘权重再加偏置 −2，得 z＝−2＋1.6＋1.2＝0.8。</p>
 <div class="table-frame"><table data-source-pages="ml2:42">
@@ -9798,11 +9829,11 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">A. 学习率 0.1、C. 批量大小 32 条、D. 训练轮数 10</p><p class="reason">学习率管单步更新幅度，批量大小管单步用多少样本，训练轮数管完整遍历几遍。这三个都是训练设置。模型训练得到的权重和偏置属于模型参数。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-early-stopping" data-express="core">
-<h4 id="guide-l2-early-stopping">早停与验证损失</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>权重偏置由数据学出（<strong>parameters</strong>），学习率、批大小、轮数由人先定（<strong>hyperparameters</strong>），阈值只在最后切 0 和 1（<strong>threshold</strong>）。<strong>早停<span class="exam-term" lang="en">（early stopping）</span></strong>哪轮验证损失最低留哪轮。</p>
+<h4 id="guide-l2-early-stopping">早停与验证损失</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>权重偏置由数据学出（<strong>parameters</strong>），学习率、批大小、轮数由人先定（<strong>hyperparameters</strong>），分类阈值在预测阶段切 0 和 1（<strong>threshold</strong>）。<strong>早停<span class="exam-term" lang="en">（early stopping）</span></strong>保留验证损失最低那一轮。</p>
 <p>例如三轮验证损失 0.60、0.40、0.50，保留第 2 轮，再用独立测试集评估一次。</p>
 <p>英文核心句：<span lang="en">Keep the model from the epoch with the lowest validation loss</span> 和 <span lang="en">Keep a separate test set for final evaluation</span>。</p>
 <figure class="diagram lesson-plot" data-source-pages="ml2:50"><svg viewBox="0 0 320 191" role="img" aria-label="随训练轮数变化的损失示意图。训练损失一直下降，验证损失先降后升，虚线经过验证损失最低点。"><path d="M45 42V146H290" fill="none" stroke="#697b92"/><path d="M45 60C77 103 130 129 288 137" fill="none" stroke="#2859a1" stroke-width="2.5"/><path d="M45 60C78 99 107 111 141 111C178 111 229 98 288 64" fill="none" stroke="#a44a28" stroke-width="2.5"/><path d="M141 107V146" fill="none" stroke="#7b533e" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="141" cy="111" r="4" fill="#a44a28"/><g fill="currentColor" font-size="14"><text x="29" y="27">平均对数损失</text><text x="174" y="51" fill="#a44a28">验证损失</text><text x="217" y="126" fill="#2859a1">训练损失</text><text x="34" y="164">0</text><text x="141" y="165" text-anchor="middle">保留这一轮</text><text x="222" y="185">训练轮数</text></g></svg></figure></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>早停<span class="exam-term" lang="en">（early stopping）</span></strong>紧盯验证损失，哪一轮最低就保留哪一轮模型，最后再用独立测试集评估一次。</p>
+<p class="key-rule"><strong>要点：</strong><strong>早停<span class="exam-term" lang="en">（early stopping）</span></strong>按验证集损失选轮次，保留最低点对应的模型，再用独立测试集评估一次。</p>
 <p data-source-audio="A 41:25–41:58">每轮用训练集更新后在验证集算损失，验证不再改善就停。如三轮验证损失为 0.60、0.40、0.50，保留第 2 轮。</p>
 <figure class="diagram lesson-plot" data-source-pages="ml2:50">
 <svg viewBox="0 0 320 191" role="img" aria-label="随训练轮数变化的损失示意图。训练损失一直下降，验证损失先降后升，虚线经过验证损失最低点。">
@@ -9821,7 +9852,7 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 </svg>
 <figcaption>早停<span class="exam-term" lang="en">（early stopping）</span>：沿验证损失线找最低点，保留该轮模型。</figcaption>
 </figure>
-<p><strong>早停<span class="exam-term" lang="en">（early stopping）</span></strong>的英文考法要点是“保留验证损失最低那一轮的模型”（<span lang="en">Keep the model from the epoch with the lowest validation loss.</span>）。选定最终模型后，再用未参与训练和选模型的独立测试集做最终评估（<span lang="en">Keep a separate test set for final evaluation.</span>）。</p>
+<p><strong>早停</strong>的英文核心句：<span lang="en">Keep the model from the epoch with the lowest validation loss.</span> 与 <span lang="en">Keep a separate test set for final evaluation.</span></p>
 </div></div>
 <form class="question" id="l2-early-stopping" data-kind="term" data-part="C" data-topic="logistic-training" data-guided data-grading="{&quot;expected&quot;: [&quot;early stopping&quot;, &quot;early-stopping&quot;]}" aria-labelledby="l2-early-stopping-prompt" novalidate>
 <div class="question-tag"><span class="q-index">Q04</span><span class="section-letter">C</span><span>术语填空</span><span class="q-mark"></span></div>
@@ -9991,11 +10022,11 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="chapter-lead">这一节学 KNN 近邻投票、决策树按基尼不纯度分裂，以及多棵树合起来的随机森林，最后把常见有监督模型放一起对照。</p></header>
 <div class="chapter-body"><section class="topic" id="knn-neighbors" aria-labelledby="knn-neighbors-title">
 <h3 id="knn-neighbors-title">K 近邻的距离、投票与邻居数</h3><div class="learning-step" data-check="l2-knn-distance" data-express="core">
-<h4 id="guide-l2-knn-distance">欧氏距离与近邻投票</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>KNN 找最近的 k 个已知邻居投票（比远近只排距离平方 Δx²＋Δy²，回归就求平均）；k＝1 最怕单条噪声，k 太大糊掉局部规律，别和聚类 k-means 簇数 k 混淆。</p>
+<h4 id="guide-l2-knn-distance">欧氏距离与近邻投票</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>KNN 选最近的 k 个已知邻居投票（排序比距离平方 Δx²＋Δy² 与欧氏距离等价，回归求均值）；k 过小易受噪声干扰、过大易忽略局部边界，不要和 k-means 的簇数 k 混淆。</p>
 <p data-source-pages="ml2:55–57">待判点 (2, 1) 取 k＝3 选出 A、B、C，垃圾 2 票对正常 1 票判垃圾。</p>
 <p>英文写法：<em lang="en">Take the three nearest records. Each selected neighbor has one vote. The class with more votes wins.</em></p>
 <div class="table-frame"><table data-source-pages="ml2:57"><caption>四封旧邮件到 (2, 1) 的距离平方</caption><thead><tr><th scope="col">邮件</th><th scope="col">坐标</th><th scope="col">距离平方</th><th scope="col">类别</th></tr></thead><tbody><tr><th scope="row">A</th><td>(2, 0)</td><td>1</td><td>垃圾</td></tr><tr><th scope="row">B</th><td>(1, 1)</td><td>1</td><td>正常</td></tr><tr><th scope="row">C</th><td>(3, 2)</td><td>2</td><td>垃圾</td></tr><tr><th scope="row">D</th><td>(5, 4)</td><td>18</td><td>正常</td></tr></tbody></table></div></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>KNN 比谁近直接排距离平方 <strong>Δx²＋Δy²</strong>；选最近 k 个邻居分类投票、回归取均值。</p>
+<p class="key-rule"><strong>要点：</strong>KNN 按距离平方 <strong>Δx²＋Δy²</strong> 排序与欧氏距离等价；取最近 k 个邻居分类投票、回归求均值。</p>
 <p data-source-pages="ml2:55–57" data-source-audio="A 46:32–47:24,51:25–51:50">设待判邮件坐标为 (2, 1)（2 个可疑词、1 个链接），按<strong>距离平方<span class="exam-term" lang="en">（squared distance）</span></strong>比远近（求实际距离再开根号）。</p>
 <p>C(3, 2) 距 (2, 1) 平方和为 (3−2)²＋(2−1)²＝2。算 A(2, 0) 时纵坐标差为 0−1＝−1，负数平方 (−1)²＝1×1＝1，得 0²＋(−1)²＝1。</p>
 <div class="table-frame"><table data-source-pages="ml2:57">
@@ -10237,14 +10268,14 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看范答与得分点</summary><div class="solution-card"><p class="answer-line">链接数 2 超过 1，走不满足。可疑词数 3 超过 2，再走不满足。叶结点预测垃圾邮件。</p><p class="reason">得分点。① 用 2 比较链接数上限 1，走到下一次判断。② 用 3 比较可疑词数上限 2，走到右下方。③ 读出叶结点类别。<br><span lang="en">Both split conditions are false, so the leaf predicts spam.</span></p><div class="self-check"><button type="button" data-mark-written="correct">符合得分点</button><button type="button" data-mark-written="wrong">需要重练</button></div></div></details>
 </form></div><div class="learning-step" data-check="l2-tree-gini" data-express="core">
-<h4 id="guide-l2-tree-gini">基尼不纯度</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>决策树从<strong>根结点<span class="exam-term" lang="en">（root node）</span></strong>沿分支走到<strong>叶结点<span class="exam-term" lang="en">（leaf node）</span></strong>判类。<strong>max_depth</strong> 太浅欠拟合、太深过拟合；基尼不纯度 <strong>Gini＝1−Σpₖ²</strong>，0 最纯、0.5 最混、越小越纯。</p>
+<h4 id="guide-l2-tree-gini">基尼不纯度</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>决策树从<strong>根结点<span class="exam-term" lang="en">（root node）</span></strong>沿分支走到<strong>叶结点<span class="exam-term" lang="en">（leaf node）</span></strong>输出结论。<strong>max_depth</strong> 控制树深；基尼不纯度 <strong>Gini＝1−Σpₖ²</strong>，0 表示最纯、二分类各半为 0.5 最混，越小越纯。</p>
 <p>结点里 7 封正常和 3 封垃圾（共 10 封），占比 0.7 和 0.3，Gini＝1−0.7²−0.3²＝0.42。</p>
 <p>英文写法：<strong lang="en">A smaller Gini impurity means a purer node.</strong></p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong><strong>Gini＝1−Σpₖ²</strong>：全同一类是 0（最纯），两类对半是 0.5（最混），基尼越小越纯<span class="exam-term" lang="en">（purer）</span>。</p>
+<p class="key-rule"><strong>要点：</strong><strong>Gini＝1−Σpₖ²</strong>：全同一类为 0（最纯），二分类各半为 0.5（最混），基尼值越小越纯<span class="exam-term" lang="en">（purer）</span>。</p>
 <p><strong>基尼不纯度<span class="exam-term" lang="en">（Gini impurity）</span></strong>衡量一个结点里各类别的混杂程度：先按总条数算各类占比 pₖ，再用 1 减占比平方和。</p>
 <ul data-source-pages="ml2:73">
-  <li>结点全属同一类时，Gini＝1−1²−0²＝0，完全纯<span class="exam-term" lang="en">（pure）</span>。</li>
-  <li>两类各占一半时，Gini＝1−0.5²−0.5²＝0.5，是二分类混杂度的上限。</li>
+  <li>全同一类：Gini＝1−1²−0²＝0<span class="exam-term" lang="en">（pure）</span>。</li>
+  <li>两类各半：Gini＝1−0.5²−0.5²＝0.5（二分类混杂上限）。</li>
 </ul>
 <p>若结点有 7 封正常和 3 封垃圾（共 10 封），占比为 0.7 和 0.3，Gini＝1−0.7²−0.3²＝1−0.49−0.09＝0.42。<strong>A smaller Gini impurity means a purer node.</strong>（基尼不纯度越小，结点越纯 purer。）</p>
 </div></div>
@@ -10429,10 +10460,10 @@ body[data-study-mode="12h"] .mixed-mode-bar { display: none; }
 <p class="feedback" role="status" hidden></p>
 <details class="solution"><summary>看解法</summary><div class="solution-card"><p class="answer-line">D. 完好，因为合计票数较多。</p><p class="reason">森林把五棵树对同一件包裹的判断合在一起。完好有 3 票，破损有 2 票，所以最终判为完好。</p></div></details>
 </form></div><div class="learning-step" data-check="l2-supervised-families" data-express="core">
-<h4 id="guide-l2-supervised-families">有监督模型的任务归类</h4><div class="explain"><div class="express-only"><p class="mnemonic"><strong>口诀：</strong>随机森林一次训多棵树，分类看<strong>多数投票<span class="exam-term" lang="en">（majority vote）</span></strong>、回归取平均；有监督全看输出：要预测类别（哪怕编成 0 和 1）用<strong>分类</strong>，要预测连续数用<strong>回归</strong>。</p>
+<h4 id="guide-l2-supervised-families">有监督模型的任务归类</h4><div class="explain"><div class="express-only"><p class="key-rule"><strong>要点：</strong>随机森林组合多棵树，分类取<strong>多数投票<span class="exam-term" lang="en">（majority vote）</span></strong>、回归取平均；有监督任务按目标输出选型：预测类别（含 0 和 1 编码）用<strong>分类</strong>，预测连续数值用<strong>回归</strong>。</p>
 <p data-source-pages="ml2:13,38,95,109">用<strong>带标签数据<span class="exam-term" lang="en">（labelled data）</span></strong>判类别就是<strong>有监督分类</strong>（如朴素贝叶斯 Naïve Bayes）。</p>
 <p>SVM、KNN、决策树和随机森林都有分类和回归两个版本，做题按所需输出匹配就行。</p></div><div class="full-only">
-<p class="mnemonic"><strong>口诀：</strong>有监督看输出：预测类别（哪怕编成 0 和 1）用<strong>分类</strong>，预测连续数用<strong>回归</strong>。</p>
+<p class="key-rule"><strong>要点：</strong>有监督看输出：预测类别（哪怕编成 0 和 1）用<strong>分类</strong>，预测连续数用<strong>回归</strong>。</p>
 <p data-source-pages="ml2:13,38,95,109" data-source-audio="A 49:51–50:08,55:24–56:24"><strong>有监督学习<span class="exam-term" lang="en">（supervised learning）</span></strong>用<strong>带标签数据<span class="exam-term" lang="en">（labelled data）</span></strong>训练：输出类别属有监督分类（supervised classification，如朴素贝叶斯 NB）；SVM、KNN、决策树和随机森林均有分类与回归<span class="exam-term" lang="en">（regression）</span>版本。</p>
 </div></div>
 <form class="question" id="l2-supervised-families" data-kind="multiple" data-part="B" data-topic="model-families" data-guided data-grading="{&quot;expected&quot;: [0, 2, 3]}" aria-labelledby="l2-supervised-families-prompt" novalidate>
