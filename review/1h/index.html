@@ -315,7 +315,7 @@ body[data-density="print"] .os-script-item, body[data-density="print"] .os-scrip
 @page { size: A4; margin: 4.2mm 4.8mm; }
 @media print {
   body { background: #fff; color: #111; line-height: 1.18; padding-right: 0 !important; }
-  .os-topbar, .no-print, #boot-60m, #full-mock-check, .os-return-float, .os-peek-drawer { display: none !important; }
+  .os-topbar, .no-print, #boot-60m, #full-mock-check, #mother-drills, .site-changelog, .os-return-float, .os-peek-drawer { display: none !important; }
   #a4-os { display: block !important; }
   .os-main { max-width: none; width: 100%; padding: 0 !important; margin: 0; }
   .os-sheets { gap: 0; }
@@ -365,6 +365,195 @@ body[data-density="print"] .os-script-item, body[data-density="print"] .os-scrip
   .os-slot { padding: 0 1.5px; border-width: 0.8px; }
   code { font-size: .93em; padding: 0 1px; background: #f3f1ea; }
 }
+
+
+.site-changelog {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 0;
+}
+.site-changelog > summary {
+  padding: 9px 14px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.site-changelog > summary::-webkit-details-marker { display: none; }
+.site-changelog > summary::after { content: "展开 ▾"; font-size: .78rem; color: var(--blue-dark); font-weight: 600; }
+.site-changelog[open] > summary::after { content: "收起 ▴"; }
+.cl-body {
+  border-top: 1px solid var(--line);
+  padding: 12px 14px;
+  display: grid;
+  gap: 12px;
+  background: #fbfaf5;
+}
+.cl-entry + .cl-entry { border-top: 1px dashed var(--line); padding-top: 10px; }
+.cl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.cl-head strong { color: var(--blue-dark); font-size: .88rem; }
+.cl-date { font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cl-tag { font-size: .82rem; font-weight: 650; color: var(--ink); }
+.cl-list { margin: 4px 0 0; padding-left: 1.25em; font-size: .84rem; line-height: 1.55; color: var(--nav, #303a4c); }
+.cl-list li + li { margin-top: 3px; }
+.scope-drill { margin: 6px 0 0; font-size: .84rem; color: var(--nav, #303a4c); }
+.cue-drill-link {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--blue);
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  font-size: .76rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0;
+}
+.cue-drill-link:hover { background: var(--blue); color: #fff; }
+.scope-drill .cue-drill-link { margin-left: 0; padding: 3px 10px; font-size: .8rem; }
+.md-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.md-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.md-filter-btn {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--nav);
+  padding: 6px 12px;
+  font-size: .82rem;
+  font-weight: 650;
+  border-radius: 0;
+  cursor: pointer;
+}
+.md-filter-btn[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.md-progress-pill {
+  font-size: .84rem;
+  color: var(--ink);
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  background: #fbfaf5;
+}
+.md-grid { display: grid; gap: 16px; }
+.md-card {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 16px 18px;
+  border-radius: 0;
+}
+.md-card[data-md-state="correct"] { border-left: 4px solid var(--good); }
+.md-card[data-md-state="wrong"] { border-left: 4px solid var(--bad); }
+.md-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+.md-ch-tag {
+  display: inline-block;
+  font-size: .74rem;
+  font-weight: 720;
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  padding: 2px 7px;
+  margin-bottom: 4px;
+}
+.md-card-head h4 { font-size: 1.04rem; margin: 0; color: var(--ink); }
+.md-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.md-var-badge {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  background: #fbfaf5;
+}
+.md-loc-link, .md-loc-btn {
+  font-size: .76rem;
+  color: var(--blue-dark);
+  border: 1px solid #cdd7ea;
+  background: var(--blue-soft);
+  padding: 2px 8px;
+  text-decoration: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+.md-source { font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
+.md-prompt { font-size: .95rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.6; }
+.md-inputs { display: grid; gap: 8px; margin-bottom: 12px; }
+.md-choice-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: #fcfbf8;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.md-num-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.md-field-label { display: grid; gap: 4px; font-size: .82rem; font-weight: 650; color: var(--nav); }
+.md-field-input {
+  border: 1px solid #9fa7b5;
+  padding: 7px 9px;
+  font-size: .92rem;
+  background: #fff;
+  border-radius: 0;
+}
+.md-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.md-check-btn {
+  border: 1px solid var(--blue-dark);
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 7px 14px;
+  font-size: .84rem;
+  font-weight: 700;
+  border-radius: 0;
+  cursor: pointer;
+}
+.md-check-btn:hover { background: var(--blue); border-color: var(--blue); }
+.md-next-btn, .md-exp-btn {
+  border: 1px solid var(--line);
+  background: #fbfaf5;
+  color: var(--ink);
+  padding: 7px 12px;
+  font-size: .84rem;
+  font-weight: 650;
+  border-radius: 0;
+  cursor: pointer;
+}
+.md-next-btn:hover, .md-exp-btn:hover { background: #efece2; }
+.md-status { font-size: .84rem; font-weight: 700; margin-left: 4px; }
+.md-card[data-md-state="correct"] .md-status { color: var(--good); }
+.md-card[data-md-state="wrong"] .md-status { color: var(--bad); }
+.md-explain {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--blue);
+  background: var(--worked, #f8f5ec);
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+@media print {
+  .site-changelog, #mother-drills, .cue-drill-link { display: none !important; }
+}
 </style>
 </head>
 <body data-density="screen">
@@ -378,6 +567,7 @@ body[data-density="print"] .os-script-item, body[data-density="print"] .os-scrip
       <button type="button" class="os-tab" role="tab" data-switch-view="a4-os" aria-selected="true">① 2 页 A4 考场纸（打印用）</button>
       <button type="button" class="os-tab" role="tab" data-switch-view="boot-60m" aria-selected="false">② 考前 1 小时练手（12 题）</button>
       <button type="button" class="os-tab" role="tab" data-switch-view="full-mock-check" aria-selected="false">③ 65 题真题查纸自测</button>
+      <button type="button" class="os-tab" role="tab" data-switch-view="mother-drills" aria-selected="false">④ 原题换数刷变种（56 题）</button>
     </nav>
     <div class="os-timer-bar">
       <span>倒计时</span>
@@ -401,6 +591,7 @@ body[data-density="print"] .os-script-item, body[data-density="print"] .os-scrip
     <a class="os-btn" href="./CDT502-1h-Exam-OS-A4.pdf" download>下载 2 页 PDF</a>
   </div>
 </div>
+<details class="site-changelog no-print"><summary>更新记录 · 最新 1h v4（2026-12-08）· 16 章人味打磨与 14 类原题换数刷变种</summary><div class="cl-body"><div class="cl-entry"><div class="cl-head"><strong>R25 / E15 / 1h v4</strong><span class="cl-date">2026-12-08</span><span class="cl-tag">16 章人味打磨与 14 类原题换数刷变种</span></div><ul class="cl-list"><li>16 章对照两次透题课录音逐章重写打磨：补齐悬空考点、理顺零基础阅读顺序、去掉 AI 压缩电报腔与重复复读。</li><li>修复多处硬伤：第 10 章企鹅相关系数误写与折线图错粘散点图模板、第 12 章反单调性「互逆」误述、第 3 章 6 道题干括号剧透答案、第 5 章「另一台门禁」断链与组合数先用后讲、第 13 章 6h 悬空「头盔」与混淆矩阵行列颠倒、第 14 章 y 实测值错标 predicted 与梯度曲线横轴矛盾、第 15 章决策边界漏「阈值 0.5」前提、第 16 章补齐朴素贝叶斯与支持向量机中文名。</li><li>新增「原题换数刷变种」专项练题台：把老师点名「换数字、换场景照考」的 14 类母题（含不放回抽球、Q2 条件独立、第 51 次硬币、正态拼接、Q3 Z 值、指数等待、系统与配额抽样、k-means、频繁项集、回归误差、梯度更新、Q8 批次尾批、Q9 逻辑回归、KNN 与 Gini）做成 56 道换数变种，每类支持一键换新数反复刷通。</li></ul></div><div class="cl-entry"><div class="cl-head"><strong>R24 / E14</strong><span class="cl-date">2026-12-08</span><span class="cl-tag">拆分「明确不考」与「考察边界」，修正梯度与 PCA 误标</span></div><ul class="cl-list"><li>拆清「真正整块不考」与「考概念或基础算、不考深算的考察边界」，移除容易误跳必拿分的跳过轻考按钮。</li><li>修正考试范围说明里关于 PCA 与梯度下降手算边界的误标表述。</li></ul></div><div class="cl-entry"><div class="cl-head"><strong>1h v3</strong><span class="cl-date">2026-12-08</span><span class="cl-tag">1 小时 A4 考场纸重构为打印优先双栏 2 页大字排版</span></div><ul class="cl-list"><li>删除网页搜索框与快捷键等电脑黑话，正反双栏布局并在浏览器打印出口稳控 2 页 A4。</li><li>Part C 英文术语表拆分成 45 条独立单行，去掉斜杠捆绑。</li></ul></div><div class="cl-entry"><div class="cl-head"><strong>R23 / E13</strong><span class="cl-date">2026-12-07</span><span class="cl-tag">补齐悬空概念与零基础顺读，上线 6h 独立版</span></div><ul class="cl-list"><li>补齐 FP-Growth 等悬空概念、跨章串联与中文提词按钮，新增 6 小时极速版与 65 题英文模拟卷。</li></ul></div></div></details>
 <div class="os-sheets">
   <article class="os-sheet" id="os-sheet-1">
     <header class="os-sheet-header">
@@ -571,6 +762,7 @@ body[data-density="print"] .os-script-item, body[data-density="print"] .os-scrip
 </figure><label class="written-field" for="mock-e1-written"><span>Your answer</span><textarea id="mock-e1-written" rows="4" maxlength="3000" data-mock-response></textarea></label><div class="mock-item-actions"><button type="button" class="os-btn" data-mock-check-one="mock-e1">查纸核对本题</button></div><div class="mock-answer" hidden></div></article><article id="mock-e2" class="mock-item" data-mock-item="mock-e2"><div class="mock-item-heading"><h4>E2</h4><div class="mock-head-right"><div class="coord-group"><button type="button" class="coord-pill" data-jump-coord="P2-7" data-jump-from="full-mock-check">看打印纸 · 反面⑬ Part E 模板</button><button type="button" class="coord-pill" data-jump-coord="P2-3" data-jump-from="full-mock-check">看打印纸 · 反面⑨ ML 与深度</button></div><span>4 marks</span></div></div><p class="mock-zh-hint" hidden>考点：ml-task-types · 词汇：label=标签（标准答案）</p><p class="mock-prompt" id="mock-e2-prompt">A delivery company records trip distance, parcel count and actual delivery time. Plan A learns from past records to predict delivery time for a new trip. Plan B groups past trips by distance and parcel count. For each plan, name the type of learning, say what label it uses, and state its output. Describe one check for each plan. Name what you would compare.</p><label class="written-field" for="mock-e2-written"><span>Your answer</span><textarea id="mock-e2-written" rows="4" maxlength="3000" data-mock-response></textarea></label><div class="mock-item-actions"><button type="button" class="os-btn" data-mock-check-one="mock-e2">查纸核对本题</button></div><div class="mock-answer" hidden></div></article><article id="mock-e3" class="mock-item" data-mock-item="mock-e3"><div class="mock-item-heading"><h4>E3</h4><div class="mock-head-right"><div class="coord-group"><button type="button" class="coord-pill" data-jump-coord="P2-7" data-jump-from="full-mock-check">看打印纸 · 反面⑬ Part E 模板</button><button type="button" class="coord-pill" data-jump-coord="P1-2" data-jump-from="full-mock-check">看打印纸 · 正面② 数据与度量</button></div><span>4 marks</span></div></div><p class="mock-zh-hint" hidden>考点：data-quality · 词汇：humidity=湿度</p><p class="mock-prompt" id="mock-e3-prompt">A greenhouse log allows relative humidity readings from 0% to 100%. Each inspection has its own ID. An export contains readings of −3% and 108%, and two rows have the same inspection ID. Identify the two data-quality issues and explain how you would check and handle each before reporting the distribution.</p><label class="written-field" for="mock-e3-written"><span>Your answer</span><textarea id="mock-e3-written" rows="4" maxlength="3000" data-mock-response></textarea></label><div class="mock-item-actions"><button type="button" class="os-btn" data-mock-check-one="mock-e3">查纸核对本题</button></div><div class="mock-answer" hidden></div></article></section></div>
 <div class="mock-bottom-bar"><button type="button" class="os-btn os-btn-primary" id="mock-grade-all-bottom">交卷并逐题对齐解析</button></div>
 </section>
+  <section class="os-view view chapter no-print" id="mother-drills" data-view="mother-drills" hidden aria-labelledby="mother-drills-title"><header class="chapter-head"><p class="kicker">透题原题变种实训 · 14 类 × 4 组换数 ＝ 56 道新题</p><h2 id="mother-drills-title">原题换数刷变种（学会套路，换什么数字都拿分）</h2><p class="lead">老师明确说「换数字、换场景照考，不考原题死背」的 14 类高频母题集中在这里。每道题答对自动记录，点「换一题」马上生成另一组数练手，刷完再进 65 题英文模拟卷。</p><div class="md-toolbar"><div class="md-filters" role="group" aria-label="筛选母题类型"><button type="button" class="md-filter-btn" data-md-filter="all" aria-pressed="true">全部 14 类</button><button type="button" class="md-filter-btn" data-md-filter="todo" aria-pressed="false">只看未刷通</button><button type="button" class="md-filter-btn" data-md-filter="p1" aria-pressed="false">Ch 1–8 概率统计</button><button type="button" class="md-filter-btn" data-md-filter="p2" aria-pressed="false">Ch 9–16 挖掘与 ML</button></div><div class="md-progress-pill" id="md-progress-pill">已刷通 <strong id="md-pass-count">0</strong> / 14 类母题</div></div></header><div class="chapter-body md-grid"><article class="md-card" id="md-without-replacement" data-md-id="md-without-replacement" data-md-group="p1"><div class="md-card-head"><div><span class="md-ch-tag">Ch 4 · 母题 01</span><h4>不放回条件概率（抽绿球原题换场景）</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P1-2" data-jump-from="mother-drills" data-md-a4="P1-2">看打印纸 · P1-2</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 1 · 录音 3（不放回照考，只换绿球原数） · 变化规律：同一类少 1 时分子与分母都减 1；若第一次拿的是另一类，分母减 1、目标分子不变。</p><div class="md-prompt" data-md-prompt>袋子里原有 6 个蓝球和 4 个红球，不放回摸球（without replacement）。已知第一次摸到蓝球，第二次仍摸到蓝球的概率是多少？（填小数或分数，如 5/9）</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-without-replacement">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-without-replacement">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-without-replacement" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-q2-cond-indep" data-md-id="md-q2-cond-indep" data-md-group="p1"><div class="md-card-head"><div><span class="md-ch-tag">Ch 4 · 母题 02</span><h4>纯小数条件概率与独立性判断（Q2 原题变种）</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P1-2" data-jump-from="mother-drills" data-md-a4="P1-2">看打印纸 · P1-2</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · 课堂 Q2（不管独不独立除法都适用） · 变化规律：先用 P(A)×P(B) 对比 P(A∩B) 判是否独立；不管独不独立，条件概率一律用除法 P(A∩B) 除以给定条件概率。</p><div class="md-prompt" data-md-prompt>已知 P(A)＝0.6，P(B)＝0.4，P(A∩B)＝0.12。分别算 P(A)×P(B)、P(B | A) 和 P(A | B)，再判断独立填 1 或 0（独立填 1，不独立填 0）。</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-q2-cond-indep">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-q2-cond-indep">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-q2-cond-indep" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-coin51" data-md-id="md-coin51" data-md-group="p1"><div class="md-card-head"><div><span class="md-ch-tag">Ch 3 · 母题 03</span><h4>第 51 次硬币与三类概率辨析</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P1-2" data-jump-from="mother-drills" data-md-a4="P1-2">看打印纸 · P1-2</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 1 · 录音 3（第 51 次硬币必问与古典/经验/主观） · 变化规律：公平器件看单次等可能，历史次数不影响下一次；无数据个人估是主观，查历史频数是经验（实证）。</p><div class="md-prompt" data-md-prompt>一枚公平硬币连掷 80 次，出现 52 次正面、28 次反面。第 81 次掷出正面的概率是多少？</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-coin51">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-coin51">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-coin51" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-empirical-rule" data-md-id="md-empirical-rule" data-md-group="p1"><div class="md-card-head"><div><span class="md-ch-tag">Ch 6 · 母题 04</span><h4>正态分布经验法则多区段拼接</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P1-4" data-jump-from="mother-drills" data-md-a4="P1-4">看打印纸 · P1-4</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">两次透题课共同强调 · 经验法则必考且可能考不止一次 · 变化规律：看到 N(μ, σ²) 先把第二项方差开方成 σ，再用 (边界−μ)÷σ 换格数，对照 34% / 13.5% / 2.35% / 0.15% 拼块。</p><div class="md-prompt" data-md-prompt>等待时间服从正态分布 N(20, 16)（第二项是方差）。求落在 12 分钟到 24 分钟之间的概率（可填百分数如 81.5% 或小数 0.815）。</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-empirical-rule">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-empirical-rule">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-empirical-rule" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-q3-zscore" data-md-id="md-q3-zscore" data-md-group="p1"><div class="md-card-head"><div><span class="md-ch-tag">Ch 7 · 母题 05</span><h4>Z 值正算、反算与英文口述（Q3 原题变种）</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P1-4" data-jump-from="mother-drills" data-md-a4="P1-4">看打印纸 · P1-4</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · Q3 与透题课 1 身高例题 · 变化规律：z ＝ (x−μ)÷σ，反推 x ＝ μ＋z×σ；写 below the mean 时不要再把负号带进英文里。</p><div class="md-prompt" data-md-prompt>正态总体均值 μ＝80，方差为 16（注意是方差）。某个测量值 x＝72，它的 Z 值是多少？</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-q3-zscore">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-q3-zscore">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-q3-zscore" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-exp-wait" data-md-id="md-exp-wait" data-md-group="p1"><div class="md-card-head"><div><span class="md-ch-tag">Ch 8 · 母题 06</span><h4>指数分布速率换算与等待概率</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P1-1" data-jump-from="mother-drills" data-md-a4="P1-1">看打印纸 · P1-1</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 1 · 录音 4（指数公式与单位换算） · 变化规律：看清题给的是速率 λ（台/时）还是平均时间 1/λ；算分钟方差先把 E(X) 换成分钟再平方。</p><div class="md-prompt" data-md-prompt>客服电话平均每小时呼入 λ＝4 次（指数分布）。以分钟为单位时，等待下一次呼入时间的期望 E(X) 是多少分钟？</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-exp-wait">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-exp-wait">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-exp-wait" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-sampling-calc" data-md-id="md-sampling-calc" data-md-group="p1"><div class="md-card-head"><div><span class="md-ch-tag">Ch 9 · 母题 07</span><h4>系统抽样编号与配额抽样人数</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P1-5" data-jump-from="mother-drills" data-md-a4="P1-5">看打印纸 · P1-5</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · 录音 7（点名必考与极可能计算） · 变化规律：系统抽样第 k 个 ＝ 起点 ＋ (k−1)×步长；配额抽样分母永远用全总体总人数，乘目标样本量。</p><div class="md-prompt" data-md-prompt>系统抽样：全体共 N＝720 人按 1..720 编号，准备抽取样本 n＝45 人。若随机起点 start＝11（即第 1 个入样编号），求步长 step 和第 5 个入样编号。</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-sampling-calc">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-sampling-calc">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-sampling-calc" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-kmeans-step" data-md-id="md-kmeans-step" data-md-group="p2"><div class="md-card-head"><div><span class="md-ch-tag">Ch 11 · 母题 08</span><h4>二维整数 k-means 距离与质心（含勾股整数）</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P2-2" data-jump-from="mother-drills" data-md-a4="P2-2">看打印纸 · P2-2</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · k-means 必考计算与 Q7 · 变化规律：欧氏距离问长度必开根号 √[(x₂−x₁)²＋(y₂−y₁)²]；质心则是同簇点的 x、y 坐标各自取平均。</p><div class="md-prompt" data-md-prompt>k＝2，质心 A(2, 1)、质心 B(8, 3)。新点 P(5, 5) 到 A 的欧氏距离、到 B 的欧氏距离平方各是多少？（到 A 请开方，到 B 填距离平方）</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-kmeans-step">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-kmeans-step">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-kmeans-step" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-itemset-mono" data-md-id="md-itemset-mono" data-md-group="p2"><div class="md-card-head"><div><span class="md-ch-tag">Ch 12 · 母题 09</span><h4>支持度计算（含 ≥ 边界）与反单调性双坑</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P2-2" data-jump-from="mother-drills" data-md-a4="P2-2">看打印纸 · P2-2</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · 主录音开场（频繁项集与 Apriori/FP-Growth） · 变化规律：支持度分母永用总订单数，同单同商品买多份仍计 1 笔；support ≥ 阈值即频繁，只推子集频繁与超集不频繁。</p><div class="md-prompt" data-md-prompt>共 20 笔小票，其中 5 笔含有 {牛奶, 面包}（有一笔小票买了 3 盒牛奶和 2 袋面包），另有 3 笔只含牛奶。{牛奶, 面包} 的支持度是多少？</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-itemset-mono">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-itemset-mono">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-itemset-mono" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-reg-loss" data-md-id="md-reg-loss" data-md-group="p2"><div class="md-card-head"><div><span class="md-ch-tag">Ch 14 · 母题 10</span><h4>线性回归预测与 MAE / MSE / RMSE 对比计算</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P2-5" data-jump-from="mother-drills" data-md-a4="P2-5">看打印纸 · P2-5</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · 主录音 2（回归误差、异常点与公式手算） · 变化规律：逐条先算残差 e＝y−ŷ，取绝对值平均得 MAE，先平方再平均得 MSE，最后开根得 RMSE。</p><div class="md-prompt" data-md-prompt>用配送时间模型 ŷ＝5＋2x₁＋4x₂（x₁ 公里数，x₂ 件数）预测 3 公里、2 件包裹的耗时 ŷ，并计算该条实测 y＝22 时的残差 e＝y−ŷ。</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-reg-loss">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-reg-loss">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-reg-loss" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-grad-update" data-md-id="md-grad-update" data-md-group="p2"><div class="md-card-head"><div><span class="md-ch-tag">Ch 14 · 母题 11</span><h4>梯度下降单步更新与正则化罚项（含正负梯度）</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P2-5" data-jump-from="mother-drills" data-md-a4="P2-5">看打印纸 · P2-5</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · 主录音 3（梯度、学习率与正则化手算） · 变化规律：梯度下降套公式 w_new ＝ w_old − η×gradient（注意负号变正）；正则化只罚权重 w，偏置 b 不算进去。</p><div class="md-prompt" data-md-prompt>当前权重 w＝6，学习率 η＝0.2，当前梯度为 ＋15。用梯度下降更新一次，新权重 w_new 是多少？</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-grad-update">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-grad-update">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-grad-update" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-q8-batches" data-md-id="md-q8-batches" data-md-group="p2"><div class="md-card-head"><div><span class="md-ch-tag">Ch 14 · 母题 12</span><h4>训练批数、尾批余数与多轮总更新（Q8 原题变种）</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P2-5" data-jump-from="mother-drills" data-md-a4="P2-5">看打印纸 · P2-5</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · 课堂 Q8（保留/丢弃最后一个小 batch） · 变化规律：保留尾批向上取整，多出余数算 1 批；丢弃尾批向下取整只算满批；每轮更新数再乘轮数得总更新。</p><div class="md-prompt" data-md-prompt>共 960 条样本，batch size ＝ 80，训练 5 个 epoch（每批更新 1 次）。求每个 epoch 的更新次数和全程总更新次数。</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-q8-batches">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-q8-batches">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-q8-batches" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-q9-logistic" data-md-id="md-q9-logistic" data-md-group="p2"><div class="md-card-head"><div><span class="md-ch-tag">Ch 15 · 母题 13</span><h4>逻辑回归三步计算、调阈值与边界（Q9 变种）</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P2-6" data-jump-from="mother-drills" data-md-a4="P2-6">看打印纸 · P2-6</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · 邮件三步与课堂 Q9 · 变化规律：先算线性得分 z ＝ b＋Σwᵢxᵢ，再用题给 Sigmoid 值 p 对照阈值（p ≥ 阈值判 1）；只有阈值＝0.5 时边界才对应 z＝0。</p><div class="md-prompt" data-md-prompt>分类模型得分 z＝−3＋2x₁＋1x₂，已知 σ(1)＝0.731，σ(2)＝0.881。输入 x₁＝2, x₂＝1：求 z，并在阈值 0.80 下判类别（1 或 0）。</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-q9-logistic">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-q9-logistic">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-q9-logistic" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article><article class="md-card" id="md-knn-gini" data-md-id="md-knn-gini" data-md-group="p2"><div class="md-card-head"><div><span class="md-ch-tag">Ch 16 · 母题 14</span><h4>KNN 投票回归与决策树 Gini 不纯度手算</h4></div><div class="md-head-right"><button type="button" class="coord-pill md-loc-btn" data-jump-coord="P2-6" data-jump-from="mother-drills" data-md-a4="P2-6">看打印纸 · P2-6</button><span class="md-var-badge" data-md-var-badge>变种 1 / 4</span></div></div><p class="md-source">透题课 2 · KNN 与决策树高频必算 · 变化规律：KNN 分类看最近 k 个多数票、回归取这 k 个目标值平均；Gini ＝ 1 − Σpₖ²（全同类最纯为 0，对半最杂为 0.5）。</p><div class="md-prompt" data-md-prompt>待测样本距 5 个训练样本的距离平方依次是：S₁＝2（标签 1）、S₂＝5（标签 0）、S₃＝5（标签 1）、S₄＝10（标签 0）、S₅＝13（标签 0）。若用 k＝3 的 KNN 分类，预测类别是 1 还是 0？</div><div class="md-inputs" data-md-inputs></div><div class="md-actions"><button type="button" class="primary md-check-btn" data-md-check="md-knn-gini">核对本题</button><button type="button" class="exam-link md-next-btn" data-md-next="md-knn-gini">换一题（新数字）</button><button type="button" class="exam-link md-exp-btn" data-md-toggle-exp="md-knn-gini" hidden>查看解法</button><span class="md-status" data-md-status></span></div><div class="md-explain" data-md-explain hidden></div></article></div><script type="application/json" id="cdt502-mother-drills-data">[{"id": "md-without-replacement", "ch": "Ch 4", "chId": "events", "coord": "P1-2", "group": "p1", "title": "不放回条件概率（抽绿球原题换场景）", "source": "透题课 1 · 录音 3（不放回照考，只换绿球原数）", "rule": "同一类少 1 时分子与分母都减 1；若第一次拿的是另一类，分母减 1、目标分子不变。", "variants": [{"kind": "num", "prompt": "袋子里原有 6 个蓝球和 4 个红球，不放回摸球（without replacement）。已知第一次摸到蓝球，第二次仍摸到蓝球的概率是多少？（填小数或分数，如 5/9）", "answer": 0.5555555555555556, "tol": 0.004, "explain": "不放回拿走 1 个蓝球后，袋里剩 9 个球，其中蓝球剩 5 个，所以 P(第二次蓝 | 第一次蓝) ＝ 5÷9 ≈ 0.556。"}, {"kind": "num", "prompt": "抽奖箱有 12 张券，其中 3 张一等奖。不放回抽两次，已知第 1 个人抽走了一等奖，第 2 个人接着抽中一等奖的概率是多少？", "answer": 0.18181818181818182, "tol": 0.004, "explain": "总券数少 1 剩 11 张，一等奖少 1 剩 2 张，所以是 2÷11 ≈ 0.182。"}, {"kind": "num", "prompt": "一批 10 个零件里有 3 个次品、7 个正品，逐个不放回质检。已知第 1 个检出的是正品，第 2 个检出次品的概率是多少？", "answer": 0.3333333333333333, "tol": 0.004, "explain": "第 1 个拿走的是正品，总数减 1 剩 9 个，但次品数量没少仍是 3 个，所以是 3÷9 ＝ 1/3 ≈ 0.333。"}, {"kind": "num", "prompt": "一组 8 张门票里有 5 张内场票。不放回依次抽取，已知前 2 张抽走的都是内场票，第 3 张仍是内场票的概率是多少？", "answer": 0.5, "tol": 0.004, "explain": "抽走 2 张内场票后，共剩 6 张票，其中内场票剩 3 张，所以是 3÷6 ＝ 0.5。"}]}, {"id": "md-q2-cond-indep", "ch": "Ch 4", "chId": "events", "coord": "P1-2", "group": "p1", "title": "纯小数条件概率与独立性判断（Q2 原题变种）", "source": "透题课 2 · 课堂 Q2（不管独不独立除法都适用）", "rule": "先用 P(A)×P(B) 对比 P(A∩B) 判是否独立；不管独不独立，条件概率一律用除法 P(A∩B) 除以给定条件概率。", "variants": [{"kind": "multi_num", "prompt": "已知 P(A)＝0.6，P(B)＝0.4，P(A∩B)＝0.12。分别算 P(A)×P(B)、P(B | A) 和 P(A | B)，再判断独立填 1 或 0（独立填 1，不独立填 0）。", "blanks": [{"label": "P(A)×P(B)", "answer": 0.24, "tol": 0.004}, {"label": "P(B | A)", "answer": 0.2, "tol": 0.004}, {"label": "P(A | B)", "answer": 0.3, "tol": 0.004}, {"label": "独立吗(1/0)", "answer": 0, "tol": 0.01}], "explain": "0.6×0.4＝0.24 ≠ 0.12，所以不独立（0）。但除法照用：P(B|A)＝0.12÷0.6＝0.2，P(A|B)＝0.12÷0.4＝0.3。"}, {"kind": "multi_num", "prompt": "已知 P(A)＝0.5，P(B)＝0.8，P(A∩B)＝0.20。依次算 P(A)×P(B)、P(B | A)、P(A | B) 以及是否独立（独立填 1，不独立填 0）。", "blanks": [{"label": "P(A)×P(B)", "answer": 0.4, "tol": 0.004}, {"label": "P(B | A)", "answer": 0.4, "tol": 0.004}, {"label": "P(A | B)", "answer": 0.25, "tol": 0.004}, {"label": "独立吗(1/0)", "answer": 0, "tol": 0.01}], "explain": "0.5×0.8＝0.40 ≠ 0.20，不独立（0）。P(B|A)＝0.20÷0.5＝0.40，P(A|B)＝0.20÷0.8＝0.25。"}, {"kind": "multi_num", "prompt": "已知 P(A)＝0.5，P(B)＝0.6，P(A∩B)＝0.30。依次算 P(A)×P(B)、P(B | A)、P(A | B) 以及是否独立（独立填 1，不独立填 0）。", "blanks": [{"label": "P(A)×P(B)", "answer": 0.3, "tol": 0.004}, {"label": "P(B | A)", "answer": 0.6, "tol": 0.004}, {"label": "P(A | B)", "answer": 0.5, "tol": 0.004}, {"label": "独立吗(1/0)", "answer": 1, "tol": 0.01}], "explain": "0.5×0.6＝0.30 ＝ P(A∩B)，两者独立（1）。此时 P(B|A)＝0.30÷0.5＝0.6 刚好等于 P(B)，P(A|B)＝0.5。"}, {"kind": "multi_num", "prompt": "已知 P(A)＝0.4，P(B)＝0.5，P(A∩B)＝0.10。依次算 P(A)×P(B)、P(B | A)、P(A | B) 以及是否独立（独立填 1，不独立填 0）。", "blanks": [{"label": "P(A)×P(B)", "answer": 0.2, "tol": 0.004}, {"label": "P(B | A)", "answer": 0.25, "tol": 0.004}, {"label": "P(A | B)", "answer": 0.2, "tol": 0.004}, {"label": "独立吗(1/0)", "answer": 0, "tol": 0.01}], "explain": "0.4×0.5＝0.20 ≠ 0.10，不独立（0）。P(B|A)＝0.10÷0.4＝0.25，P(A|B)＝0.10÷0.5＝0.20。"}]}, {"id": "md-coin51", "ch": "Ch 3", "chId": "probability", "coord": "P1-2", "group": "p1", "title": "第 51 次硬币与三类概率辨析", "source": "透题课 1 · 录音 3（第 51 次硬币必问与古典/经验/主观）", "rule": "公平器件看单次等可能，历史次数不影响下一次；无数据个人估是主观，查历史频数是经验（实证）。", "variants": [{"kind": "num", "prompt": "一枚公平硬币连掷 80 次，出现 52 次正面、28 次反面。第 81 次掷出正面的概率是多少？", "answer": 0.5, "tol": 0.004, "explain": "前 80 次的 52/80 只是过去比例；公平硬币每次彼此独立，第 81 次正反等可能，概率仍是 0.5。"}, {"kind": "num", "prompt": "一颗公平六面骰子连掷 30 次，6 点出现了 11 次。第 31 次掷出 6 点的概率是多少？（可填分数或小数，保留三位）", "answer": 0.16666666666666666, "tol": 0.004, "explain": "公平骰子各次独立，第 31 次六个面依然等可能，所以是 1/6 ≈ 0.167，绝不是 11/30。"}, {"kind": "choice", "prompt": "校车过去 60 天里有 9 天在早高峰晚点超过 10 分钟，运营组据此估计明天早高峰晚点概率为 0.15。这属于哪类概率？", "options": ["Classical probability（古典概率）", "Empirical probability（经验/实证概率）", "Subjective probability（主观概率）"], "answer": 1, "explain": "用过去 60 天的实测记录比例（9÷60＝0.15）估计概率，属于经验/实证概率（empirical probability）。"}, {"kind": "choice", "prompt": "一位新主管没有任何历史记录，只凭直觉判断新产品本周有 70% 机会畅销。这属于哪类概率？", "options": ["Classical probability（古典概率）", "Empirical probability（经验/实证概率）", "Subjective probability（主观概率）"], "answer": 2, "explain": "没有等可能总数也没有历史频率记录，纯粹靠个人判断，属于主观概率（subjective probability）。"}]}, {"id": "md-empirical-rule", "ch": "Ch 6", "chId": "normal", "coord": "P1-4", "group": "p1", "title": "正态分布经验法则多区段拼接", "source": "两次透题课共同强调 · 经验法则必考且可能考不止一次", "rule": "看到 N(μ, σ²) 先把第二项方差开方成 σ，再用 (边界−μ)÷σ 换格数，对照 34% / 13.5% / 2.35% / 0.15% 拼块。", "variants": [{"kind": "num", "prompt": "等待时间服从正态分布 N(20, 16)（第二项是方差）。求落在 12 分钟到 24 分钟之间的概率（可填百分数如 81.5% 或小数 0.815）。", "answer": 0.815, "tol": 0.004, "explain": "方差 16 开方得 σ＝4。12 在均值左 2 格（47.5%），24 在右 1 格（34%），跨中相加 47.5%＋34%＝81.5%（0.815）。"}, {"kind": "num", "prompt": "零件长度服从 N(50, 9)。求长度在 53 到 56 之间的概率。", "answer": 0.135, "tol": 0.004, "explain": "方差 9 开方得 σ＝3。53 和 56 在均值右侧 1 格到 2 格（同侧第 2 块积木），47.5%−34%＝13.5%（0.135）。"}, {"kind": "num", "prompt": "测验分数服从 N(72, 25)。求分数低于 67 分的近似概率。", "answer": 0.16, "tol": 0.004, "explain": "方差 25 开方得 σ＝5。67 在均值左侧 1 格，低于 67 没过均值，用左半 50%−34%＝16%（0.16）。"}, {"kind": "num", "prompt": "配送用时服从 N(30, 4)。求用时超过 34 分钟的近似概率。", "answer": 0.025, "tol": 0.004, "explain": "方差 4 开方得 σ＝2。34 在均值右侧 2 格，超过 34 为右两格以外单尾：50%−47.5%＝2.5%（0.025）。"}]}, {"id": "md-q3-zscore", "ch": "Ch 7", "chId": "zscore", "coord": "P1-4", "group": "p1", "title": "Z 值正算、反算与英文口述（Q3 原题变种）", "source": "透题课 2 · Q3 与透题课 1 身高例题", "rule": "z ＝ (x−μ)÷σ，反推 x ＝ μ＋z×σ；写 below the mean 时不要再把负号带进英文里。", "variants": [{"kind": "num", "prompt": "正态总体均值 μ＝80，方差为 16（注意是方差）。某个测量值 x＝72，它的 Z 值是多少？", "answer": -2, "tol": 0.004, "explain": "先开方得 σ＝√16＝4，再算 z＝(72−80)÷4＝−2。"}, {"kind": "num", "prompt": "某测试均值 μ＝65，标准差 σ＝6。一位同学的 Z 值是 −1.5，他的原始得分 x 是多少？", "answer": 56, "tol": 0.01, "explain": "先乘后加：x＝μ＋z×σ＝65＋(−1.5)×6＝65−9＝56。"}, {"kind": "choice", "prompt": "正态总体均值 120、标准差 5，测量值为 110。选出英文意义完全正确的一项。", "options": ["2 standard deviations above the mean", "2 standard deviations below the mean", "-2 standard deviations below the mean", "10 standard deviations below the mean"], "answer": 1, "explain": "z＝(110−120)÷5＝−2，代表低于均值 2 个标准差，below 已表达负方向，绝不再写 -2。"}, {"kind": "num", "prompt": "甲班（μ＝75, σ＝5）小李考 82.5 分；乙班（μ＝60, σ＝4）小王考 68 分。两人 Z 值更高的那位 Z 值是多少？", "answer": 2, "tol": 0.004, "explain": "小李 z＝(82.5−75)÷5＝1.5；小王 z＝(68−60)÷4＝2.0。所以更高 Z 值是 2。"}]}, {"id": "md-exp-wait", "ch": "Ch 8", "chId": "exponential", "coord": "P1-1", "group": "p1", "title": "指数分布速率换算与等待概率", "source": "透题课 1 · 录音 4（指数公式与单位换算）", "rule": "看清题给的是速率 λ（台/时）还是平均时间 1/λ；算分钟方差先把 E(X) 换成分钟再平方。", "variants": [{"kind": "num", "prompt": "客服电话平均每小时呼入 λ＝4 次（指数分布）。以分钟为单位时，等待下一次呼入时间的期望 E(X) 是多少分钟？", "answer": 15, "tol": 0.01, "explain": "每小时 4 次，平均间隔 1÷4 小时，换算成 0.25×60＝15 分钟。"}, {"kind": "num", "prompt": "接上题，平均每小时呼入 λ＝4 次（即平均等 15 分钟）。若以分钟为单位算方差 Var(X)，数值是多少分钟²？", "answer": 225, "tol": 0.01, "explain": "指数分布 Var(X)＝E(X)²。先换分钟均值 15 分钟，再平方得 15²＝225 分钟²（切忌用小时方差 1/16 直接乘 60）。"}, {"kind": "num", "prompt": "快递员平均等待上一单完成的时间是 12 分钟（即 E(X)＝12 分钟，指数分布）。求等价的每小时到达速率 λ（单位：次/小时）。", "answer": 5, "tol": 0.01, "explain": "平均等 12 分钟即 12÷60＝0.2 小时，取倒数 λ＝1÷0.2＝5 次/小时。"}, {"kind": "num", "prompt": "某窗口到达率 λ＝3 人/小时，已知 e^(−1) ≈ 0.368，e^(−0.5) ≈ 0.607。求等待超过 10 分钟、且不超过 20 分钟的概率 P(10＜X≤20)（以分钟或小时对齐算出数值）。", "answer": 0.239, "tol": 0.005, "explain": "10 分＝1/6 时（λa＝0.5），20 分＝1/3 时（λb＝1）。P(a＜X≤b)＝F(b)−F(a)＝e^(−0.5)−e^(−1)＝0.607−0.368＝0.239。"}]}, {"id": "md-sampling-calc", "ch": "Ch 9", "chId": "sampling", "coord": "P1-5", "group": "p1", "title": "系统抽样编号与配额抽样人数", "source": "透题课 2 · 录音 7（点名必考与极可能计算）", "rule": "系统抽样第 k 个 ＝ 起点 ＋ (k−1)×步长；配额抽样分母永远用全总体总人数，乘目标样本量。", "variants": [{"kind": "multi_num", "prompt": "系统抽样：全体共 N＝720 人按 1..720 编号，准备抽取样本 n＝45 人。若随机起点 start＝11（即第 1 个入样编号），求步长 step 和第 5 个入样编号。", "blanks": [{"label": "步长 step", "answer": 16, "tol": 0.01}, {"label": "第 5 个编号", "answer": 75, "tol": 0.01}], "explain": "step＝720÷45＝16。第 5 个＝起点＋(5−1)×16＝11＋64＝75。"}, {"kind": "multi_num", "prompt": "系统抽样：N＝1,200 条订单抽取 n＝50 条。随机起点 start＝18（第 1 条），求步长 step 和第 7 条入样编号。", "blanks": [{"label": "步长 step", "answer": 24, "tol": 0.01}, {"label": "第 7 条编号", "answer": 162, "tol": 0.01}], "explain": "step＝1200÷50＝24。第 7 条＝18＋(7−1)×24＝18＋144＝162。"}, {"kind": "num", "prompt": "配额抽样：某区总人口 3,600 人（其中男 1,800、女 1,800），当中「25–39 岁女性」共 450 人。现全区共抽 160 人，这组应分多少配额？", "answer": 20, "tol": 0.01, "explain": "分母用全区总人数 3,600（别除女性总数 1,800!）：450÷3,600×160＝(1/8)×160＝20 人。"}, {"kind": "num", "prompt": "配额抽样：全校共 2,500 名学生，其中一年级女生有 320 人。现全校按比例抽取 200 名学生填问卷，该组配额算得小数后应四舍五入取整为几人？", "answer": 26, "tol": 0.01, "explain": "320÷2,500×200＝320÷12.5＝25.6，四舍五入取整得 26 人。"}]}, {"id": "md-kmeans-step", "ch": "Ch 11", "chId": "clustering", "coord": "P2-2", "group": "p2", "title": "二维整数 k-means 距离与质心（含勾股整数）", "source": "透题课 2 · k-means 必考计算与 Q7", "rule": "欧氏距离问长度必开根号 √[(x₂−x₁)²＋(y₂−y₁)²]；质心则是同簇点的 x、y 坐标各自取平均。", "variants": [{"kind": "multi_num", "prompt": "k＝2，质心 A(2, 1)、质心 B(8, 3)。新点 P(5, 5) 到 A 的欧氏距离、到 B 的欧氏距离平方各是多少？（到 A 请开方，到 B 填距离平方）", "blanks": [{"label": "P 到 A 欧氏距离", "answer": 5, "tol": 0.01}, {"label": "P 到 B 距离平方", "answer": 13, "tol": 0.01}], "explain": "P 到 A：√[(5−2)²＋(5−1)²]＝√(9＋16)＝√25＝5（平方 25）；P 到 B 平方：(5−8)²＋(5−3)²＝9＋4＝13（B 更近，P 归入 B）。"}, {"kind": "multi_num", "prompt": "某个簇分到三点：(1, 4)、(3, 8)、(5, 6)。更新后这簇的新质心坐标 (x̄, ȳ) 是多少？", "blanks": [{"label": "新质心 x̄", "answer": 3, "tol": 0.01}, {"label": "新质心 ȳ", "answer": 6, "tol": 0.01}], "explain": "x̄＝(1＋3＋5)÷3＝3，ȳ＝(4＋8＋6)÷3＝6，所以新质心是 (3, 6)。"}, {"kind": "multi_num", "prompt": "质心 C₁(0, 0)、C₂(9, 15)。点 M(5, 12) 到 C₁ 的直线欧氏距离、到 C₂ 的欧氏距离各是多少？", "blanks": [{"label": "M 到 C1 距离", "answer": 13, "tol": 0.01}, {"label": "M 到 C2 距离", "answer": 5, "tol": 0.01}], "explain": "M 到 C₁＝√(5²＋12²)＝13；M 到 C₂＝√[(5−9)²＋(12−15)²]＝√(16＋9)＝5（5＜13，所以 M 归入 C₂）。"}, {"kind": "num", "prompt": "二维空间点 (2, 3) 与质心 (8, 11) 之间的欧氏距离（Euclidean distance）是多少？", "answer": 10, "tol": 0.01, "explain": "√[(8−2)²＋(11−3)²]＝√(6²＋8²)＝√(36＋64)＝√100＝10。"}]}, {"id": "md-itemset-mono", "ch": "Ch 12", "chId": "itemsets", "coord": "P2-2", "group": "p2", "title": "支持度计算（含 ≥ 边界）与反单调性双坑", "source": "透题课 2 · 主录音开场（频繁项集与 Apriori/FP-Growth）", "rule": "支持度分母永用总订单数，同单同商品买多份仍计 1 笔；support ≥ 阈值即频繁，只推子集频繁与超集不频繁。", "variants": [{"kind": "num", "prompt": "共 20 笔小票，其中 5 笔含有 {牛奶, 面包}（有一笔小票买了 3 盒牛奶和 2 袋面包），另有 3 笔只含牛奶。{牛奶, 面包} 的支持度是多少？", "answer": 0.25, "tol": 0.004, "explain": "同笔小票买 3 盒仍算 1 笔；分母永远是总订单数 20（别除含牛奶的 8 笔），所以 5÷20＝0.25。"}, {"kind": "choice", "prompt": "若某项集支持度算得刚好等于 0.25，而题设最低支持度阈值 minimum support ＝ 0.25。这项集算频繁项集吗？", "options": ["频繁（因为要求 support ≥ 最低支持度）", "不频繁（必须严格大于 0.25 才算）", "条件不足无法判断"], "answer": 0, "explain": "判定条件是大于等于（support ≥ minimum support），刚好压线等于阈值也算频繁项集。"}, {"kind": "choice", "prompt": "同批数据同阈值下，已知 {A, B, C} 是频繁项集。下面哪一句一定成立？", "options": ["{A, B} 一定是频繁项集（支持度 ≥ {A, B, C}）", "{A, B, C, D} 一定是频繁项集", "{A, B} 的支持度必然比 {A, B, C} 严格更大（不能相等）", "把项删光变成 {D} 也一定频繁"], "answer": 0, "explain": "频繁删项（子集）必频繁，但可能和原集支持度持平；频繁加项（超集）推不出，必须重数表。"}, {"kind": "choice", "prompt": "同批数据同阈值下，已知 {面包, 果酱} 不是频繁项集。关于 {面包} 和 {面包, 果酱, 黄油}，哪项结论一定对？", "options": ["{面包} 也一定不频繁", "{面包, 果酱, 黄油} 一定不频繁", "{面包, 果酱, 黄油} 可能频繁也可能不频繁", "两个都必须重数表，没有任何推论"], "answer": 1, "explain": "不频繁加项（超集 {面包, 果酱, 黄油}）命中数只会更少或持平，一定也不频繁；但删项 {面包} 支持度可能升上去，推不出。"}]}, {"id": "md-reg-loss", "ch": "Ch 14", "chId": "linear-model", "coord": "P2-5", "group": "p2", "title": "线性回归预测与 MAE / MSE / RMSE 对比计算", "source": "透题课 2 · 主录音 2（回归误差、异常点与公式手算）", "rule": "逐条先算残差 e＝y−ŷ，取绝对值平均得 MAE，先平方再平均得 MSE，最后开根得 RMSE。", "variants": [{"kind": "multi_num", "prompt": "用配送时间模型 ŷ＝5＋2x₁＋4x₂（x₁ 公里数，x₂ 件数）预测 3 公里、2 件包裹的耗时 ŷ，并计算该条实测 y＝22 时的残差 e＝y−ŷ。", "blanks": [{"label": "预测值 ŷ", "answer": 19, "tol": 0.01}, {"label": "残差 e", "answer": 3, "tol": 0.01}], "explain": "ŷ＝5＋2×3＋4×2＝19 分钟；实测减预测 e＝y−ŷ＝22−19＝3 分钟。"}, {"kind": "multi_num", "prompt": "四条测试记录的残差依次为 −4、2、0、2。依次计算 MAE、MSE 和 RMSE。", "blanks": [{"label": "MAE", "answer": 2, "tol": 0.01}, {"label": "MSE", "answer": 6, "tol": 0.01}, {"label": "RMSE (≈2.45)", "answer": 2.45, "tol": 0.02}], "explain": "MAE＝(4＋2＋0＋2)÷4＝2；MSE＝(16＋4＋0＋4)÷4＝24÷4＝6；RMSE＝√6≈2.45。"}, {"kind": "multi_num", "prompt": "两条样本：实际 y 都是 20，模型预测 ŷ 分别是 14 和 12。算误差后求出 MAE、MSE 和 RMSE（单位各为分、分²、分）。", "blanks": [{"label": "MAE", "answer": 7, "tol": 0.01}, {"label": "MSE", "answer": 50, "tol": 0.01}, {"label": "RMSE (≈7.07)", "answer": 7.07, "tol": 0.02}], "explain": "残差 6 和 8：MAE＝(6＋8)÷2＝7；MSE＝(36＋64)÷2＝50；RMSE＝√50≈7.07。"}, {"kind": "choice", "prompt": "数据集里有少数极端异常大错（outliers），如果不想被这几个大错过度主导模型评估、且不想看错单位，选下面哪项？", "options": ["MSE（先平方再平均）", "RMSE（对 MSE 开根）", "MAE（绝对值平均）", "带正负号直接求和"], "answer": 2, "explain": "MAE 按绝对值算不平方，不会把大错放大；RMSE 虽然还原了单位，但因为先平方过，照样会被大错拉偏。"}]}, {"id": "md-grad-update", "ch": "Ch 14", "chId": "linear-model", "coord": "P2-5", "group": "p2", "title": "梯度下降单步更新与正则化罚项（含正负梯度）", "source": "透题课 2 · 主录音 3（梯度、学习率与正则化手算）", "rule": "梯度下降套公式 w_new ＝ w_old − η×gradient（注意负号变正）；正则化只罚权重 w，偏置 b 不算进去。", "variants": [{"kind": "num", "prompt": "当前权重 w＝6，学习率 η＝0.2，当前梯度为 ＋15。用梯度下降更新一次，新权重 w_new 是多少？", "answer": 3, "tol": 0.004, "explain": "w_new ＝ 6 − 0.2×15 ＝ 6 − 3 ＝ 3。"}, {"kind": "num", "prompt": "当前权重 w＝2，学习率 η＝0.5，当前梯度为 −8。更新一次后，新权重 w_new 是多少？", "answer": 6, "tol": 0.004, "explain": "梯度为负要小心负负得正：w_new ＝ 2 − 0.5×(−8) ＝ 2 ＋ 4 ＝ 6。"}, {"kind": "multi_num", "prompt": "正则化手算：MSE＝5，两个权重为 −3 和 1，偏置为 10（不计入惩罚），λ＝0.5。求 Ridge（L2）和 Lasso（L1）各自的总目标值 J。", "blanks": [{"label": "Ridge 目标 J", "answer": 10, "tol": 0.01}, {"label": "Lasso 目标 J", "answer": 7, "tol": 0.01}], "explain": "L2＝(−3)²＋1²＝10，Ridge J＝5＋0.5×10＝10；L1＝|−3|＋|1|＝4，Lasso J＝5＋0.5×4＝7（偏置 10 不挨罚）。"}, {"kind": "num", "prompt": "Elastic Net 算例：MSE＝4，L1 惩罚项为 5，L2 惩罚项为 10，混合比例 r＝0.6（r 份 L1 配 1−r 份 L2），惩罚系数 λ＝0.5。求总目标 J。", "answer": 7.5, "tol": 0.01, "explain": "混合惩罚＝0.6×5＋0.4×10＝3＋4＝7，再乘 λ 得 0.5×7＝3.5，总目标 J＝4＋3.5＝7.5。"}]}, {"id": "md-q8-batches", "ch": "Ch 14", "chId": "linear-model", "coord": "P2-5", "group": "p2", "title": "训练批数、尾批余数与多轮总更新（Q8 原题变种）", "source": "透题课 2 · 课堂 Q8（保留/丢弃最后一个小 batch）", "rule": "保留尾批向上取整，多出余数算 1 批；丢弃尾批向下取整只算满批；每轮更新数再乘轮数得总更新。", "variants": [{"kind": "multi_num", "prompt": "共 960 条样本，batch size ＝ 80，训练 5 个 epoch（每批更新 1 次）。求每个 epoch 的更新次数和全程总更新次数。", "blanks": [{"label": "每轮更新次数", "answer": 12, "tol": 0.01}, {"label": "5 轮总更新", "answer": 60, "tol": 0.01}], "explain": "960÷80＝12 批（整除），5 轮一共 12×5＝60 次更新。"}, {"kind": "multi_num", "prompt": "共 840 条样本，batch size ＝ 128，规定保留最后一个不完整小批（keep the final small batch），跑 4 轮。求每轮批数、尾批条数、4 轮总更新次数。", "blanks": [{"label": "每轮批数", "answer": 7, "tol": 0.01}, {"label": "最后尾批条数", "answer": 72, "tol": 0.01}, {"label": "4 轮总更新", "answer": 28, "tol": 0.01}], "explain": "6×128＝768，840−768＝72 条尾批单算 1 批，所以每轮 6＋1＝7 批（更新 7 次）；4 轮共 7×4＝28 次。"}, {"kind": "multi_num", "prompt": "共 530 条样本，batch size ＝ 100，同样保留尾批，跑 3 个 epoch。求每轮更新次数、尾批样本数和总更新次数。", "blanks": [{"label": "每轮更新", "answer": 6, "tol": 0.01}, {"label": "尾批样本数", "answer": 30, "tol": 0.01}, {"label": "3 轮总更新", "answer": 18, "tol": 0.01}], "explain": "5 个满批占 500 条，剩 30 条作第 6 批；每轮 6 次更新，3 轮 6×3＝18 次。"}, {"kind": "multi_num", "prompt": "若同上 530 条样本、batch size ＝ 100，题干改写「丢弃最后一个不足额的尾批（drop the partial batch）」，跑 3 轮，每轮更新几次？总更新几次？", "blanks": [{"label": "每轮更新", "answer": 5, "tol": 0.01}, {"label": "3 轮总更新", "answer": 15, "tol": 0.01}], "explain": "丢弃余下 30 条的尾批，每轮只跑 5 个满批，共 5×3＝15 次更新。"}]}, {"id": "md-q9-logistic", "ch": "Ch 15", "chId": "logistic-model", "coord": "P2-6", "group": "p2", "title": "逻辑回归三步计算、调阈值与边界（Q9 变种）", "source": "透题课 2 · 邮件三步与课堂 Q9", "rule": "先算线性得分 z ＝ b＋Σwᵢxᵢ，再用题给 Sigmoid 值 p 对照阈值（p ≥ 阈值判 1）；只有阈值＝0.5 时边界才对应 z＝0。", "variants": [{"kind": "multi_num", "prompt": "分类模型得分 z＝−3＋2x₁＋1x₂，已知 σ(1)＝0.731，σ(2)＝0.881。输入 x₁＝2, x₂＝1：求 z，并在阈值 0.80 下判类别（1 或 0）。", "blanks": [{"label": "线性得分 z", "answer": 2, "tol": 0.01}, {"label": "判类(1/0)", "answer": 1, "tol": 0.01}], "explain": "z＝−3＋2×2＋1×1＝2，查 σ(2)＝0.881 ≥ 0.80，所以判为 1。"}, {"kind": "multi_num", "prompt": "接上模型（b＝−3, w₁＝2, w₂＝1，σ(1)＝0.731）。换一封邮件 x₁＝1, x₂＝2：求 z；若把阈值提高到 0.75，判类别 1 还是 0？", "blanks": [{"label": "线性得分 z", "answer": 1, "tol": 0.01}, {"label": "判类(1/0)", "answer": 0, "tol": 0.01}], "explain": "z＝−3＋2×1＋1×2＝1，p＝0.731 ＜ 0.75，没跨过阈值所以判为 0（调高阈值不改 w 和 p，只改判类线）。"}, {"kind": "choice", "prompt": "某逻辑回归阈值设为 0.5，一条新样本算出线性得分 z＝1.4，对应概率 p≈0.802。下面哪句话一定正确？", "options": ["因为 z＞0，这条样本的真实标签一定是 1", "p＞0.5 成立，且此时改阈值到 0.85 会让模型自动重新算权重", "线性得分 z＞0 必然对应 p＞0.5", "此时处于决策边界上"], "answer": 2, "explain": "Sigmoid 严格递增且 σ(0)＝0.5，所以 z＞0 必有 p＞0.5；但不保证真实标签必为 1，改阈值也不重训权重，z＝0（p＝0.5）才是决策边界。"}, {"kind": "choice", "prompt": "把训练好的二分类模型预测阈值从 0.50 调高到 0.80（不重训），最直接的效果是什么？", "options": ["误报（FP）通常减少，漏报（FN）通常增多，且已学权重不变", "误报（FP）和漏报（FN）同时变成 0", "模型权重和偏置会按新阈值自动缩小", "决策边界从 z＞0 移到 z＝0"], "answer": 0, "explain": "门槛提高，只有 p ≥ 0.80 才报警：更少正常被误判（FP 少），但也更容易漏掉真异常（FN 多），权重和概率 p 都不变。"}]}, {"id": "md-knn-gini", "ch": "Ch 16", "chId": "neighbor-tree", "coord": "P2-6", "group": "p2", "title": "KNN 投票回归与决策树 Gini 不纯度手算", "source": "透题课 2 · KNN 与决策树高频必算", "rule": "KNN 分类看最近 k 个多数票、回归取这 k 个目标值平均；Gini ＝ 1 − Σpₖ²（全同类最纯为 0，对半最杂为 0.5）。", "variants": [{"kind": "num", "prompt": "待测样本距 5 个训练样本的距离平方依次是：S₁＝2（标签 1）、S₂＝5（标签 0）、S₃＝5（标签 1）、S₄＝10（标签 0）、S₅＝13（标签 0）。若用 k＝3 的 KNN 分类，预测类别是 1 还是 0？", "answer": 1, "tol": 0.01, "explain": "取距离最小的 3 个邻居 S₁(2)、S₂(5)、S₃(5)，标签分别是 1、0、1，标签 1 以 2 票比 1 票胜出。"}, {"kind": "num", "prompt": "换做 KNN 回归任务，距离最近的 4 个历史订单实际送达时间依次是 12、15、18、23 分钟。用 k＝4 预测这单送达几分钟？", "answer": 17, "tol": 0.01, "explain": "KNN 回归对最近 k 邻真实值求平均：(12＋15＋18＋23)÷4＝68÷4＝17 分钟。"}, {"kind": "num", "prompt": "决策树某个结点里有 8 个样本：6 个「正常」、2 个「违约」。这个结点的基尼不纯度（Gini impurity）是多少？", "answer": 0.375, "tol": 0.004, "explain": "占比 p₁＝6/8＝0.75、p₂＝2/8＝0.25，Gini＝1−(0.75²＋0.25²)＝1−(0.5625＋0.0625)＝0.375。"}, {"kind": "num", "prompt": "某结点共有 10 个样本：8 个「A 类」、2 个「B 类」。求它的 Gini 不纯度。", "answer": 0.32, "tol": 0.004, "explain": "占比 0.8 与 0.2，Gini＝1−(0.8²＋0.2²)＝1−(0.64＋0.04)＝0.32。"}]}]</script></section>
 </main>
 <aside id="os-peek-drawer" class="os-peek-drawer no-print" hidden aria-label="打印纸对应板块对照">
   <div class="os-peek-head">
@@ -1221,6 +1413,226 @@ body[data-density="print"] .os-script-item, body[data-density="print"] .os-scrip
 
   if (state.mockGraded) gradeAllMock();
   setView(state.view || 'a4-os');
+})();
+
+
+(() => {
+  const dataEl = document.getElementById('cdt502-mother-drills-data');
+  const root = document.getElementById('mother-drills');
+  if (!dataEl || !root) return;
+
+  let sets = [];
+  try { sets = JSON.parse(dataEl.textContent || '[]'); } catch { return; }
+  const setMap = Object.fromEntries(sets.map(s => [s.id, s]));
+  const MD_KEY = 'cdt502-mother-drills-v1';
+  let mdState = { idx: {}, solved: {}, filter: 'all' };
+  try {
+    const raw = JSON.parse(localStorage.getItem(MD_KEY) || '{}');
+    if (raw && typeof raw === 'object') {
+      mdState.idx = raw.idx || {};
+      mdState.solved = raw.solved || {};
+      mdState.filter = raw.filter || 'all';
+    }
+  } catch {}
+
+  function saveMd() {
+    try { localStorage.setItem(MD_KEY, JSON.stringify(mdState)); } catch {}
+  }
+
+  function parseNum(raw) {
+    if (typeof raw !== 'string') return NaN;
+    const s = raw.trim().replace(/,/g, '').replace(/\u2212/g, '-');
+    if (!s) return NaN;
+    if (s.endsWith('%')) {
+      const n = Number(s.slice(0, -1).trim());
+      return Number.isFinite(n) ? n / 100 : NaN;
+    }
+    const frac = s.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);
+    if (frac) {
+      const a = Number(frac[1]), b = Number(frac[2]);
+      return (Number.isFinite(a) && Number.isFinite(b) && b !== 0) ? a / b : NaN;
+    }
+    const v = Number(s);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
+  function updateMastery() {
+    let passed = 0;
+    for (const s of sets) {
+      if (mdState.solved[s.id]) passed += 1;
+    }
+    const el = document.getElementById('md-pass-count');
+    if (el) el.textContent = String(passed);
+  }
+
+  function applyFilter(filter) {
+    mdState.filter = filter || 'all';
+    saveMd();
+    root.querySelectorAll('[data-md-filter]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mdFilter === mdState.filter));
+    });
+    root.querySelectorAll('.md-card[data-md-id]').forEach(card => {
+      const id = card.dataset.mdId;
+      const grp = card.dataset.mdGroup;
+      const done = Boolean(mdState.solved[id]);
+      let show = true;
+      if (mdState.filter === 'todo') show = !done;
+      else if (mdState.filter === 'p1') show = grp === 'p1';
+      else if (mdState.filter === 'p2') show = grp === 'p2';
+      card.hidden = !show;
+    });
+  }
+
+  function renderCard(id) {
+    const item = setMap[id];
+    const card = document.getElementById(id);
+    if (!item || !card) return;
+    const vIdx = ((mdState.idx[id] || 0) % item.variants.length + item.variants.length) % item.variants.length;
+    const v = item.variants[vIdx];
+    card.dataset.mdVarIdx = String(vIdx);
+    const badge = card.querySelector('[data-md-var-badge]');
+    if (badge) badge.textContent = `变种 ${vIdx + 1} / ${item.variants.length}`;
+    const promptEl = card.querySelector('[data-md-prompt]');
+    if (promptEl) promptEl.textContent = v.prompt;
+    const inpWrap = card.querySelector('[data-md-inputs]');
+    inpWrap.innerHTML = '';
+    if (v.kind === 'choice') {
+      v.options.forEach((opt, i) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'md-choice-opt';
+        const rb = document.createElement('input');
+        rb.type = 'radio';
+        rb.name = `md-opt-${id}`;
+        rb.value = String(i);
+        const span = document.createElement('span');
+        span.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        lbl.append(rb, span);
+        inpWrap.append(lbl);
+      });
+    } else if (v.kind === 'multi_num') {
+      const row = document.createElement('div');
+      row.className = 'md-num-row';
+      v.blanks.forEach((b, i) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'md-field-label';
+        lbl.textContent = `${i + 1}. ${b.label}`;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'md-field-input';
+        inp.dataset.mdBlank = String(i);
+        inp.autocomplete = 'off';
+        inp.spellcheck = false;
+        inp.placeholder = '输入数字或分数';
+        lbl.append(inp);
+        row.append(lbl);
+      });
+      inpWrap.append(row);
+    } else {
+      const lbl = document.createElement('label');
+      lbl.className = 'md-field-label';
+      lbl.textContent = '答案（支持小数、百分数如 13.5% 或分数如 5/9）';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'md-field-input';
+      inp.dataset.mdBlank = '0';
+      inp.autocomplete = 'off';
+      inp.spellcheck = false;
+      inp.placeholder = '输入数值';
+      lbl.append(inp);
+      inpWrap.append(lbl);
+    }
+    card.removeAttribute('data-md-state');
+    const stEl = card.querySelector('[data-md-status]');
+    if (stEl) stEl.textContent = mdState.solved[id] ? '已刷通至少 1 组（继续换数练稳）' : '';
+    const expBtn = card.querySelector('[data-md-toggle-exp]');
+    const expBox = card.querySelector('[data-md-explain]');
+    if (expBtn) expBtn.hidden = true;
+    if (expBox) { expBox.hidden = true; expBox.textContent = v.explain; }
+  }
+
+  function checkCard(id) {
+    const item = setMap[id];
+    const card = document.getElementById(id);
+    if (!item || !card) return;
+    const vIdx = Number(card.dataset.mdVarIdx || 0);
+    const v = item.variants[vIdx];
+    let ok = false;
+    if (v.kind === 'choice') {
+      const picked = card.querySelector(`input[name="md-opt-${id}"]:checked`);
+      ok = Boolean(picked && Number(picked.value) === v.answer);
+    } else if (v.kind === 'multi_num') {
+      const inps = [...card.querySelectorAll('[data-md-blank]')];
+      ok = inps.length === v.blanks.length && v.blanks.every((b, idx) => {
+        const val = parseNum(inps[idx]?.value || '');
+        return Number.isFinite(val) && Math.abs(val - b.answer) <= (b.tol || 0.005);
+      });
+    } else {
+      const inp = card.querySelector('[data-md-blank="0"]');
+      const val = parseNum(inp?.value || '');
+      ok = Number.isFinite(val) && Math.abs(val - v.answer) <= (v.tol || 0.005);
+    }
+    card.setAttribute('data-md-state', ok ? 'correct' : 'wrong');
+    const stEl = card.querySelector('[data-md-status]');
+    const expBtn = card.querySelector('[data-md-toggle-exp]');
+    const expBox = card.querySelector('[data-md-explain]');
+    if (ok) {
+      mdState.solved[id] = true;
+      saveMd();
+      updateMastery();
+      if (stEl) stEl.textContent = '做对了！点「换一题」立刻换组新数巩固';
+      if (expBtn) expBtn.hidden = true;
+      if (expBox) { expBox.textContent = v.explain; expBox.hidden = false; }
+    } else {
+      if (stEl) stEl.textContent = '再检查一下，可点「查看解法」核对步骤';
+      if (expBtn) expBtn.hidden = false;
+      if (expBox) expBox.hidden = true;
+    }
+  }
+
+  root.addEventListener('click', e => {
+    const fBtn = e.target.closest('[data-md-filter]');
+    if (fBtn) { applyFilter(fBtn.dataset.mdFilter); return; }
+    const cBtn = e.target.closest('[data-md-check]');
+    if (cBtn) { checkCard(cBtn.dataset.mdCheck); return; }
+    const nBtn = e.target.closest('[data-md-next]');
+    if (nBtn) {
+      const id = nBtn.dataset.mdNext;
+      mdState.idx[id] = ((mdState.idx[id] || 0) + 1) % setMap[id].variants.length;
+      saveMd();
+      renderCard(id);
+      return;
+    }
+    const eBtn = e.target.closest('[data-md-toggle-exp]');
+    if (eBtn) {
+      const card = document.getElementById(eBtn.dataset.mdToggleExp);
+      const box = card?.querySelector('[data-md-explain]');
+      if (box) box.hidden = !box.hidden;
+      return;
+    }
+    const a4Btn = e.target.closest('[data-md-a4]');
+    if (a4Btn) {
+      const coord = a4Btn.dataset.mdA4;
+      const a4Tab = document.querySelector('[data-switch-view="a4-os"]');
+      if (a4Tab) a4Tab.click();
+      setTimeout(() => {
+        const target = document.querySelector(`#a4-os [data-coord="${coord}"]`);
+        if (target) target.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }, 40);
+    }
+  });
+
+  sets.forEach(s => renderCard(s.id));
+  updateMastery();
+  applyFilter(mdState.filter || 'all');
+
+  function ensureHashCardVisible() {
+    const h = (location.hash || '').slice(1);
+    if (!h || !setMap[h]) return;
+    const card = document.getElementById(h);
+    if (card && card.hidden) applyFilter('all');
+  }
+  ensureHashCardVisible();
+  window.addEventListener('hashchange', ensureHashCardVisible);
 })();
 </script>
 </body>
